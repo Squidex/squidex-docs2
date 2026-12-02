@@ -77,6 +77,7 @@
     * [Authentication](02-documentation/developer-guides/api-overview/authentication.md)
     * [Postman](02-documentation/developer-guides/api-overview/postman.md)
     * [Queries](02-documentation/developer-guides/api-overview/api.md)
+    * [Export Content for One UTC Day](02-documentation/developer-guides/api-overview/export-a-utc-day.md)
     * [Assets](02-documentation/developer-guides/api-overview/assets-api.md)
   * [Automation Tools (CLI)](02-documentation/developer-guides/automation-tools.md)
   * [Scripting](02-documentation/developer-guides/scripting/README.md)
