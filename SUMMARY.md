@@ -50,6 +50,7 @@
   * [Schemas](02-documentation/concepts/schemas/README.md)
     * [Field Rules](02-documentation/concepts/schemas/field-rules.md)
   * [Content](02-documentation/concepts/content/README.md)
+    * [Revise Published Content](02-documentation/concepts/content/revise-published-content.md)
     * [Scheduled Publishing](02-documentation/concepts/content/scheduled-publishing.md)
   * [Assets](02-documentation/concepts/assets/README.md)
     * [Querying Assets](02-documentation/concepts/assets/querying-assets.md)
