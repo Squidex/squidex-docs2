@@ -2,8 +2,6 @@
 description: How to Retrieve Access Tokens to Gain Access to the API
 ---
 
-<!-- TODO(migration): review former GitBook swagger block below -->
-
 # Authentication
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
@@ -26,11 +24,7 @@ Before you gain an access token you must create a client first. A client is just
 
 If you create a new App, it will already have a default client.
 
-<div align="left">
-
 ![Default Client](/assets/2023-04-10_11-50.png)
-
-</div>
 
 Each client also has a role assigned to define which updates or queries can be performed with the client. This is particularly useful when your client is a public application that can easily be a reversed engineer, like a mobile App or single page application. You can store your client credentials (_Client ID_ and _Client Secret_) in the application but you have to ensure that you only give your client the necessary permissions and not more.
 
@@ -42,22 +36,30 @@ Read more about permissions in the following link.
 
 The client ID and secret cannot be used directly in the API calls. You have to create an additional request to the identity-server first to gain an access token. This token is then valid for 30 days.
 
-Get an access token from Squidex Identity.
-
-squidex-api
-
-**<YOUR_CLIENT_SECRET>**
-
-**<YOUR_CLIENT_ID>**
-
-client_credentials
+Send a `POST` request to the Squidex Identity token endpoint:
 
 ```
+POST https://cloud.squidex.io/identity-server/connect/token
+Content-Type: application/x-www-form-urlencoded
+```
+
+with the following form-encoded parameters:
+
+| Parameter | Value |
+| --- | --- |
+| `grant_type` | `client_credentials` |
+| `client_id` | `<YOUR_CLIENT_ID>` |
+| `client_secret` | `<YOUR_CLIENT_SECRET>` |
+| `scope` | `squidex-api` |
+
+A successful request returns the access token:
+
+```json
 {
-    "access_token":"<YOUR_ACCESS_TOKEN>,
-    "expires_in":2592000,  // Expiration in seconds, 30 days
-    "token_type":"Bearer",
-    "scope":"squidex-api"
+    "access_token": "<YOUR_ACCESS_TOKEN>",
+    "expires_in": 2592000,
+    "token_type": "Bearer",
+    "scope": "squidex-api"
 }
 ```
 

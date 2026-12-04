@@ -12,7 +12,7 @@ This means that the API is fully covered, including all endpoints used by the fr
 
 The downside is that some of the methods are not as user-friendly as they could be. Most methods have the App name as a required parameter, which is redundant because the SDK is designed to mainly connect to a single App and has the App name as a global configuration option.
 
-This has been changed with **v15.0.0,** and the developer experience has been improved. Therefore, this document includes the difference between version 15 and previous versions.&#x20;
+This has been changed with **v15.0.0,** and the developer experience has been improved. Therefore, this document includes the difference between version 15 and previous versions.
 
 ## Generating Content Classes
 
@@ -50,33 +50,21 @@ You can get the initialization code directly from the Management UI. To do so, f
 * Go to **Clients** (2).
 * Click the **Connect** (3) button next to the client.
 
-<div align="left">
-
 ![Client settings for the App](/assets/2023-04-25_18-46.png)
-
-</div>
 
 Next, click on the third link titled **Connect to your App with SDK** (4) to view instructions.
 
-<div align="left">
-
 ![The connect wizard for the App client](/assets/2023-04-25_18-48.png)
-
-</div>
 
 On the next screen, **copy** (5) and paste the sample code applicable for your version to the source file.
 
 :::info
 
-As of this writing, SDK version 15 has not been deployed to Squidex Cloud. So Squidex Cloud will only show code for version 14.&#x20;
+As of this writing, SDK version 15 has not been deployed to Squidex Cloud. So Squidex Cloud will only show code for version 14.
 
 :::
 
-<div align="left">
-
 ![The sample code for the client manager](/assets/2023-04-26_23-18.png)
-
-</div>
 
 ## How to Work with Content Items?
 
@@ -169,7 +157,18 @@ This depends on your field type i.e. which .NET type you use for a field.
 
 The following is our recommendation:
 
-<table><thead><tr><th width="197">Field Type</th><th>.NET Type</th></tr></thead><tbody><tr><td>Assets</td><td><code>System.Collections.Generic.List&#x3C;System.Guid></code></td></tr><tr><td>Boolean</td><td><code>bool</code></td></tr><tr><td>DateTime</td><td><code>System.DateTime</code> or <code>System.DateTimeOffset</code></td></tr><tr><td>Geolocation</td><td>A custom class.</td></tr><tr><td>Json</td><td><code>Newtonsoft.Json.Linq.JObject</code> or a custom class.</td></tr><tr><td>Number</td><td><code>double</code></td></tr><tr><td>References</td><td><code>System.Collections.Generic.List&#x3C;System.Guid></code></td></tr><tr><td>String</td><td><code>string</code></td></tr><tr><td>Tags</td><td><code>System.Collections.Generic.List&#x3C;Sstring></code></td></tr><tr><td>Array</td><td>A custom class.</td></tr></tbody></table>
+| Field Type | .NET Type |
+| --- | --- |
+| Assets | `System.Collections.Generic.List<System.Guid>` |
+| Boolean | `bool` |
+| DateTime | `System.DateTime` or `System.DateTimeOffset` |
+| Geolocation | A custom class. |
+| Json | `Newtonsoft.Json.Linq.JObject` or a custom class. |
+| Number | `double` |
+| References | `System.Collections.Generic.List<System.Guid>` |
+| String | `string` |
+| Tags | `System.Collections.Generic.List<string>` |
+| Array | A custom class. |
 
 #### Geolocation Classes
 

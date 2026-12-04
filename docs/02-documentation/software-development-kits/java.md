@@ -8,7 +8,7 @@ description: Easy installation and setup of the Java SDK.
 
 The SDK is mostly generated from the OpenAPI specification. You can read the API documentation here:[ https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs).
 
-This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.&#x20;
+This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.
 
 Use this SDK in your Java application to integrate with Squidex CMS.
 
@@ -63,9 +63,10 @@ In this article, we will cover some of the important configuration values only. 
 
 Configure a timeout in seconds to cancel unresponsive requests.
 
-<pre class="language-php"><code class="lang-php">OkHttpClient client = new OkHttpClient.Builder()
-<strong>    .connectTimeout(10, TimeUnit.SECONDS)
-</strong>    .writeTimeout(10, TimeUnit.SECONDS)
+```php
+OkHttpClient client = new OkHttpClient.Builder()
+    .connectTimeout(10, TimeUnit.SECONDS)
+    .writeTimeout(10, TimeUnit.SECONDS)
     .readTimeout(30, TimeUnit.SECONDS)
     .build();
         
@@ -73,7 +74,7 @@ SquidexClient squidex = SquidexClient.builder()
     ...
     .httpClient(client)
     .build();
-</code></pre>
+```
 
 The default timeout is 30 seconds.
 
@@ -81,7 +82,7 @@ Read more: [https://square.github.io/okhttp/recipes/#timeouts-kt-java](https://s
 
 #### Token Store
 
-The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.&#x20;
+The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.
 
 ```java
 SquidexClient squidex = SquidexClient.builder()
@@ -107,21 +108,22 @@ To use the client you have to use the correct property.
 
 For example, to create a schema use the `schemas` property.
 
-<pre class="language-java"><code class="lang-java">CreateSchemaDto request = CreateSchemaDto.builder()
+```java
+CreateSchemaDto request = CreateSchemaDto.builder()
     .name("my-schema")
     .fields(Collections.singletonList(
         UpsertSchemaFieldDto.builder()
-<strong>            .name("field1")
-</strong>            .properties(
+            .name("field1")
+            .properties(
                 FieldPropertiesDto.string(
                     StringFieldPropertiesDto.builder()
                     .build()))
-<strong>                .build()))
-</strong>    .isPublished(true)
+                .build()))
+    .isPublished(true)
     .build();
 
 SchemaDto createdSchema = client.schemas().postSchema(request);
-</code></pre>
+```
 
 In order to work with contents, use the `contents` property.
 
@@ -141,24 +143,25 @@ client.contents().postContent(schema.getName(), request);
 
 ### Error Handling
 
-The SDK uses exceptions for error handling.&#x20;
+The SDK uses exceptions for error handling.
 
 Refer to the code snippet below for an example:
 
-<pre class="language-php"><code class="lang-php">try {
+```php
+try {
     client.client().apps().postApp(
         CreateAppDto.builder()
             .name("my-app")
             .build());
 } catch (ApiError ex) {
-<strong>    if (ex.statusCode() == 400) {
-</strong>        System.out.println("App probably already exists.");
+    if (ex.statusCode() == 400) {
+        System.out.println("App probably already exists.");
         return;
     } else {
         throw ex;
     }
 }
-</code></pre>
+```
 
 ## Limitations
 

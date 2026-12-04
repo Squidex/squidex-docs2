@@ -23,7 +23,7 @@ For *ContentChangedTrigger*:
 * `$CONTENT_URL`: The url to the content in the administration tool.
 * `$CONTENT_ACTION`: The content event (created, updated, deleted).
 
-You can also use javascript expressions with 
+You can also use javascript expressions with
 
     `Script('<MY-SCRIPT>')`
 
@@ -53,7 +53,7 @@ Used to identity the sender and has the static value: `Squidex Webhook`
 
 * `X-Signature`
 
-The signature can be used to verify that a request is from Squidex and not from a potential attacker. The signature is calculated in the following way: 
+The signature can be used to verify that a request is from Squidex and not from a potential attacker. The signature is calculated in the following way:
 
     ToBase64String(Sha256(RequestBody + Secret))
 

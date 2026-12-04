@@ -22,7 +22,7 @@ Read more about backups in the following article:
 
 ## Restore Process
 
-Before continuing, you need a way to connect to the MongoDB instance. A graphical management tool, such as [https://studio3t.com/](https://studio3t.com), is recommended. If the database is not accessible from outside, login to the server directly, or use port forwarding.&#x20;
+Before continuing, you need a way to connect to the MongoDB instance. A graphical management tool, such as [https://studio3t.com/](https://studio3t.com), is recommended. If the database is not accessible from outside, login to the server directly, or use port forwarding.
 
 If MongoDB is running in Kubernetes, use `kubectl port-forward` command to forward the port.
 
@@ -47,11 +47,7 @@ The main data source in Squidex is a list of events. Most other states are deriv
    `{ "Events.Type": "AppDeletedEvent" }`(2).
 3. Delete this document (3).
 
-<div align="left">
-
 ![Deleting an AppDeletedEvent document from database](/assets/2023-04-28_14-54.png)
-
-</div>
 
 ### Step 2: Update the App Document
 

@@ -8,7 +8,7 @@ description: Learn how to use the TypeScript SDK for Node and Browsers.
 
 The SDK is mostly generated from the OpenAPI specification. You can read the API documentation here:[ https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs).
 
-This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.&#x20;
+This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.
 
 Use this SDK in your TypeScript or JavaScript application to integrate with Squidex CMS.
 
@@ -64,7 +64,7 @@ const client = new SquidexClient({
 
 #### Token Store
 
-The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.&#x20;
+The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.
 
 You can store the token in the local store.
 
@@ -169,7 +169,7 @@ const createdContent =
 
 ### Error Handling
 
-The SDK uses exceptions for error handling.&#x20;
+The SDK uses exceptions for error handling.
 
 Refer to the code snippet below for an example:
 

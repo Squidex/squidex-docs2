@@ -20,15 +20,15 @@ A backup is an ZIP archive file that stores all your data for one App. It contai
 
 ### How to Create Backups
 
-If you are the owner of the App, go to **Settings** (1) and then **Backups** (2). To create a new backup press the **Start Backup** (3) button.&#x20;
+If you are the owner of the App, go to **Settings** (1) and then **Backups** (2). To create a new backup press the **Start Backup** (3) button.
 
-![Creating &#x26; managing backups](/assets/2023-05-04_13-18.png)
+![Creating & managing backups](/assets/2023-05-04_13-18.png)
 
 The screen will not refresh immediately and it can take a few seconds until you see the status of your backup.
 
 :::info
 
-Squidex only allows 10 backups per App. If you have reached this limit, you need to deleted an old backup to free up space.&#x20;
+Squidex only allows 10 backups per App. If you have reached this limit, you need to deleted an old backup to free up space.
 
 :::
 
@@ -38,7 +38,7 @@ Each backup item has a **Download link** (5) that you need to restore the backup
 
 ### Restore a Backup (Self-Hosted)
 
-In order to restore a backup, you will need access to the Administration page. If you are hosting Squidex, you are very likely the administrator and you will see a link to the Administration section when you click your profile.&#x20;
+In order to restore a backup, you will need access to the Administration page. If you are hosting Squidex, you are very likely the administrator and you will see a link to the Administration section when you click your profile.
 
 :::info
 
@@ -51,11 +51,7 @@ This option is not available for you in the Cloud.
    If an App with the same name already exists you have to either delete the App first or define a new name for your restored App.
 3. Press the **Restore Backup** button (5) to restore your backup. If you have restored a backup before, you will still see the logs as shown in the following screenshot:
 
-<div align="left">
-
 ![Restoring a backup](/assets/2023-05-04_13-36.png)
-
-</div>
 
 ### Restore a Backup (Squidex Cloud)
 
@@ -64,8 +60,8 @@ Backups are critical paths for Squidex and do not provide the same security mech
 If you want to restore a backup please complete the following steps:
 
 1. Provide a download link directly to the backup. If you need to delete your App (see point 4) you have to upload your backup to an external storage location first. Please ensure that the backup can be downloaded anonymously (without any authentication). \
-   <mark style="color:orange;">Do not use Google Drive, because it causes issue when downloading a backup.</mark>
-2. Provide the number of events and assets, so that the time it takes to restore the backup can be estimated.&#x20;
+   **Do not use Google Drive, because it causes issue when downloading a backup.**
+2. Provide the number of events and assets, so that the time it takes to restore the backup can be estimated.
 3. If you want to change the name of the App, provide a new name.
 4. If you want to keep the name then you have to delete your App first. Once the App is deleted, the download link for the backup becomes invalid, which is why it is important to upload the backup to an external storage location first (see point 1).
 5. Do not share your backup link in a public post, use personal messages for this purpose.
@@ -104,6 +100,6 @@ The backup feature has a few DOs and DON'Ts that are important to understand.
 ### When Not to Use the Backup System
 
 1. The backup system is not as fast as MongoDB backup and can only secure your App information. Therefore, using the backup system is not recommended for system backups. Have a look at the official documentation about [Back Up and Restore with MongoDB Tools](https://docs.mongodb.com/manual/tutorial/backup-and-restore-tools/#back-up-and-restore-with-mongodb-tools) to understand the different backup options for MongoDB. If you use a Cloud provider such as MongoDB Atlas, it is typically built in.
-2. The backup system constantly creates new Apps and old Apps are not deleted from the system (they are only marked as deleted). Therefore, you should not use the backup system to create syncs between different environments. It is much more efficient to use the synchronization features of the CLI (link below) for this purpose. If you use the backup system for this use case, multiple zombie Apps will be created in your system.&#x20;
+2. The backup system constantly creates new Apps and old Apps are not deleted from the system (they are only marked as deleted). Therefore, you should not use the backup system to create syncs between different environments. It is much more efficient to use the synchronization features of the CLI (link below) for this purpose. If you use the backup system for this use case, multiple zombie Apps will be created in your system.
 
 [automation-tools.md](../developer-guides/automation-tools.md)

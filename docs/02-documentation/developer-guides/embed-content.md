@@ -26,19 +26,15 @@ To use this feature follow the steps below:
 
 ### 1. Define Which Schemas Can be Embedded
 
-By editing the string field, you can decide which schemas can be embedded. Set **Markdown** (1) as the editor as it provides easy options to insert contents. Next, check **Is embedding contents and assets** (2) and select the schema.&#x20;
+By editing the string field, you can decide which schemas can be embedded. Set **Markdown** (1) as the editor as it provides easy options to insert contents. Next, check **Is embedding contents and assets** (2) and select the schema.
 
 In this example, we only allow embedding of contents from the `startups` schema.
 
-<div align="left">
-
 ![Enabling embedding on a string field](/assets/2023-05-01_15-48.png)
-
-</div>
 
 ### 2. Add Links to Your String Field
 
-We can now use the Markdown editor to add links to other content items. To do so, click the **Insert Contents** (1) button in the editor.&#x20;
+We can now use the Markdown editor to add links to other content items. To do so, click the **Insert Contents** (1) button in the editor.
 
 :::info
 
@@ -46,37 +42,21 @@ The string field must be set to Markdown editor to see the insert contents butto
 
 :::
 
-<div align="left">
-
 ![Adding linked contents from another schema](/assets/2023-05-01_15-32.png)
-
-</div>
 
 On the popup window, select the entries you wish to link by **checking the box** (2) next to them and click **Link selected contents** (3). Refer to the example screenshot below, here we are selecting a couple of startups:
 
-<div align="left">
-
 ![Selecting linked contents from another schema](/assets/2023-05-01_15-35.png)
-
-</div>
 
 The result should be two links appearing in the Markdown editor. An example screenshot is provided below for reference:
 
-<div align="left">
-
 ![Linked content from another schema](/assets/2023-05-01_15-41.png)
-
-</div>
 
 ### 3. Use the GraphQL to Fetch References
 
 Use the new GraphQL structure to fetch the text and references. When you allow embedding, the structure of the GraphQL response changes and you can fetch the text and the references with a single request:
 
-<div align="left">
-
 ![Get the references with GraphQL](/assets/2023-05-01_21-16.png)
-
-</div>
 
 ### 4. Use the References to Render the Embedded Content
 
@@ -115,7 +95,7 @@ This feature gives the content authors a lot more flexibility and simplifies the
 
 ### Examples
 
-A sample for this feature is available in GitHub: [https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels](https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels).&#x20;
+A sample for this feature is available in GitHub: [https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels](https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels).
 
 :::info
 

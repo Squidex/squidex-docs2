@@ -45,11 +45,8 @@ You must have a storage account before continuing. The steps do not cover the pr
     ![](/assets/2022-10-17_19-45.png)
 2.  Create a container named `etc-squidex-assets`(3). Do not make any other modifications, click **Create** (4).\
 
-    <div align="left">
-
     ![](/assets/2022-10-17_19-55.png)
 
-    </div>
 3.  Similarly, select **File shares** (5), click **+ File share** (6) and create a file share named `etc-squidex-mongodb` (7). Click **Create** (8).\
 
     ![](/assets/2022-10-17_20-03.png)
@@ -61,7 +58,7 @@ You must have a storage account before continuing. The steps do not cover the pr
 
 ## 2. Create the MongoDB Instance
 
-To create the MongoDB Azure Container Instance we will use the Azure CLI. Using the browser based Azure Shell is the easiest and quickest way to run the command.&#x20;
+To create the MongoDB Azure Container Instance we will use the Azure CLI. Using the browser based Azure Shell is the easiest and quickest way to run the command.
 
 ![](/assets/2022-10-22_12-34.png)
 
@@ -87,7 +84,7 @@ This creates a single container instance running MongoDB.
 
 ### 2.1 Create an Admin User
 
-At this point the MongoDB instance is running but requires authentication. But we do not have any users, so we will go ahead and create a user for use with the database.&#x20;
+At this point the MongoDB instance is running but requires authentication. But we do not have any users, so we will go ahead and create a user for use with the database.
 
 Connect to your MongoDB container console from Azure:
 
@@ -133,11 +130,10 @@ To connect to it from MongoDB Compass, create a connection string that contains 
     1. Select the existing **Resource Group** (1) from previous steps
     2.  Enter a **Web App Name** for the FQDN provided by Azure Web App.
 
-        
 :::info
 
         This Name should be globally unique.
-        
+
 :::
 
     3. Select **Docker Container** (3)
@@ -146,11 +142,7 @@ To connect to it from MongoDB Compass, create a connection string that contains 
     6. The default _Sku and size_ selected is ideal for production environments and costs more. If this is a sandbox, trial or a non-production environment it is best to change this to a lower Sku. Click **Change size** (6) to do so and change it to _F1_ or _B1_.
     7. Click **Next: Docker** to continue with the next steps.\
 
-    <div align="left">
-
     ![](/assets/2022-10-22_09-32.png)
-
-    </div>
 
     ![](/assets/2022-10-22_09-58.png)
 2.  In the _Docker_ settings tab, configure as following:
@@ -171,18 +163,21 @@ To connect to it from MongoDB Compass, create a connection string that contains 
 
 During this step, we will add the configuration values to the Web App and restart the Web App. Before proceeding ensure you have the following info handy, you will need it:
 
-<table><thead><tr><th width="306.3333333333333">Key</th><th>Description</th><th>Sample</th></tr></thead><tbody><tr><td><code>[AZURE_CONNECTIONSTRING]</code></td><td>The connection string to your storage account. See step 1.</td><td></td></tr><tr><td><code>[MONGO_USERNAME]</code></td><td>The username of the MongoDB user.</td><td>For example in this instruction: "root"</td></tr><tr><td><code>[MONGO_PASSWORD]</code></td><td>The password of the MongoDB user.</td><td>For example in this instruction: "1q2w3e$R"</td></tr><tr><td><code>[MONGO_IP]</code></td><td>The IP address to your MongoDB container.</td><td>See Step 2.1</td></tr><tr><td><code>[WEBAPP_NAME]</code></td><td>The name of your webapp. </td><td>For example in this instruction "squidexio"</td></tr></tbody></table>
+| Key | Description | Sample |
+| --- | --- | --- |
+| `[AZURE_CONNECTIONSTRING]` | The connection string to your storage account. See step 1. |  |
+| `[MONGO_USERNAME]` | The username of the MongoDB user. | For example in this instruction: "root" |
+| `[MONGO_PASSWORD]` | The password of the MongoDB user. | For example in this instruction: "1q2w3e$R" |
+| `[MONGO_IP]` | The IP address to your MongoDB container. | See Step 2.1 |
+| `[WEBAPP_NAME]` | The name of your webapp. | For example in this instruction "squidexio" |
 
 1.  From the previous step you should already be in the Web App page. Click **Configuration** (1) and then **Advanced edit** (2).
 
-    <div align="left">
-
     ![](/assets/2022-10-22_11-23.png)
 
-    </div>
 2.  Copy and paste the following JSON into the code window (**DO NOT click OK.**)
 
-    ```javascript
+```javascript
     [
       {
         "name": "ASSETSTORE__AZUREBLOB__CONNECTIONSTRING",
@@ -274,18 +269,12 @@ During this step, we will add the configuration values to the Web App and restar
 3.  Replace all placeholders with your values (without additional quotes). It should look similar to the screenshot below. Click **OK** (3) when done.\
     Configuration values for external authentication providers are empty to turn them off.
 
-    <div align="left">
-
     ![](/assets/2022-10-22_11-35.png)
 
-    </div>
 4.  Click **Save** (4).
-
-    <div align="left">
 
     ![](/assets/2022-10-22_11-37.png)
 
-    </div>
 5.  Click **Overview** (5) and then click **Restart** (6). Click **Yes** (7) when prompted.\
 
     ![](/assets/2022-10-22_11-46.png)
@@ -293,7 +282,7 @@ During this step, we will add the configuration values to the Web App and restar
 
 :::info
 
-**IMPORTANT:** It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.&#x20;
+**IMPORTANT:** It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.
 
 If the restart in Step 5 above does not work, stop and start the Web App.
 
@@ -311,11 +300,7 @@ You can then use the _Log stream_ to view all log entries
 
 1.  Next from the left menu scroll down (or search) and click on **App Service logs** (1). Enable Application logging by clicking on **File System** (2) and click **Save** (3).\
 
-    <div align="left">
-
     ![](/assets/2022-10-22_12-15.png)
-
-    </div>
 
 ## More issues?
 

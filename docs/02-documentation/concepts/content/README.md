@@ -8,7 +8,7 @@ This documentation is based on the _FoodCrunch_ use case. Please open the link b
 
 [introduction-and-use-case.md](../../introduction-and-use-case.md)
 
-**Content** is where you can add or view your actual (existing) content.&#x20;
+**Content** is where you can add or view your actual (existing) content.
 
 :::info
 
@@ -18,7 +18,7 @@ Content can only be added on a published schema.
 
 Content could be in one of these 3 stages:
 
-1. **Draft** - when you add content and click **Save**, the content is in draft mode. &#x20;
+1. **Draft** - when you add content and click **Save**, the content is in draft mode.
 2. **Published** - when you add content and click **Save and Publish**, the content is published.
 3. **Archived** - when content is archived.
 
@@ -26,7 +26,7 @@ To add content to your schema click on the **Schema** (1) i.e `startups` (in thi
 
 ![Add/view content](/assets/2022-11-09_12-03.png)
 
-Then add content depending on the schema. For our _FoodCrunch_ use case, we will add information about a few emerging food startups.&#x20;
+Then add content depending on the schema. For our _FoodCrunch_ use case, we will add information about a few emerging food startups.
 
 ![Adding Content](/assets/2023-04-17_19-25.png)
 

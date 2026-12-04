@@ -80,11 +80,9 @@ The scripts are executed in a Sandbox. You do not have access to the file system
 
 ### Variables
 
-All variables are accessible over the `ctx` (Context) variable.&#x20;
+All variables are accessible over the `ctx` (Context) variable.
 
 The following fields can be used for all scripts:
-
-
 
 ```javascript
 var ctx = {

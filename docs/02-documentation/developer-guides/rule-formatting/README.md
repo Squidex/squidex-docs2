@@ -69,11 +69,7 @@ The syntax is selected based on the value of the rule property.
 
 In newer versions of Squidex, the user interface has been improved and custom input fields have been introduced which allows you to select the syntax and automatically add the necessary prefix.
 
-<div align="left">
-
 ![](/assets/image-68.png)
-
-</div>
 
 :::info
 

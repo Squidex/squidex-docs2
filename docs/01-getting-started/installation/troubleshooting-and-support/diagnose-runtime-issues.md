@@ -178,7 +178,7 @@ In Docker and Kubernetes, there is only one .NET process running with the Proces
 dotnet-gcdump ps
 ```
 
-### 5. Download the Dump to Your Local Machine <a href="#synopsis-2" id="synopsis-2"></a>
+### 5. Download the Dump to Your Local Machine
 
 The process to copy the dump file to your local machine depends on your environment. We have examples for Docker and Kubernetes below.
 

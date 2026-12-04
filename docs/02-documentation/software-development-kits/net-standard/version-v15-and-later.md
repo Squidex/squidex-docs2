@@ -58,15 +58,16 @@ dotnet add package Squidex.ClientLibrary.ServiceExtensions
 
 This package provides extension methods to register the Squidex Client at the service collection.
 
-<pre class="language-csharp"><code class="lang-csharp">services
+```csharp
+services
     .AddSquidexClient(options =>
-<strong>    {
-</strong>        options.AppName = "app";
+    {
+        options.AppName = "app";
         options.ClientId = "id";
         options.ClientSecret = "secret";
         options.Url = "https://custom.squidex.io";
     });
-</code></pre>
+```
 
 You can inject `ISquidexClient` to your other classes.
 
@@ -152,27 +153,29 @@ serviceCollection.AddSquidexHttpClient()
 
 The classes for concrete endpoints are properties of the client class. These instances are cached and a single instance is shared between all calls. Therefore, storing the instance in a separate variable is not required.
 
-<pre class="language-csharp"><code class="lang-csharp">var assetsClient = client.Assets;
+```csharp
+var assetsClient = client.Assets;
 
-<strong>var assets1 = await assetsClient.GetAssetsAsync();
-</strong><strong>
-</strong><strong>// Just use the client directly.
-</strong><strong>var assets2 = await client.Assets.GetAssetsAsync();
-</strong></code></pre>
+var assets1 = await assetsClient.GetAssetsAsync();
+
+// Just use the client directly.
+var assets2 = await client.Assets.GetAssetsAsync();
+```
 
 The content clients are also cached and can be resolved with the following method:
 
-<pre class="language-csharp"><code class="lang-csharp"><strong>var blog1 = client.Contents&#x3C;BlogPost, BlogPostData>("blog1");
-</strong>var blog1 = client.Contents&#x3C;BlogPost, BlogPostData>("blog1");
+```csharp
+var blog1 = client.Contents<BlogPost, BlogPostData>("blog1");
+var blog2 = client.Contents<BlogPost, BlogPostData>("blog1");
 
 ReferenceEquals(blog1, blog2) == true;
-</code></pre>
+```
 
 The content clients are cached internally using a thread safe dictionary.
 
 ### Using with Dependency Injection
 
-The endpoint clients are not registered in the service locator. You have to register them manually if needed. It is best to use the root client class, especially if you work with multiple Apps. For performance reasons, this is not required.&#x20;
+The endpoint clients are not registered in the service locator. You have to register them manually if needed. It is best to use the root client class, especially if you work with multiple Apps. For performance reasons, this is not required.
 
 ```csharp
 services.AddSquidexClient(x => x.Assets);

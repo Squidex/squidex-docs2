@@ -59,21 +59,21 @@ A third example of a wildcard might be:
 
 ### Special Permission
 
-In the list of [available permissions](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex.Shared/PermissionIds.cs) there is one special permission i.e. `squidex.apps.{app}.common`.&#x20;
+In the list of [available permissions](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex.Shared/PermissionIds.cs) there is one special permission i.e. `squidex.apps.{app}.common`.
 
-This gives you the minimum permission to access an App.&#x20;
+This gives you the minimum permission to access an App.
 
 If you create a role that can only view content, the role will need permission to query the configured languages and published schemas for an App. Therefore, all App roles implicity have this permission.
 
 ## Roles
 
-Roles are used to assign one or more permissions to users. You can view the default roles and create custom roles under **Roles** in the **Settings** section of the App.&#x20;
+Roles are used to assign one or more permissions to users. You can view the default roles and create custom roles under **Roles** in the **Settings** section of the App.
 
 ![Roles](/assets/2022-11-22_11-13.png)
 
 ### Default Roles
 
-Squidex has four default roles that cannot be deleted.&#x20;
+Squidex has four default roles that cannot be deleted.
 
 :::info
 
@@ -131,7 +131,7 @@ Next, click on the **Gear** icon (5) ![](/assets/2022-11-22_19-23.png) next to t
 
 ![Custom role settings](/assets/2022-11-22_19-25.png)
 
-For our _FoodCrunch_ magazine contributors, we want to provide _full access to assets and content_ only in the App. The default Editor role has these permissions but it also has other permissions that allow reading roles and workflows, which we want to avoid for our use case. Hence, the need for a Custom role.&#x20;
+For our _FoodCrunch_ magazine contributors, we want to provide _full access to assets and content_ only in the App. The default Editor role has these permissions but it also has other permissions that allow reading roles and workflows, which we want to avoid for our use case. Hence, the need for a Custom role.
 
 The following permissions will be added:
 

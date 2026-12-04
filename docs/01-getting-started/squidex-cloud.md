@@ -6,12 +6,12 @@ description: Quickly get started with Squidex by using Squidex Cloud hosted by u
 
 We provide an SaaS version hosted by us for anyone who wishes to quickly start using Squidex without the hassle of installation, configuration, maintenance etc. You can get started for free and move along as your needs increase.
 
-To install Squidex yourself click [here](installation/) for installation instructions available for various platforms.&#x20;
+To install Squidex yourself click [here](installation/) for installation instructions available for various platforms.
 
 ## Signing up for Squidex Cloud
 
-1. Start by navigating to https://cloud.squidex.io.&#x20;
-2.  Click **Login to Squidex** (1) and then select **Signup** (2). Use one of the Identity providers such as GitHub, Google or Microsoft to signup to Squidex.&#x20;
+1. Start by navigating to https://cloud.squidex.io.
+2.  Click **Login to Squidex** (1) and then select **Signup** (2). Use one of the Identity providers such as GitHub, Google or Microsoft to signup to Squidex.
 
     ![Signup to Squidex](/assets/2023-01-04_13-15.png)
 3. In the following steps you will be prompted to sign in and authorize Squidex with your identity provider. Upon successful signup, you are logged in to Squidex dashboard (you may have to login again, if required).
@@ -24,18 +24,12 @@ In the following example, we will use the starter sample blog to quickly create 
 
 1.  Click **Starter Sample Blog** (1) to get started.
 
-    <div align="left">
-
     ![](/assets/2023-01-04_13-36.png)
 
-    </div>
 2.  Enter a unique **Name** (2) (in Squidex Cloud if an App name is already taken it will ask you to enter a different name) and click **Create** (3).
-
-    <div align="left">
 
     ![](/assets/2023-01-04_13-34.png)
 
-    </div>
 3.  Click on the newly create App (4) to access it.
 
     ![](/assets/2023-01-04_14-45.png)

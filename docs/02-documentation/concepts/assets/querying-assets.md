@@ -20,31 +20,15 @@ The following tag types are supported as of this writing:
 
 The following example shows how to search based on a tag `type/png`.
 
-<div align="left">
-
 ![Selecting a search tag](/assets/2022-12-24_00-25.png)
-
-</div>
-
-<div align="left">
 
 ![Tag selection screenshot](/assets/2022-12-24_00-26.png)
 
-</div>
-
 Additionally, you can also save the query and decide whether or not to share it with others. To save the query, simply click on the star button next to the search fields.
-
-<div align="left">
 
 ![Saving the query - I](/assets/2022-12-24_00-30.png)
 
-</div>
-
 On the pop-up window, enter a name under **Name your query** (1) and click **Create** (2).
 
-<div align="left">
-
 ![Saving the query - II](/assets/2022-12-24_00-32.png)
-
-</div>
 

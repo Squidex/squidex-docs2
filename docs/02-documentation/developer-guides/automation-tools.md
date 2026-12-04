@@ -126,11 +126,7 @@ The CLI creates a set of sample configuration files that begin with \_\_ (see sc
 
 The screenshot below shows a typical folder structure with sample configuration files:
 
-<div align="left">
-
 ![](/assets/2023-03-02_20-00.png)
-
-</div>
 
 The CLI also generates JSON schema files that are referenced by the configuration files and provide basic intelligence features in editors such as [Visual Studio Code](https://code.visualstudio.com). You will see error messages when you do not follow the JSON schema. Do also look out for additional errors that might occur when synchronizing your configuration.
 
@@ -154,7 +150,18 @@ The `sync in` command also provides flags to control the synchronization process
 .\sq.exe sync in --help
 ```
 
-<table><thead><tr><th width="374">Flag</th><th>Description</th></tr></thead><tbody><tr><td><code>app</code></td><td>The name of the app. If not provided then app configured in <code>currentApp</code> gets created.</td></tr><tr><td><code>targets</code></td><td>This flag can be used to only import certain parts of your app. You can use multiple parameters. E.g. 'sync in -t contents -t schemas'. Use <code>sync targets</code> to view all targets.</td></tr><tr><td><code>language</code></td><td>The content language to synchronize.</td></tr><tr><td><code>content-action</code></td><td><p>Defines how to handle content. </p><p>Allowed values: <strong>Upsert, UpsertPatch, Create, Update, Patch</strong>.</p></td></tr><tr><td><code>delete</code></td><td>Use this flag to also delete entities.</td></tr><tr><td><code>patch-content</code></td><td>Make content updates as patch.</td></tr><tr><td><code>recreate</code></td><td>Use this flag to also recreate entities.</td></tr><tr><td><code>skip-assets</code></td><td>Use this flag to sync asset folders but not assets.</td></tr><tr><td><code>update-current-client</code></td><td>Also update the client that is used during the sync process.</td></tr><tr><td><code>emulate</code></td><td>Use this flag to only emulate the changes, like a dry run.</td></tr></tbody></table>
+| Flag | Description |
+| --- | --- |
+| `app` | The name of the app. If not provided then app configured in `currentApp` gets created. |
+| `targets` | This flag can be used to only import certain parts of your app. You can use multiple parameters. E.g. 'sync in -t contents -t schemas'. Use `sync targets` to view all targets. |
+| `language` | The content language to synchronize. |
+| `content-action` | Defines how to handle content. Allowed values: **Upsert, UpsertPatch, Create, Update, Patch**. |
+| `delete` | Use this flag to also delete entities. |
+| `patch-content` | Make content updates as patch. |
+| `recreate` | Use this flag to also recreate entities. |
+| `skip-assets` | Use this flag to sync asset folders but not assets. |
+| `update-current-client` | Also update the client that is used during the sync process. |
+| `emulate` | Use this flag to only emulate the changes, like a dry run. |
 
 #### Use Case - Export (Synchronize Configuration from App to Folder)
 
@@ -169,7 +176,7 @@ The `sync` command also lets you export your App configuration to a folder. If y
 Make note of the following when synchronizing out or exporting.
 
 1. A client with the Owner role can export all configurations.
-2. A client with the Developer role will not be able to export clients (in Step 3) and will throw a `403 Forbidden` error message. This will complete export of the rest of the configurations.&#x20;
+2. A client with the Developer role will not be able to export clients (in Step 3) and will throw a `403 Forbidden` error message. This will complete export of the rest of the configurations.
 3. A client with the Editor role will completely fail exporting with the `403 Forbidden` message.
 
 :::
@@ -180,11 +187,7 @@ For example, in the following screenshot we are exporting the configuration of a
 .\sq.exe sync out blog-with-squidex
 ```
 
-<div align="left">
-
 ![Synchronize out / Export configuration from app to folder](/assets/2023-03-02_20-22.png)
-
-</div>
 
 The `sync out` command also provide flags to control the synchronization process.
 
@@ -192,7 +195,11 @@ The `sync out` command also provide flags to control the synchronization process
 .\sq.exe sync out --help
 ```
 
-<table><thead><tr><th width="374">Flag</th><th>Description</th></tr></thead><tbody><tr><td><code>app</code></td><td>The name of the app. If not provided then app configured in currentApp gets created.</td></tr><tr><td><code>targets</code></td><td>This flag can be used to only export certain parts of your app. You can use multiple parameters. E.g. 'sync out -t contents -t schemas'. Use '<code>sync targets</code>' to view all targets.</td></tr><tr><td><code>describe</code></td><td>Create a README.md file.</td></tr></tbody></table>
+| Flag | Description |
+| --- | --- |
+| `app` | The name of the app. If not provided then app configured in currentApp gets created. |
+| `targets` | This flag can be used to only export certain parts of your app. You can use multiple parameters. E.g. 'sync out -t contents -t schemas'. Use '`sync targets`' to view all targets. |
+| `describe` | Create a README.md file. |
 
 #### Restrictions
 
@@ -374,18 +381,11 @@ For example `--help` at the utility level will show all features the CLI support
 
 `.\sq.exe --help`
 
-<div align="left">
-
 ![Help Example 1](/assets/2023-03-01_12-28.png)
-
-</div>
 
 Similarly a `--help` parameter after a feature gives information about all the commands the feature supports. For example:
 
 `.\sq.exe config --help`
 
-<div align="left">
-
 ![Help Example 2](/assets/2023-03-01_12-30.png)
 
-</div>

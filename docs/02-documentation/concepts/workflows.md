@@ -36,11 +36,7 @@ Complete the following steps to create a new workflow:
 3. Enter a **Name** (4) for the workflow and click **Add Workflow** (5).\
    Note that this name is only used for this screen and can be changed later.
 
-<div align="left">
-
 ![Creating a workflow](/assets/2023-05-01_22-04.png)
-
-</div>
 
 Typically, the list of workflows is empty here, which means that _default workflow_ is applied to all the schemas. The default workflow has the same structure as the new workflow that's just been created. If a schema has no matching workflow, this default workflow will be applied.
 
@@ -48,11 +44,7 @@ Typically, the list of workflows is empty here, which means that _default workfl
 
 To visualize the default workflow click on the **Gear icon** (1) ![](/assets/2022-11-22_19-23.png) next to the workflow name, then click the **Visualize** (2) tab. You should see the graphical representation of your workflow here.
 
-<div align="left">
-
 ![Visualizing the default workflow](/assets/2022-11-23_15-58.png)
-
-</div>
 
 The default workflow has three statuses as follows:
 
@@ -66,33 +58,21 @@ The user interface is intuitive enough that it does not need detailed instructio
 
 ### Changing the Initial Status
 
-The initial status is indicated with a small **arrow icon** (1). You can change this by moving the mouse over to another status (which displays the same arrow icon next to it) and clicking it.&#x20;
+The initial status is indicated with a small **arrow icon** (1). You can change this by moving the mouse over to another status (which displays the same arrow icon next to it) and clicking it.
 
 In the following screenshot, there are three statuses (this is default in a new workflow) and **Draft** is the initial status, marked with the arrow.
 
-<div align="left">
-
 ![Initial status](/assets/2023-05-01_22-15.png)
-
-</div>
 
 In the below screenshot, as an example, we are changing the initial status to **Ready**. To do this, we move the mouse over to Ready and click it.
 
-<div align="left">
-
 ![Changing initial status](/assets/2023-05-02_01-15.png)
-
-</div>
 
 ### Changing the Color of a Status
 
 The status colors can be changed. Just click the colored circle next to each step to change to the desired color.
 
-<div align="left">
-
 ![Change the color of a status](/assets/2023-05-02_01-20.png)
-
-</div>
 
 ### Restricting Transitions with Roles
 
@@ -100,11 +80,7 @@ You can assign one or more roles to a transition. When a role is assigned, only 
 
 Let's have a look at the following example:
 
-<div align="left">
-
 ![](/assets/image-31.png)
-
-</div>
 
 :::info
 
@@ -134,11 +110,7 @@ For example, if you have a schema for different types of editorial content items
 
 In this case, we extend the example from the previous section where we used roles.
 
-<div align="left">
-
 ![](/assets/image-37.png)
-
-</div>
 
 A content item where the type field is set to **News** does not need a review and can be published directly. Articles that need the review process will have previous rules applied.
 
@@ -165,27 +137,15 @@ The structure is explained in detail here in this use case documentation:
 
 Workflows can be assigned to schemas. If no schema is assigned, the workflow handles all schemas where no other workflow is assigned. Other schemas that have no assigned workflow, have an implicit default workflow.
 
-<div align="left">
-
 ![Assigned schemas](/assets/2023-05-02_01-30.png)
-
-</div>
 
 You must pay attention not to assign the same schema to multiple workflows. This can happen when you have multiple workflows that have no assigned schemas
 
-<div align="left">
-
 ![Multiple workflows with no schemas assigned](/assets/2023-05-02_01-33.png)
-
-</div>
 
 Or when multiple workflows have the same schema assigned to them.
 
-<div align="left">
-
 ![Multiple workflows for the same schema](/assets/2023-05-02_01-33_1.png)
-
-</div>
 
 In both cases, you will receive a warning which should be resolved. You can save workflows and create and update content items as normal but the workflow won't be defined when a content item is updated. It can even change over time and behavior is unpredictable.
 
@@ -193,10 +153,6 @@ In both cases, you will receive a warning which should be resolved. You can save
 
 You can prevent updates when a content item has a certain status. In some cases, you can also define an optional expression or role to restrict the updates or for a specific subset of your contributors.
 
-<div align="left">
-
 ![](/assets/image-38.png)
-
-</div>
 
 In the default workflow, this situation is used to turn **Archived** content items into read-only, but you can also use this feature to stop updates during the review process.

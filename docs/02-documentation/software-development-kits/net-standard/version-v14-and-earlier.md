@@ -32,8 +32,9 @@ Read more about the authentication flow and best practices below:
 
 To instantiate the client manager, you need the _App Name_, the _Client Id_ and _Client Secret_. For self-hosted installations, the _URL_ is also needed. For Squidex Cloud it is `https://cloud.squidex.io`.
 
-<pre class="language-csharp"><code class="lang-csharp"><strong>ISquidexClientManager clientManager =
-</strong>    new SquidexClientManager(
+```csharp
+ISquidexClientManager clientManager =
+    new SquidexClientManager(
         new SquidexOptions
         {
             AppName = "app",
@@ -41,7 +42,7 @@ To instantiate the client manager, you need the _App Name_, the _Client Id_ and 
             ClientSecret = "secret",
             Url = "https://cloud.squidex.io"
         });
-</code></pre>
+```
 
 ### Configure Multiple Apps
 
@@ -77,15 +78,16 @@ dotnet add package Squidex.ClientLibrary.ServiceExtensions
 
 This package provides extension methods to register the client manager at the service collection.
 
-<pre class="language-csharp"><code class="lang-csharp">services
+```csharp
+services
     .AddSquidexClient(options =>
-<strong>    {
-</strong>        options.AppName = "app";
+    {
+        options.AppName = "app";
         options.ClientId = "id";
         options.ClientSecret = "secret";
         options.Url = "https://cloud.squidex.io";
     });
-</code></pre>
+```
 
 You can inject `ISquidexClientManager` to your other classes.
 
@@ -136,7 +138,7 @@ services.AddSquidexClient(options =>
 
 The package also integrates the [HttpClientFactory](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests) to implement resilient HTTP requests. For example, this can be used to enable logging or to integrate [Polly](https://thepollyproject.azurewebsites.net/), a resilience and transient-fault-handling library.
 
-You can make changes to the HTTP pipeline using the following method:&#x20;
+You can make changes to the HTTP pipeline using the following method:
 
 ```csharp
 serviceCollection.AddSquidexHttpClient()
@@ -150,13 +152,14 @@ serviceCollection.AddSquidexHttpClient()
 
 The classes for concrete endpoints can be created with the client manager. These instances are not cached and a new instance is returned for each call. Therefore, you should keep the instance as a local variable and field, and use them as often as possible.
 
-<pre class="language-csharp"><code class="lang-csharp">var assetsClient = client.CreateAssetsClient();
+```csharp
+var assetsClient = client.CreateAssetsClient();
 
-<strong>var assets1 = await assetsClient.GetAssetsAsync();
-</strong><strong>
-</strong><strong>// Just use the client directly.
-</strong><strong>var assets2 = await client.Assets.GetAssetsAsync();
-</strong></code></pre>
+var assets1 = await assetsClient.GetAssetsAsync();
+
+// Just use the client directly.
+var assets2 = await client.Assets.GetAssetsAsync();
+```
 
 The content clients are also not cached. They can be created using the following method:
 

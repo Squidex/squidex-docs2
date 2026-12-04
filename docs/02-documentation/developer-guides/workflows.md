@@ -36,11 +36,7 @@ Therefore we have the following statuses for content:
 
 The following diagram visualizes our workflow:
 
-<div align="left">
-
 ![](/assets/workflow.png)
-
-</div>
 
 ## Step 1: Modify the Schema
 
@@ -48,81 +44,45 @@ In the first step we will modify the `magazine` schema to add a field called **S
 
 To do so, navigate to **Schemas** (1) in the App, select the **schema** i.e. `magazine` (2) and click **+ Add Field** (3).
 
-<div align="left">
-
 ![Modify the magazine schema](/assets/2023-04-27_17-03.png)
-
-</div>
 
 Select **String** (4) as the field type, enter **Name** (5) as `status` and click **Create and edit field** (6).
 
-<div align="left">
-
 ![Create status field](/assets/2023-04-27_17-07.png)
-
-</div>
 
 Select **Editing** (7), choose **Dropdown** (8) as the Editor type and add the _statuses_ in **Allowed Values** (9). Click **Save and close** (10) to finish editing the schema.
 
-<div align="left">
-
 ![Change editor type and add allowed values.](/assets/2023-04-27_17-10.png)
-
-</div>
 
 In the list view, the `magazine` schema will look something like this:
 
-<div align="left">
-
 ![Magazine articles in list view with Status](/assets/2023-04-27_17-44.png)
 
-</div>
-
-Now it's possible to easily see all the articles and their status. However, the reviewer will only be interested in the articles `Ready` to be reviewed. &#x20;
+Now it's possible to easily see all the articles and their status. However, the reviewer will only be interested in the articles `Ready` to be reviewed.
 
 It's possible to search for these articles using the following query: `$filter=data/status/iv eq 'Ready'`
 
-<div align="left">
-
 ![Query articles with status 'Ready'](/assets/2023-04-27_17-47.png)
 
-</div>
-
-It looks a little technical, but reviewers shouldn't worry about this! The query can be **saved** (1) and given a friendly **name** (2), so it can be reused later on.&#x20;
-
-<div align="left">
+It looks a little technical, but reviewers shouldn't worry about this! The query can be **saved** (1) and given a friendly **name** (2), so it can be reused later on.
 
 ![Save a query](/assets/2023-04-27_17-56.png)
 
-</div>
-
 To retrieve the query, click **Filters** from the side bar.
-
-<div align="left">
 
 ![View saved queries](/assets/2023-04-27_18-02.png)
 
-</div>
-
-The basic setup is already complete and might work well enough in a small team. It requires a little  discipline and co-operation from all team members. However, if there is critical content such as product texts or there's a large team where it's difficult to rely on other people, it's a good idea to use some rules to ensure that the workflow is utilized correctly. &#x20;
+The basic setup is already complete and might work well enough in a small team. It requires a little  discipline and co-operation from all team members. However, if there is critical content such as product texts or there's a large team where it's difficult to rely on other people, it's a good idea to use some rules to ensure that the workflow is utilized correctly.
 
 It's also possible to use the new comments feature to share information between reviewer and writer:
 
-<div align="left">
-
 ![Using Comments feature](/assets/2023-04-27_18-05.png)
-
-</div>
 
 ## Step 2: Enforcing the Workflow
 
 Start by creating the Creator and Reviewer roles in Squidex:
 
-<div align="left">
-
 ![Creator role permissions](/assets/2023-04-28_00-14.png)
-
-</div>
 
 ![Reviewer role permissions](/assets/2023-04-28_00-15.png)
 
@@ -143,11 +103,7 @@ Not everything is shown in this tutorial, as there is too much information and t
 
 The solution is scripting. If you click the three dots in the schema editor, a menu will pop up with a menu item to the scripting editor. Here you can define scripts that are invoked when a content item is queried, created, updated, deleted or when a status has changed.
 
-<div align="left">
-
 ![Scripting](/assets/2023-01-09_13-15.png)
-
-</div>
 
 ### The Create Script
 
@@ -165,11 +121,7 @@ That's it, there's nothing else to do because the permission system already enfo
 
 The UI will show an error message from the script if the status of a new article is set to anything other than `Draft`:
 
-<div align="left">
-
 ![Error Message](/assets/2023-04-28_00-33.png)
-
-</div>
 
 ### The Update Script
 

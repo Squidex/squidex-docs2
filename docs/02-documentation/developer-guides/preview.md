@@ -8,7 +8,7 @@ By default, Squidex only delivers content that has been published but it is bene
 
 ## The Problem Statement
 
-A traditional content management systems typically has a WYSIWYG (what you see is what you get) editor or other editing functionality where the editor can edit the content directly and understands how and where the content is used.&#x20;
+A traditional content management systems typically has a WYSIWYG (what you see is what you get) editor or other editing functionality where the editor can edit the content directly and understands how and where the content is used.
 
 This is a challenge for a headless CMS, because of the following reasons:
 
@@ -150,7 +150,7 @@ The script is very small and only has **8.5kB** at the moment, so it is not a pr
 
 The script works as follows:
 
-1. When the user moves the mouse cursor over an element, the scripts tests whether this element or a parent element is annotated (more about this later).&#x20;
+1. When the user moves the mouse cursor over an element, the scripts tests whether this element or a parent element is annotated (more about this later).
 2. The annotation also contains information about the URL of the Squidex installation. This URL is used to test whether the current user is authenticated in the Squidex Management and to maintain a list of known Squidex URLs.
 3. If the user is authenticated and the element is annotated, the scripts render the blue border with links to the Squidex Management UI (as long as the cursor is not moved away from the element).
 4. When the user moves the mouse cursor over an image, the scripts check whether the source of the image matches to one of the Squidex URLs and if the user is authenticated. If both conditions are met, a blue border is rendered around the image (as long as the cursor is not moved away from the image).
@@ -167,7 +167,7 @@ When you query content items from the Squidex API, you also receive an edit toke
 
 ![Edit Token from the Squidex API](/assets/image-72.png)
 
-Just annotate your elements with the edit token, for example, you can display a list of blog posts like this:&#x20;
+Just annotate your elements with the edit token, for example, you can display a list of blog posts like this:
 
 :::info
 
@@ -219,7 +219,7 @@ The property names are shortened to keep the edit token as small as possible. If
 
 :::info
 
-The script can detect assets automatically if the asset URL is coming from a known URL. This is useful if the image tag is rendered because you use an HTML or Markdown field and you have no direct control over how images are rendered on your website.&#x20;
+The script can detect assets automatically if the asset URL is coming from a known URL. This is useful if the image tag is rendered because you use an HTML or Markdown field and you have no direct control over how images are rendered on your website.
 
 :::
 

@@ -88,7 +88,7 @@ sudo firewall-cmd --add-service=https --permanent --zone=trusted
 sudo firewall-cmd --reload
 ```
 
-### I see a IDX20803: Unable to obtain configuration from: &lt;IP&gt; in the logs
+### I see a IDX20803: Unable to obtain configuration from: `<IP>` in the logs
 
 This problem is because you use an host name or IP address that is not reachable from the docker itself. You can think about the Squidex being two processes in one application. There is the OpenID Connect Server \(Identity Server\) that generates the access tokens and the API. When the API receives an access token it makes a request to the Identity Server to validate the token \(See following diagram\).
 

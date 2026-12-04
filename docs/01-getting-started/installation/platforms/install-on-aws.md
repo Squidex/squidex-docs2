@@ -22,61 +22,37 @@ Squidex is free, but you still need to subscribe to the Amazon Marketplace listi
 
 In the listing page, click **Continue to Subscribe** (1).
 
-<div align="left">
-
 ![Subscribe to AWS marketplace listing](/assets/2023-05-02_11-45.png)
-
-</div>
 
 Read the EULA and accept the terms by clicking **Accept Terms** (2).
 
-<div align="left">
-
 ![Accept terms to subscribe to the listing](/assets/2023-05-02_11-48.png)
-
-</div>
 
 Wait until AWS processes your subscription (3).
 
-<div align="left">
-
 ![Subscription being processed by AWS](/assets/2023-05-02_11-49.png)
-
-</div>
 
 Once that is ready, click **Continue to Configuration** (1).
 
-<div align="left">
-
 ![Continue to Configuration](/assets/2023-05-02_11-51.png)
-
-</div>
 
 ## 3. Instance Configuration
 
 Pick a **Delivery Method** (1), a **Software Version** (2) and a **Region** (3), then click **Continue to Launch** (4).
 
-<div align="left">
-
 ![Choose a software configuration](/assets/2023-05-02_14-06.png)
-
-</div>
 
 This will take you to the configuration of the EC2 instance to be launched.
 
 Pick the **EC2 Instance Type** (5). We recommend at least a **m5.large**.
 
-<div align="left">
-
 ![Choose an instance type](/assets/2023-05-04_17-06.png)
 
-</div>
-
-Scroll down and select a **VPC** (6) and **Subnet** (7) from the pre-populated list. Next, select a **Security Group** (8) or click **Create New Based On Seller Settings** to automatically create one based on Squidex requirements.&#x20;
+Scroll down and select a **VPC** (6) and **Subnet** (7) from the pre-populated list. Next, select a **Security Group** (8) or click **Create New Based On Seller Settings** to automatically create one based on Squidex requirements.
 
 ![Choose network configuration and security group](/assets/2023-05-04_17-10.png)
 
-Finally, select a **Key Pair** (9) and click **Launch** (10).&#x20;
+Finally, select a **Key Pair** (9) and click **Launch** (10).
 
 :::info
 
@@ -84,11 +60,7 @@ You must have an AWS Key Pair and selected here, otherwise you will not be able 
 
 :::
 
-<div align="left">
-
 ![Select key pair and launch](/assets/2023-05-04_17-19.png)
-
-</div>
 
 Once the instance is launched, go to the **EC2 Console** (11).
 

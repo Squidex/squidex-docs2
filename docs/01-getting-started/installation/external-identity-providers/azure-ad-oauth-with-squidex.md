@@ -6,7 +6,7 @@ description: >-
 
 # Azure AD (OAuth) with Squidex
 
-[Azure AD](https://azure.microsoft.com/en-us/products/active-directory) is a fully-managed Cloud-based identity service from Microsoft providing SSO, MFA and conditional access, amongst many other features.&#x20;
+[Azure AD](https://azure.microsoft.com/en-us/products/active-directory) is a fully-managed Cloud-based identity service from Microsoft providing SSO, MFA and conditional access, amongst many other features.
 
 Azure AD provides lots of authentication mechanisms such as OAuth, OIDC and Graph etc. This article uses the plain OAuth method. It shows you how to use Azure AD as an identity provider with a **self-hosted Squidex installation**. Azure AD provides authentication and authorization to users in the Azure AD tenant for your App.
 
@@ -65,15 +65,11 @@ During this step, you will register an application with Azure AD and gather a fe
     ![Note down client secret value](/assets/2023-01-13_01-53.png)
 8.  Finally click on **Authentication** (16), check **ID tokens** (17) and click **Save** (18).
 
-    <div align="left">
-
     ![Enable ID token](/assets/2023-01-13_02-52.png)
 
-    </div>
+## Configure Squidex for Azure AD
 
-## Configure Squidex for Azure AD&#x20;
-
-In the next set of steps you will configure Squidex to use Azure AD. Depending on how Squidex is installed / running the steps to add these values will be different and unfortunately we cannot cover everything but in a nutshell, you want the following variables configured with the values collected earlier.&#x20;
+In the next set of steps you will configure Squidex to use Azure AD. Depending on how Squidex is installed / running the steps to add these values will be different and unfortunately we cannot cover everything but in a nutshell, you want the following variables configured with the values collected earlier.
 
 When the values are `null`, Microsoft authentication is disabled.
 
@@ -87,25 +83,17 @@ When the values are `null`, Microsoft authentication is disabled.
 
 For example, if using Kubernetes Helm charts, these variables should be updated with the values in the `values.yaml` file.
 
-<div align="left">
-
 ![Sample helm values.yaml configuration for enabling Microsoft authentication](/assets/2023-01-13_19-03.png)
-
-</div>
 
 ### Azure App Service Example
 
 Similarly, if Squidex is running on an Azure App Service, they are added to the _Configuration_ of the app service. An example is provided below.
 
-<div align="left">
-
 ![Sample app service configuration for enabling Microsoft authentication](/assets/2023-01-13_18-50.png)
-
-</div>
 
 ### Docker Example
 
-When running it using Docker Compose (or Docker) they are updated in a `.env` file that is used by the `docker-compose.yml` file or you can update the values directly in the `docker-compose.yml` file itself (not recommended).&#x20;
+When running it using Docker Compose (or Docker) they are updated in a `.env` file that is used by the `docker-compose.yml` file or you can update the values directly in the `docker-compose.yml` file itself (not recommended).
 
 The rest of the steps here refer to a Docker based containerized installation that uses the code/resources provided at [https://github.com/Squidex/squidex-hosting/tree/master/docker-compose](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)  and uses a `.env` file.
 
@@ -118,28 +106,20 @@ The rest of the steps here refer to a Docker based containerized installation th
    \
    `docker-compose up -d --force-recreate squidex_squidex`\
    \
-   `squidex_squidex` is the default name of the container if you are running the `docker-compose.yml` file provided by us.&#x20;
+   `squidex_squidex` is the default name of the container if you are running the `docker-compose.yml` file provided by us.
 
 ## Test the Configuration
 
 1. Reload the Squidex page and click **Login to Squidex**.
 2.  You should see a **Login with Microsoft** button. In the Signup section, you can also **Signup with Microsoft**.
 
-    <div align="left">
-
     ![Signin with Microsoft](/assets/2023-01-13_02-25.png)
-
-     
 
     ![Signup with Microsoft](/assets/2023-01-13_02-38.png)
 
-    </div>
 3. On the next screen, enter a username and password from the Azure AD tenant.
 4.  When prompted for permissions, click **Accept**.
 
-    <div align="left">
-
     ![Accept permissions](/assets/2023-01-13_02-33.png)
 
-    </div>
 5. You should be now be able to Signup or Login with a Microsoft account from the configured Azure AD tenant using OAuth.

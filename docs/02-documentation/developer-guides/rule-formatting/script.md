@@ -46,7 +46,14 @@ A value list can be found in the documentation concerning scripting helper metho
 
 Additionally, there are also methods which are only available for rule formatting.
 
-<table><thead><tr><th width="252">Name</th><th>Description</th></tr></thead><tbody><tr><td><code>contentAction()</code></td><td><p>The status of the content, when the event is a content event.</p><p>Otherwise <code>null</code>.</p></td></tr><tr><td><code>contentUrl()</code></td><td>The URL to the content in the Management UI, when the event is a content event. Otherwise <code>null</code>.</td></tr><tr><td><code>assetContentUrl</code></td><td>The URL to download the asset, when the event is an asset event.<br>Otherwise <code>null</code>.<br>This URL does not include the app name and is therefore not recommended.</td></tr><tr><td><code>assetContentAppUrl</code></td><td><p>The URL to download the asset by ID, when the event is an asset event.</p><p>Otherwise <code>null</code>.</p></td></tr><tr><td><code>assetContentSlugUrl</code></td><td><p>The URL to download the asset by slug, when the event is an asset event.</p><p>Otherwise <code>null</code>.</p></td></tr><tr><td><code>complete(value)</code></td><td>If you use an asynchronous operation, just like <code>getAssets</code> you have to tell the script engine, which value should be returned. Therefore you have call <code>complete(value</code>) with the result value. If you do not call this method, the result of the last statement is used.</td></tr></tbody></table>
+| Name | Description |
+| --- | --- |
+| `contentAction()` | The status of the content, when the event is a content event. Otherwise `null`. |
+| `contentUrl()` | The URL to the content in the Management UI, when the event is a content event. Otherwise `null`. |
+| `assetContentUrl` | The URL to download the asset, when the event is an asset event. Otherwise `null`. This URL does not include the app name and is therefore not recommended. |
+| `assetContentAppUrl` | The URL to download the asset by ID, when the event is an asset event. Otherwise `null`. |
+| `assetContentSlugUrl` | The URL to download the asset by slug, when the event is an asset event. Otherwise `null`. |
+| `complete(value)` | If you use an asynchronous operation, just like `getAssets` you have to tell the script engine, which value should be returned. Therefore you have call `complete(value`) with the result value. If you do not call this method, the result of the last statement is used. |
 
 ## Examples
 
@@ -94,14 +101,15 @@ Script(
 
 Or a single asset:
 
-<pre class="language-javascript"><code class="lang-javascript">Script(
-<strong>    getAsset(data.assets.iv[0], function (assets) {
-</strong><strong>        var actual1 = `Text: ${assets[0].fileName} ${assets[0].id}`;
-</strong>        
+```javascript
+Script(
+    getAsset(data.assets.iv[0], function (assets) {
+        var actual1 = `Text: ${assets[0].fileName} ${assets[0].id}`;
+        
         complete(`${actual1}`);
     });
 )
-</code></pre>
+```
 
 ### Conditional Formatting
 

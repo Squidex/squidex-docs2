@@ -6,11 +6,11 @@ description: >-
 
 # Deploying the Image Resizer Service
 
-Image resizing could be an expensive task from a performance perspective as it could consume a lot of CPU resources depending on the size and number of images that are being resized. Since most images are compressed, for example a PNG image, in order to resize it has to be loaded to the server, decompressed, resized (in memory), compressed again and sent back.&#x20;
+Image resizing could be an expensive task from a performance perspective as it could consume a lot of CPU resources depending on the size and number of images that are being resized. Since most images are compressed, for example a PNG image, in order to resize it has to be loaded to the server, decompressed, resized (in memory), compressed again and sent back.
 
 Squidex uses _Imagesharp_ for this task which works for most formats in combination with _ImageMagick_ for WebP and TGA images.
 
-While these libraries are fast they can still be a bottleneck and a CPU intensive task when resizing images of large size and in large numbers.&#x20;
+While these libraries are fast they can still be a bottleneck and a CPU intensive task when resizing images of large size and in large numbers.
 
 Hence, a small microservice was built to offload this task to another service. The aim was to create an external process that can handle the image resizing and the thread that accepted the request to resize the image can handle other HTTP requests while it is waiting for the result. This does not necessarily mean that resizing of images will become faster as this would depend on the resource allocated to the microservice.
 
@@ -18,7 +18,7 @@ Hence, a small microservice was built to offload this task to another service. T
 
 This microservice is available as a docker image and is easy to install.
 
-It does not have any dependencies or database requirements and hence can be simply installed on any server, Kubernetes cluster, or one can also use a managed services like Google Cloud Run ([https://cloud.google.com/run](https://cloud.google.com/run)) for infinite scalability.&#x20;
+It does not have any dependencies or database requirements and hence can be simply installed on any server, Kubernetes cluster, or one can also use a managed services like Google Cloud Run ([https://cloud.google.com/run](https://cloud.google.com/run)) for infinite scalability.
 
 ### Authentication
 
@@ -28,7 +28,7 @@ Hence it is recommended to host it in the same network, preferably keeping it pr
 
 ## Deploying the Microservice
 
-### Docker Image&#x20;
+### Docker Image
 
 The Docker image is available at [https://hub.docker.com/repository/docker/squidex/resizer](https://hub.docker.com/repository/docker/squidex/resizer).
 
@@ -48,7 +48,7 @@ docker run -d -p 8001:80 squidex/resizer
 
 ### Kubernetes YAML
 
-The following YAML file can be used in Kubernetes deployments:&#x20;
+The following YAML file can be used in Kubernetes deployments:
 
 [https://github.com/Squidex/squidex-hosting/blob/master/kubernetes/resizer/resizer.yml](https://github.com/Squidex/squidex-hosting/blob/master/kubernetes/resizer/resizer.yml).
 

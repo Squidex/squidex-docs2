@@ -12,15 +12,19 @@ Subscriptions apply to Squidex Cloud only.
 
 :::
 
-Teams were introduced to solve problems with sharing costs and changing subscription ownership. This article tries to provide differences between _App Subscriptions_ and _Teams Subscriptions_ and answer some of the frequently asked questions. &#x20;
+Teams were introduced to solve problems with sharing costs and changing subscription ownership. This article tries to provide differences between _App Subscriptions_ and _Teams Subscriptions_ and answer some of the frequently asked questions.
 
 Let's start with a table provides a difference between App Subscriptions and Team Subscriptions
 
-<table data-full-width="false"><thead><tr><th width="375">(Single) App Subscriptions</th><th>Team Subscriptions</th></tr></thead><tbody><tr><td>Each App has its own subscription.</td><td>Multiple Apps that are part of a Team share the subscription.</td></tr><tr><td>Contributors in an App with the role "owner" are not subscription owners. Only the contributor that created the subscription is the owner.</td><td>All contributors of a team are subscription owners as well.</td></tr><tr><td>App subscription ownership cannot be transferred to another contributor</td><td>Subscription transfer issues do not apply to teams.</td></tr></tbody></table>
+| (Single) App Subscriptions | Team Subscriptions |
+| --- | --- |
+| Each App has its own subscription. | Multiple Apps that are part of a Team share the subscription. |
+| Contributors in an App with the role "owner" are not subscription owners. Only the contributor that created the subscription is the owner. | All contributors of a team are subscription owners as well. |
+| App subscription ownership cannot be transferred to another contributor | Subscription transfer issues do not apply to teams. |
 
 :::info
 
-Note that App owner and Subscription owner is not the same, especially in App settings where you can add more than one owner, these owners are App owners.&#x20;
+Note that App owner and Subscription owner is not the same, especially in App settings where you can add more than one owner, these owners are App owners.
 
 :::
 
@@ -42,7 +46,7 @@ Start with a subscription cancellation request first. You can then subscribe to 
 
 There is no system in place to restrict the usage for a single app. But if you go the client settings of your app you can configure a limit for the number of API calls that a single client can make. Use this setting to ensure that one app does not dry out other apps.
 
-### Can an app be moved to a team with a different subscription plan?&#x20;
+### Can an app be moved to a team with a different subscription plan?
 
 (For example app subscription is _Professional_, where as teams subscription is _Basic_)\
 Unfortunately **No**. The process is to cancel the current subscription for the App first and the move the App into the Team. Otherwise the applied limits would be inconsistent and confusing.

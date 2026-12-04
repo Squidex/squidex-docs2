@@ -10,13 +10,13 @@ This documentation is based on the _FoodCrunch_ use case. Please open the link b
 
 ## Basic Concept
 
-Localization is defined on a per field basis. We call this system "partitioning", more about that [here](localization.md#why-is-this-called-partitioning).&#x20;
+Localization is defined on a per field basis. We call this system "partitioning", more about that [here](localization.md#why-is-this-called-partitioning).
 
-Referring to our _FoodCrunch_ use case, the **Description** field in the `startups` schema is a _Localizable_ field.&#x20;
+Referring to our _FoodCrunch_ use case, the **Description** field in the `startups` schema is a _Localizable_ field.
 
 :::info
 
-Localization is set when adding a field and cannot be modified later.&#x20;
+Localization is set when adding a field and cannot be modified later.
 
 :::
 
@@ -26,13 +26,13 @@ Localization is set when adding a field and cannot be modified later.&#x20;
 
 Before you can add localized content, you must add the additional languages you wish to support and their fallback settings. This is configured in the Management UI.
 
-To add languages click **Settings** (1) and then select **Languages** (2). **Search** (3) for the desired language, select it and click **Add Language** (4).&#x20;
+To add languages click **Settings** (1) and then select **Languages** (2). **Search** (3) for the desired language, select it and click **Add Language** (4).
 
 ![Adding localization/ language support](/assets/2022-11-12_09-07.png)
 
 ### Language Settings
 
-There are three configurable parameters for the Languages used for localization.&#x20;
+There are three configurable parameters for the Languages used for localization.
 
 To modify or apply these settings, click on the **Gear** icon next to the respective language.
 
@@ -58,7 +58,7 @@ _Master Language_ cannot have fallback languages and it cannot be Optional.
 * **Is Master** - This is used to set if a language is the _Master Language_, meaning when another language has no value, it displays the content in this language. English is the _Master Language_ by default.
 * **Is Optional** - This means that required fields can be omitted. This is useful when you introduce a new language. You can save content with required fields even if the field value has not been entered for the _Optional Language_.
 
-&#x20;Remember to click **Save** when done.
+ Remember to click **Save** when done.
 
 :::info
 
@@ -66,9 +66,14 @@ A _Master Language_ cannot be modified or deleted unless a different language is
 
 :::
 
-For our _FoodCrunch_ use case, we have added the following languages along with their settings.&#x20;
+For our _FoodCrunch_ use case, we have added the following languages along with their settings.
 
-<table><thead><tr><th width="123">Name</th><th width="77">Code</th><th width="153">Fallback</th><th width="100">Optional</th><th>Description</th></tr></thead><tbody><tr><td><strong>English</strong></td><td><code>en</code></td><td>-</td><td>N/A</td><td>Our master language. Whenever a fields is not available in a language it falls back to the master language.</td></tr><tr><td><strong>Swedish</strong></td><td><code>sv</code></td><td>Not configured</td><td>Yes</td><td>Swedish has no fallback language configured, therefore the fallback language is always English. This is an optional language.</td></tr><tr><td><strong>Finnish</strong></td><td><code>fi</code></td><td><code>sv,en</code></td><td>Yes</td><td>Finish has Swedish configured as a fallback language. This means that whenever a value for a localizable fields is not available Squidex tries to resolve the value from Swedish first and then from the master language (English). Finish is also marked as optional.</td></tr><tr><td><strong>Italian</strong></td><td><code>it</code></td><td><code>en</code></td><td>Yes</td><td>Italian is a new language and has been added after the content editors have created most of the content. Therefore most content items do not have a value available. Since no fallback language is configured, English will be the fallback language. Italian is optional too.</td></tr></tbody></table>
+| Name | Code | Fallback | Optional | Description |
+| --- | --- | --- | --- | --- |
+| **English** | `en` | - | N/A | Our master language. Whenever a fields is not available in a language it falls back to the master language. |
+| **Swedish** | `sv` | Not configured | Yes | Swedish has no fallback language configured, therefore the fallback language is always English. This is an optional language. |
+| **Finnish** | `fi` | `sv,en` | Yes | Finish has Swedish configured as a fallback language. This means that whenever a value for a localizable fields is not available Squidex tries to resolve the value from Swedish first and then from the master language (English). Finish is also marked as optional. |
+| **Italian** | `it` | `en` | Yes | Italian is a new language and has been added after the content editors have created most of the content. Therefore most content items do not have a value available. Since no fallback language is configured, English will be the fallback language. Italian is optional too. |
 
 The final screenshot may look similar to the screenshot below.
 

@@ -22,7 +22,7 @@ If you do not have a paid support contract, the only option is the support forum
 
 ### How to Ask for Help
 
-The support forum provides a template for support requests with placeholders for information that is needed to give support. It is very important to fill in this information. Most of the time, the support team will ask for this information, so if it's there at the beginning, it's helpful and doesn't waste time! When all the information is in place, it usually only takes a few hours to solve an issue.&#x20;
+The support forum provides a template for support requests with placeholders for information that is needed to give support. It is very important to fill in this information. Most of the time, the support team will ask for this information, so if it's there at the beginning, it's helpful and doesn't waste time! When all the information is in place, it usually only takes a few hours to solve an issue.
 
 #### What Questions Does Support Want to Know?
 
@@ -106,7 +106,7 @@ Here are a few other things that are relevant:
 2. If you have relevant screenshots for UI problems, you should also upload them but don't upload screenshots for error messages because we can't copy and paste these to search for the error message in our code (or somewhere else).
 3. Provide as many details as possible.
 
-Please bear in mind that you are getting free support. Respect everybody's time and prepare your support request properly. The more information you provide, the more likely it is that your issue will be resolved. By being prepared and providing lots of information, it's far speedier to get the response you want!&#x20;
+Please bear in mind that you are getting free support. Respect everybody's time and prepare your support request properly. The more information you provide, the more likely it is that your issue will be resolved. By being prepared and providing lots of information, it's far speedier to get the response you want!
 
 :::info
 
@@ -139,11 +139,7 @@ In some cases, Squidex needs to run a migration script to convert the database s
 
 Sometimes a migration fails, for example if the application is restarted before the migration is complete or in the case of a bug. Very often, is is best to run the migration again. The state of the migration is stored in MongoDB. Use a tool of your choice and connect to your MongoDB database. Then, search for the `Migration` (1) collection. There is only one document. Decrement the version (2) and ensure that `IsLocked` is set to `false` (3). Then restart Squidex.
 
-<div align="left">
-
 ![Modifying the migration status](/assets/2023-04-28_14-10.png)
-
-</div>
 
 ### My Cluster Won't Start
 
@@ -153,8 +149,5 @@ Until Version 7 Squidex used a clustering technology to scale. With this setup, 
 2. Clear the `Orleans_OrleansMembershipSingle` collection.
 3. Restart your cluster.
 
-<div align="left">
-
 ![Clearing the Orleans_OrleansMembershipSingle collection](/assets/2023-04-28_14-22.png)
 
-</div>

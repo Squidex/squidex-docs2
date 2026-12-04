@@ -68,17 +68,9 @@ You need to provide the following information:
 | (4) Description | A short description about the action                                                     |
 | (5) ReadMore    | An optional link to additional information, e.g. the website of the integrated solution. |
 
-<div align="left">
-
 ![The metadata in the rule overview](/assets/2023-04-21_12-04.png)
 
-</div>
-
-<div align="left">
-
 ![The metadata when selecting an action.](/assets/2023-04-21_12-10.png)
-
-</div>
 
 ### Configuration Values and Editors
 
@@ -118,11 +110,7 @@ A hint that the property is required. This will add validation to the API and th
 [Required]
 ```
 
-<div align="left">
-
 ![The formatting options in the UI](/assets/2023-04-21_12-21.png)
-
-</div>
 
 #### Data Type
 
@@ -132,10 +120,10 @@ An optional data type to define the HTML control that is used:
 | -------------- | ------------------------------------------------------------------------------------- |
 | Checkbox       | Used when the type of the property is `bool`or `bool?`.                               |
 | Number Input   | Used when the type of the property is `int` or `int?`.                                |
-| URL Input      | <p>Used with with the attribute</p><p><code>[Editor(RuleFieldEditor.Url)]</code>.</p> |
-| Password Input | <p>Used with the attribute</p><p><code>[Editor(RuleFieldEditor.Password)]</code>.</p> |
-| Email Input    | <p>Used with the attribute</p><p><code>[Editor(RuleFieldEditor.Email)]</code>.</p>    |
-| Text Area      | <p>Used with the attribute</p><p><code>[Editor(RuleFieldEditor.TextArea)]</code>.</p> |
+| URL Input | Used with with the attribute `[Editor(RuleFieldEditor.Url)]`. |
+| Password Input | Used with the attribute `[Editor(RuleFieldEditor.Password)]`. |
+| Email Input | Used with the attribute `[Editor(RuleFieldEditor.Email)]`. |
+| Text Area | Used with the attribute `[Editor(RuleFieldEditor.TextArea)]`. |
 | Input          | For all other cases.                                                                  |
 
 ## Step 3: Develop Your Action Handler

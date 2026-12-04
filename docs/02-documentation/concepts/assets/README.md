@@ -14,19 +14,19 @@ An example for our _FoodCrunch_ user case could be the **Logo** for the startups
 
 Assets can be uploaded to the root or in folders. For example, assets of type images could be uploaded to a folder called _images_.
 
-To create a folder click![](/assets/2022-11-06_01-05.png)icon (2), enter a **Folder Name** (3) e.g. _images_ and click **Create** (4).&#x20;
+To create a folder click![](/assets/2022-11-06_01-05.png)icon (2), enter a **Folder Name** (3) e.g. _images_ and click **Create** (4).
 
 ![](/assets/2022-11-06_01-03.png)
 
 ## Asset Properties
 
-An asset has properties and some of these properties can be modified once you've uploaded the asset.&#x20;
+An asset has properties and some of these properties can be modified once you've uploaded the asset.
 
 Properties such as **Name**, **Slug**, **Tags** and **Metadata** can be added and/or modified. Assets can also be protected from anonymous download by checking the **Protected** box. This makes the asset private, a token must be used to download it directly.
 
 :::info
 
-All assets uploaded are public by default.&#x20;
+All assets uploaded are public by default.
 
 :::
 

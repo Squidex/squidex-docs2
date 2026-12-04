@@ -22,18 +22,11 @@ For this quick-start, you can create an App with pre-populated schemas directly 
 1. Navigate to [https://cloud.squidex.io](https://cloud.squidex.io/) and login. (If you do not yet have an account, create one).
 2.  Click **Starter Sample Blog** (1), give it a unique **name** (2) such as `vuejs-blog-with-squidex-[your_initials]` and click **Create** (3). \
 
-    <div align="left">
-
     ![Creating the Starter Sample Blog App on Squidex](/assets/2022-12-31_21-09.png)
 
-    </div>
 3.  Click on the newly created App to navigate into it. You should also make a note of the _App Name_, as it will be required later in the instructions. \
 
-    <div align="left">
-
     ![Accessing the Squidex App](/assets/2023-01-01_12-36.png)
-
-    </div>
 
 ## Creating a Client in the Squidex App
 
@@ -42,20 +35,13 @@ When an App is created, there is a default client already present. However, it h
 
 1.  Navigate to **Settings** (4) > **Clients** (5) in the App. Next enter a **Name** for the client (6) and click **Add Client** (7).\
 
-    <div align="left">
-
     ![Create a client for Vue.js](/assets/2022-12-31_21-30.png)
 
-    </div>
 2.  This creates a new client with the role of _Editor_. **Copy** (8) the _Client Id_ and _Client Secret_, as they will also be required along with the _App Name_ later in the instructions.\
 
-    <div align="left">
+    ![Copy the Client Id & Client Secret](/assets/2022-12-31_21-36.png)
 
-    ![Copy the Client Id &#x26; Client Secret](/assets/2022-12-31_21-36.png)
-
-    </div>
-
-You are now ready to use this App with the code. &#x20;
+You are now ready to use this App with the code.
 
 If you prefer to run the sample code locally, proceed with these steps [here](vue.js-blog-with-squidex.md#running-the-code-locally).
 
@@ -70,9 +56,9 @@ _Netlify_ is a platform that helps you to quickly build and deploy sites to a gl
 When you click the **Deploy to Netlify** button below, the following steps will occur:
 
 1. You will be redirected to _Netlify_ and prompted to sign in. (If you don't yet have an account visit [https://app.netlify.com/signup](https://app.netlify.com/signup) and create an account first).
-2. Next, you will be asked to connect to your GitHub account. This step is required, as the deployment process will clone the code to a repository in your own account.&#x20;
+2. Next, you will be asked to connect to your GitHub account. This step is required, as the deployment process will clone the code to a repository in your own account.
 3.  Finally, you will be prompted to enter a name for the repository and the environment variables for the Squidex App. Enter the values noted down from before. \
-    <mark style="color:orange;background-color:orange;">Your values will be different than the values in the screenshot.</mark>&#x20;
+    **Your values will be different than the values in the screenshot.**
 
     ![Configuring the Netlify site](/assets/2023-01-03_00-45_1.png)
 4. Next, _Netlify_ will deploy the App and provide a URL to access the App. (_Netlify_ runs the App in a starter plan, which is free).
@@ -94,11 +80,7 @@ Click [![Deploy to Netlify Button](https://www.netlify.com/img/deploy/button.svg
 3. Run `npm install` to install the node modules and setup the project.
 4.  Run `npm run serve` to compile and run it in development mode. This will serve the App at `http://localhost:8080/`. (sample screenshot below):\
 
-    <div align="left">
-
     ![Successfully running Vue.js App](/assets/2023-01-01_12-17.png)
-
-    </div>
 
     \
     The development mode supports hot-reload for any live changes.

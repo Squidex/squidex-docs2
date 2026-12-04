@@ -35,11 +35,7 @@ Follow the steps below to subscribe to a paid plan:
 3. Next, select **Subscription** from settings.
 4. Click the **Change** button next to the plan that meets your usage requirements.
 
-<div align="left">
-
 ![Subscribe to a paid plan for the App](/assets/2023-05-03_20-43.png)
-
-</div>
 
 ### How Can I Subscribe to a Paid Plan for a Team?
 
@@ -52,11 +48,7 @@ Follow the steps below to subscribe to a paid plan for a team:
 3. Select **Subscription**.
 4. Click the **Change** button next to the plan that meets your usage requirements.
 
-<div align="left">
-
 ![Subscribe to a paid plan for a team](/assets/2023-05-03_20-26.png)
-
-</div>
 
 ### Can Every Contributor Subscribe to a Paid Plan?
 
@@ -72,11 +64,16 @@ Only the subscription creator can delete or change a subscription. However, we c
 
 ### What Happens when I Exceed the API Limits?
 
-The API limits include contingencies in each plan. If you exceed the API limit, you will be charged 0.2€ / 1000 API calls additionally at the end of the month, along with your last active plan.&#x20;
+The API limits include contingencies in each plan. If you exceed the API limit, you will be charged 0.2€ / 1000 API calls additionally at the end of the month, along with your last active plan.
 
 In addition to this, each paid plan has a maximum limit of three times the default API limit. The table below explains this:
 
-<table><thead><tr><th width="145">Plan</th><th width="173">Included API Limit</th><th width="180">Blocking API Limit</th><th>Additional Cost</th></tr></thead><tbody><tr><td>Free</td><td>20,000</td><td>20,000</td><td>N/A</td></tr><tr><td>Basic</td><td>100,000</td><td>300,000</td><td>0.2€ / 1000 API calls after 100,000</td></tr><tr><td>Professional</td><td>500,000</td><td>1,500,000</td><td>0.2€ / 1000 API calls after 500,000</td></tr><tr><td>Business</td><td>1,500,000</td><td>4,500,000</td><td>0.2€ / 1000 API calls after 1,500,000</td></tr></tbody></table>
+| Plan | Included API Limit | Blocking API Limit | Additional Cost |
+| --- | --- | --- | --- |
+| Free | 20,000 | 20,000 | N/A |
+| Basic | 100,000 | 300,000 | 0.2€ / 1000 API calls after 100,000 |
+| Professional | 500,000 | 1,500,000 | 0.2€ / 1000 API calls after 500,000 |
+| Business | 1,500,000 | 4,500,000 | 0.2€ / 1000 API calls after 1,500,000 |
 
 When this maximum limit is reached, API calls are blocked, but we will inform you if we foresee this happening.
 
@@ -90,16 +87,9 @@ Squidex provides access to a billing portal for this purpose. Using this portal 
 4. View and change payment methods.
 5. View payment history and download invoices.
 
-<div align="left">
-
 ![Billing portal](/assets/2023-05-04_00-06.png)
-
-</div>
 
 To access the Billing Portal, navigate to **Subscription** in **Settings** and click the **Billing Portal** link at the bottom of the page.
 
-<div align="left">
-
 ![Link to the billing portal](/assets/2023-05-03_20-56.png)
 
-</div>

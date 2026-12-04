@@ -4,17 +4,17 @@ description: Learn how to deploy Squidex on an AWS EC2 instance using Docker con
 
 # Install on AWS EC2 using Docker
 
-The instructions provided here help you get Squidex running on an AWS EC2 instance using Docker containers. It uses an EC2 instance running Docker and deploys Squidex along with NGINX for reverse proxy and MongoDB as the database. The data is stored outside of the containers for persistence but on the same instance (single volume).&#x20;
+The instructions provided here help you get Squidex running on an AWS EC2 instance using Docker containers. It uses an EC2 instance running Docker and deploys Squidex along with NGINX for reverse proxy and MongoDB as the database. The data is stored outside of the containers for persistence but on the same instance (single volume).
 
 This tutorial does not cover the basics of AWS. You should be familiar with them before you begin with the instructions. We have attempted to keep them simple enough so they can be followed by anyone.
 
-This tutorial runs all containers i.e. Squidex, MongoDB and NGINX in a single EC2 instance and may not be recommended for production environments.&#x20;
+This tutorial runs all containers i.e. Squidex, MongoDB and NGINX in a single EC2 instance and may not be recommended for production environments.
 
 ## Requirements
 
 Before you start ensure you have:
 
-1. An active AWS account.&#x20;
+1. An active AWS account.
 2. A domain name to be used with Squidex.
 
 ## 1. Launch an EC2 Instance
@@ -29,13 +29,13 @@ Click **Launch instance** (2) to begin.
 
 :::info
 
-This demonstration uses a lot of the default values and is just a quick way to get an EC2 instance running. One can always customize the network, storage and other parameters which is beyond the scope of this guide.&#x20;
+This demonstration uses a lot of the default values and is just a quick way to get an EC2 instance running. One can always customize the network, storage and other parameters which is beyond the scope of this guide.
 
 :::
 
 ![Launch an instance](/assets/2023-08-14_12-41.png)
 
-Start by giving a name for the **EC2 instance** (3).&#x20;
+Start by giving a name for the **EC2 instance** (3).
 
 ![Name the EC2 instance](/assets/2023-08-14_12-46.png)
 
@@ -43,11 +43,11 @@ Next, select **Ubuntu** (4) as the AMI.
 
 ![Select an AMI](/assets/2023-08-14_12-47.png)
 
-Select an **Instance type** (5). We recommend at least the **m5.large**. But for sandbox/experimental requirements you can choose a lower configuration.&#x20;
+Select an **Instance type** (5). We recommend at least the **m5.large**. But for sandbox/experimental requirements you can choose a lower configuration.
 
 ![Select an Instance type](/assets/2023-08-14_12-54.png)
 
-Select a **Key pair** (6) to be able to connect to the EC2 instance later. &#x20;
+Select a **Key pair** (6) to be able to connect to the EC2 instance later.
 
 :::info
 
@@ -71,7 +71,7 @@ This should initiate the launch the EC2 instance.  Click on the instance ID (9) 
 
 ## 2. Configure DNS
 
-Once the instance is ready, copy its **Public IPv4** (1) address and configure the DNS mapping i.e ensure that the domain you wish to use with Squidex is pointing to this IP. This typically involves creating an A record to the domain/subdomain you wish to use for Squidex. It is recommended to wait for the DNS changes to propagate before proceeding further.&#x20;
+Once the instance is ready, copy its **Public IPv4** (1) address and configure the DNS mapping i.e ensure that the domain you wish to use with Squidex is pointing to this IP. This typically involves creating an A record to the domain/subdomain you wish to use for Squidex. It is recommended to wait for the DNS changes to propagate before proceeding further.
 
 The mapping is necessary for successful deployment of Squidex and is also used to request SSL certificates.
 
@@ -91,7 +91,7 @@ _ubuntu_ is the default username for Ubuntu AMI.
 
 :::
 
-At this point the instance does not have Docker. We will go ahead and install it by running the following commands:&#x20;
+At this point the instance does not have Docker. We will go ahead and install it by running the following commands:
 
 ```
 # Install Docker
@@ -102,7 +102,7 @@ sh get-docker.sh
 sudo usermod -aG docker $USER
 ```
 
-Next, logout and login back to the EC2 instance and verify that Docker commands run without the need for _sudo_.&#x20;
+Next, logout and login back to the EC2 instance and verify that Docker commands run without the need for _sudo_.
 
 :::danger
 
@@ -132,7 +132,11 @@ wget https://raw.githubusercontent.com/Squidex/squidex-hosting/master/docker-com
 
 Edit the `.env` file and set the following variables:
 
-<table><thead><tr><th width="294.5">Variable</th><th>Description</th></tr></thead><tbody><tr><td><code>SQUIDEX_DOMAIN</code></td><td>Your domain name, that you want to use for your installation. </td></tr><tr><td><code>SQUIDEX_ADMINEMAIL</code></td><td>The email address of the admin user. You can leave it empty to create a new user with the setup page when you visit your Squidex installation in the browser.</td></tr><tr><td><code>SQUIDEX_ADMINPASSWORD</code></td><td>The password of the admin user. Must contain a lowercase and uppercase letter, a number and a special character. You can leave it empty to create a new user with the setup page when you visit your Squid</td></tr></tbody></table>
+| Variable | Description |
+| --- | --- |
+| `SQUIDEX_DOMAIN` | Your domain name, that you want to use for your installation. |
+| `SQUIDEX_ADMINEMAIL` | The email address of the admin user. You can leave it empty to create a new user with the setup page when you visit your Squidex installation in the browser. |
+| `SQUIDEX_ADMINPASSWORD` | The password of the admin user. Must contain a lowercase and uppercase letter, a number and a special character. You can leave it empty to create a new user with the setup page when you visit your Squid |
 
 The rest variables can be empty for now.
 
@@ -146,7 +150,7 @@ docker compose -f docker-compose-nginx.yml up -d
 
 :::info
 
-Using `-f docker-compose-nginx.yml` (or providing absolute path of the yaml file) is mandatory else the command will fail.&#x20;
+Using `-f docker-compose-nginx.yml` (or providing absolute path of the yaml file) is mandatory else the command will fail.
 
 :::
 
