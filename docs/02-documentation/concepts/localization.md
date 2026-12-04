@@ -10,7 +10,7 @@ This documentation is based on the _FoodCrunch_ use case. Please open the link b
 
 ## Basic Concept
 
-Localization is defined on a per field basis. We call this system "partitioning", more about that [here](localization.md#why-do-you-call-it-partitioning).&#x20;
+Localization is defined on a per field basis. We call this system "partitioning", more about that [here](localization.md#why-is-this-called-partitioning).&#x20;
 
 Referring to our _FoodCrunch_ use case, the **Description** field in the `startups` schema is a _Localizable_ field.&#x20;
 

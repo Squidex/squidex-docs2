@@ -57,7 +57,7 @@ When an App is created, there is a default client already present however, it ha
 
 You are now ready to use this App with the code. &#x20;
 
-If you wish to run the sample code locally, proceed with these steps [here](angular-blog-with-squidex.md#running-the-vue.js-blog-locally), otherwise continue to deploy the blog to an online platform.
+If you wish to run the sample code locally, proceed with these steps [here](angular-blog-with-squidex.md#running-the-code-locally), otherwise continue to deploy the blog to an online platform.
 
 ## Deploying the Angular Blog
 

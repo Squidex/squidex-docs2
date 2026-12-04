@@ -147,7 +147,7 @@ NOTE: Use \_Redeploy\_ to resubmit the deployment again (after fixing errors). T
 
 It is very likely a configuration problem and not related to Azure. Please visit the following page:
 
-[Configuration](configuration.md)
+[Configuration](../configuration.md)
 
 ## Connecting to MongoDB Instance
 
