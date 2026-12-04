@@ -22,11 +22,17 @@ npm run serve      # preview the production build locally
 Pushing to `master` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
 which builds the site and publishes it to GitHub Pages.
 
-**One-time setup:** in the repo on GitHub, go to **Settings → Pages → Build and deployment →
-Source** and select **GitHub Actions**.
+The site is served at the custom domain **https://docs.squidex.io** (published via
+[`static/CNAME`](static/CNAME)).
 
-By default the site is served at `https://squidex.github.io/squidex-docs2/`. To serve it at the
-custom domain `https://docs.squidex.io`, see the hosting notes at the top of
+**One-time setup:**
+
+1. Point a DNS `CNAME` record for `docs.squidex.io` at `squidex.github.io`.
+2. In the repo on GitHub: **Settings → Pages → Build and deployment → Source** = **GitHub Actions**,
+   and set **Custom domain** to `docs.squidex.io`.
+
+To build for the project-pages URL instead (`https://squidex.github.io/squidex-docs2/`), set
+`SITE_URL` / `SITE_BASE_URL` — see the hosting notes at the top of
 [`docusaurus.config.js`](docusaurus.config.js).
 
 ## Structure

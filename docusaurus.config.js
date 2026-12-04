@@ -7,13 +7,14 @@ const {themes} = require('prism-react-renderer');
 // ---------------------------------------------------------------------------
 // Hosting
 // ---------------------------------------------------------------------------
-// Default: GitHub Pages at https://squidex.github.io/squidex-docs2/
-// The docs are referenced on the main site as https://docs.squidex.io — to serve them there:
-//   1. set SITE_URL=https://docs.squidex.io and SITE_BASE_URL=/ (or edit the defaults below)
-//   2. add a `static/CNAME` file containing `docs.squidex.io`
-//   3. point the docs.squidex.io DNS CNAME at squidex.github.io and set the domain in repo Pages settings
-const url = process.env.SITE_URL || 'https://squidex.github.io';
-const baseUrl = process.env.SITE_BASE_URL || '/squidex-docs2/';
+// Hosted at the custom domain https://docs.squidex.io (served from GitHub Pages).
+// The domain is published via static/CNAME. To make it live:
+//   1. point a DNS CNAME record for docs.squidex.io at squidex.github.io
+//   2. in the repo: Settings -> Pages -> Source = GitHub Actions, Custom domain = docs.squidex.io
+// To build for the project-pages URL instead, set SITE_URL/SITE_BASE_URL env vars, e.g.
+//   SITE_URL=https://squidex.github.io SITE_BASE_URL=/squidex-docs2/
+const url = process.env.SITE_URL || 'https://docs.squidex.io';
+const baseUrl = process.env.SITE_BASE_URL || '/';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
