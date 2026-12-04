@@ -44,9 +44,10 @@
   height: 2rem;
 }
 
-/* Footer uses the Squidex navy. */
+/* Footer uses a darker shade of the Squidex brand blue (#3389ff) so white
+   text stays readable while keeping the brand hue. */
 .footer--dark {
-  --ifm-footer-background-color: #2d3964;
+  --ifm-footer-background-color: #0062e0;
 }
 
 /* ------------------------------------------------------------------ *
