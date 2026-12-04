@@ -78,7 +78,8 @@ const config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
-        // Old GitBook redirects ported from .gitbook.yaml
+        // Old GitBook redirects ported from .gitbook.yaml, plus legacy paths still
+        // linked from the Squidex support forum (https://support.squidex.io).
         redirects: [
           {from: '/next/02-api-compatibility', to: '/04-next/3.0-compatibility'},
           {from: '/guides/09-preview', to: '/02-documentation/developer-guides/preview'},
@@ -86,7 +87,39 @@ const config = {
           {from: '/04-guides/02-api.html', to: '/02-documentation/developer-guides/api-overview/api'},
           {from: '/concepts/rules', to: '/02-documentation/concepts/rules'},
           {from: '/concepts/rules.html', to: '/02-documentation/concepts/rules'},
+          // Legacy GitBook top-level guide/architecture paths linked from the forum.
+          {from: '/guides/01-cli', to: '/02-documentation/developer-guides/automation-tools'},
+          {from: '/guides/02-api', to: '/02-documentation/developer-guides/api-overview/api'},
+          {from: '/guides/07-custom-editors', to: '/02-documentation/developer-guides/editors'},
+          {from: '/architecture/02-extensions', to: '/01-getting-started/contributing-and-developing/extensions'},
+          // Pages that were renamed/moved since the forum links were posted.
+          {from: '/01-getting-started/installation/install-windows-iis', to: '/01-getting-started/installation/platforms/install-on-iis'},
+          {from: '/02-documentation/user-guides/how-to-manage-your-team-in-squidex', to: '/02-documentation/concepts/teams'},
         ],
+        // Two broken-link patterns show up throughout the forum (and anywhere GitBook
+        // URLs were copied), so handle them site-wide rather than one URL at a time:
+        //   1. GitBook prefixed every numbered top-level section with "id-", e.g.
+        //      /id-02-documentation/concepts/rules -> /02-documentation/concepts/rules
+        //   2. The .NET SDK page was slugified from ".net-standard" to "net-standard".
+        createRedirects(existingPath) {
+          const out = [];
+          const add = (p) => {
+            if (p && p !== existingPath && !out.includes(p)) out.push(p);
+          };
+          // ".net-standard" (leading dot) variant of the .NET SDK pages.
+          const dotPath = existingPath.includes('/software-development-kits/net-standard')
+            ? existingPath.replace(
+                '/software-development-kits/net-standard',
+                '/software-development-kits/.net-standard',
+              )
+            : null;
+          add(dotPath);
+          // GitBook "id-" prefixed variant for any path whose first segment is numbered.
+          [existingPath, dotPath].forEach((p) => {
+            if (p && /^\/\d/.test(p)) add('/id-' + p.slice(1));
+          });
+          return out.length ? out : undefined;
+        },
       },
     ],
   ],
