@@ -10,8 +10,7 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",
-    "migrate": "node scripts/migrate-gitbook.mjs",
-    "sync-help": "node scripts/sync-integrated-help.mjs"
+    "migrate": "node scripts/migrate-gitbook.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.7.0",
