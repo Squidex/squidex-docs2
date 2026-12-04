@@ -48,3 +48,113 @@
 .footer--dark {
   --ifm-footer-background-color: #2d3964;
 }
+
+/* ------------------------------------------------------------------ *
+ * Squid mascot flourishes
+ * The Squidex brand squid (static/img/squid.svg) is used as a CSS mask
+ * so it can be tinted per context. Purely decorative, pointer-events
+ * disabled, and kept subtle so it never competes with the content.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --squid-mask: url(/img/squid.svg) no-repeat center / contain;
+}
+
+/* A faint squid drifting in the bottom-right corner of every page. */
+.main-wrapper {
+  position: relative;
+}
+.main-wrapper::before {
+  content: '';
+  position: fixed;
+  right: -70px;
+  bottom: -60px;
+  width: 360px;
+  height: 360px;
+  background-color: var(--ifm-color-primary);
+  -webkit-mask: var(--squid-mask);
+  mask: var(--squid-mask);
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme='dark'] .main-wrapper::before {
+  opacity: 0.08;
+}
+/* Keep the real content above the watermark. */
+.main-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 996px) {
+  .main-wrapper::before {
+    display: none;
+  }
+}
+
+/* A white squid peeking out of the navy footer. */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+.footer::after {
+  content: '';
+  position: absolute;
+  right: 3rem;
+  bottom: -45px;
+  width: 210px;
+  height: 210px;
+  background-color: #ffffff;
+  -webkit-mask: var(--squid-mask);
+  mask: var(--squid-mask);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* A tentacle-blue underline on the page title. */
+.markdown > h1:first-child {
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid var(--ifm-color-primary);
+}
+
+/* ------------------------------------------------------------------ *
+ * Lighter, airier left sidebar
+ * ------------------------------------------------------------------ */
+
+.menu {
+  font-size: 0.875rem;
+  font-weight: 400;
+  padding: 0.75rem 0.5rem;
+}
+.menu__list .menu__list {
+  padding-left: 0.5rem;
+}
+.menu__link {
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ifm-color-emphasis-700);
+}
+.menu__link:hover {
+  background: rgba(51, 137, 255, 0.06);
+}
+/* Category / expandable labels: same light weight as the rest, with only a
+   slightly stronger colour (plus the caret and indent) to signal hierarchy. */
+.menu__list-item-collapsible .menu__link {
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-800);
+}
+.menu__list-item-collapsible:hover {
+  background: rgba(51, 137, 255, 0.06);
+}
+/* Active item: a slim tentacle-blue accent instead of a heavy filled pill. */
+.menu__link--active,
+.menu__link--active:hover {
+  background: transparent;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+  border-radius: 0;
+}
+[data-theme='dark'] .menu__link {
+  color: var(--ifm-color-emphasis-600);
+}
