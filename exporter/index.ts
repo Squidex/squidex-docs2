@@ -72,7 +72,7 @@ const withAppName = splittedDocs.result.map(d => {
 const { store, index } = await createVectorStore();
 
 console.log('Deleting documents');
-await index.deleteAll();
+// await index.deleteAll();
 console.log('Deleting done\n');
 
 console.log('Inserting documents');
