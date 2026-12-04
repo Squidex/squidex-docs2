@@ -1,44 +1,62 @@
----
-description: Lets get started with Squidex.
----
+# Squidex Documentation
 
-# Welcome to Squidex
+The [Squidex](https://squidex.io) documentation, built with [Docusaurus](https://docusaurus.io).
+Content lives in [`docs/`](docs/) as Markdown/MDX; the site is published to GitHub Pages.
 
-## What is Squidex?
+## Develop
 
-Squidex is a content management hub or content management system (CMS). A central place to manage all your content.
+```bash
+npm install
+npm start          # local dev server with hot reload
+```
 
-For example:
+## Build
 
-* Dynamic elements for your mobile Apps.
-* Blog posts and articles for your website.
-* Configuration data for your backend.
-* Rich and structured data for your applications.
+```bash
+npm run build      # outputs static site to build/
+npm run serve      # preview the production build locally
+```
 
-In contrast to a traditional CMS, Squidex is headless and does not provide the front end. This frees you up to choose a technology of your choice to create a thoroughly awesome user experience!
+## Deploy
 
-## How to Get Started?
+Pushing to `master` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
+which builds the site and publishes it to GitHub Pages.
 
-### I want to get started immediately with Squidex Cloud
+**One-time setup:** in the repo on GitHub, go to **Settings → Pages → Build and deployment →
+Source** and select **GitHub Actions**.
 
-Read our guide for new users and learn how to publish your first content with Squidex.
+By default the site is served at `https://squidex.github.io/squidex-docs2/`. To serve it at the
+custom domain `https://docs.squidex.io`, see the hosting notes at the top of
+[`docusaurus.config.js`](docusaurus.config.js).
 
-{% content-ref url="02-documentation/introduction-and-use-case.md" %}
-[introduction-and-use-case.md](02-documentation/introduction-and-use-case.md)
-{% endcontent-ref %}
+## Structure
 
-### I want to install Squidex on my own (virtual) machines
+| Path | Purpose |
+| --- | --- |
+| `docs/` | Documentation pages (Markdown/MDX) |
+| `static/assets`, `static/images` | Images referenced by the docs |
+| `static/img` | Logos and favicon |
+| `sidebars.js` | Sidebar navigation |
+| `docusaurus.config.js` | Site config, navbar, footer, redirects, search |
+| `src/css/custom.css` | Squidex brand theme |
+| `scripts/migrate-gitbook.mjs` | One-time GitBook → Docusaurus migration script (historical) |
+| `05-integrated/` | In-app help snippets fetched by the Squidex UI (not part of this site) |
 
-Follow our installation instructions to install Squidex on your own hardware.
+## Search
 
-{% content-ref url="01-getting-started/installation/" %}
-[installation](01-getting-started/installation/)
-{% endcontent-ref %}
+Search uses [Algolia DocSearch](https://docsearch.algolia.com). It needs three values,
+configured in the `algolia` block of [`docusaurus.config.js`](docusaurus.config.js):
 
-### I want to contribute as a developer or understand the architecture
+- `appId`, `apiKey` (the **public, search-only** key), `indexName`
 
-Check out our contributor guide with instructions how to build, run and extend Squidex.
+Get them one of two ways:
 
-{% content-ref url="01-getting-started/contributing-and-developing/" %}
-[contributing-and-developing](01-getting-started/contributing-and-developing/)
-{% endcontent-ref %}
+1. **Free DocSearch program** — apply at <https://docsearch.algolia.com/apply/>. Algolia crawls
+   the **live** site (so deploy first) and emails you the credentials and a crawler config.
+2. **Your own Algolia account** — create an index, run the
+   [DocSearch crawler](https://github.com/algolia/docsearch) against the built site, and use that
+   app's credentials.
+
+Provide the values via env vars at build time (`ALGOLIA_APP_ID`, `ALGOLIA_API_KEY`,
+`ALGOLIA_INDEX_NAME`) or edit the fallbacks in the config. Until real credentials are set, the
+search box renders but returns no results.
