@@ -163,9 +163,9 @@ const config = {
       // key (safe to commit); never put an admin/write key in this file.
       // Set them via env vars for the build, or replace the fallback strings below.
       algolia: {
-        appId: process.env.ALGOLIA_APP_ID || 'REPLACE_WITH_ALGOLIA_APP_ID',
-        apiKey: process.env.ALGOLIA_API_KEY || 'REPLACE_WITH_ALGOLIA_SEARCH_API_KEY',
-        indexName: process.env.ALGOLIA_INDEX_NAME || 'squidex-docs',
+        appId: process.env.ALGOLIA_APP_ID || 'OSNWZHPLBD',
+        apiKey: process.env.ALGOLIA_API_KEY || '22ab38bdb8d0d153a7752bbfc6b871a9',
+        indexName: process.env.ALGOLIA_INDEX_NAME || 'Squidex Docs',
         contextualSearch: true,
         // searchParameters: {},
       },
