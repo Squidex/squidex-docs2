@@ -582,7 +582,7 @@ const sidebars = {
           "label": "Squidex 3.0: API Compatibility"
         }
       ],
-      "collapsed": false
+      "collapsed": true
     }
   ],
 };
