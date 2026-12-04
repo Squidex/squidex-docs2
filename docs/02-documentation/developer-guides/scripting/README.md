@@ -76,46 +76,189 @@ In the editor you can define scripts for the following actions:
 
 ## Execution and Variables
 
-The scripts are executed in a Sandbox. You do not have access to the file system and only to allowed functions. Only the ES5 JavaScript syntax is implemented so far, which means you cannot use Lambda expressions, Promises or classes.
+The scripts are executed in a Sandbox. You do not have access to the file system and only to allowed functions. The latest ECMAScript 2024 (ES15) JavaScript syntax is implemented, which means you can use lambda expressions, Promises, or classes. For more details on supported features, refer to the [Jint ECMAScript Compatibility](https://github.com/sebastienros/jint/tree/v4.1.0?tab=readme-ov-file#supported-features)
 
 ### Variables
 
-All variables are accessible over the `ctx` (Context) variable. The following fields can be used for all scripts:
+All variables are accessible over the `ctx` (Context) variable.&#x20;
 
-| Name            | Type   | Description                                                                                                                                                                                                                                                                                                                                                                                    |
-| --------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ctx.appId`     | String | The ID of the current app.                                                                                                                                                                                                                                                                                                                                                                     |
-| `ctx.appName`   | String | The name of the current app.                                                                                                                                                                                                                                                                                                                                                                   |
-| `ctx.operation` | String | The name of the operation, as it is also used in the UI. For assets: "Query", "PrepareQuery", "Annotate", "Create", "Update", "Delete", "Move". For content: "Query", "PrepareQuery", "Create", "Update", "Delete", "Change". In addition to that for content "Published" is used when the status is changed to "Published" and "Unpublished" is used when the previous status is "Published". |
-| `ctx.user`      | Object | Information about the current user. See next table.                                                                                                                                                                                                                                                                                                                                            |
+The following fields can be used for all scripts:
 
-The user object has the following structure:
 
-| Field                 | Type    | Description                                                                                                                                                                                                                                                                                                                          |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ctx.user.id`         | String  | The ID of the user or the name of the client, if the update or query is invoked from a client.                                                                                                                                                                                                                                       |
-| `ctx.user.email`      | String  | The email address of the user, if the user is not a client.                                                                                                                                                                                                                                                                          |
-| `ctx.user.isClient`   | Boolean | True, if the current user is a client, false otherwise.                                                                                                                                                                                                                                                                              |
-| `ctx.user.claims.xxx` | String  | Each user has a list of claims. Claim are just key-value-pairs. Such a claim could be the display name of the user or the link to the profile picture. Most of them are not interesting for scripting, but you can also go to your profile and add custom properties as claims to your account and use them in the scripts or rules. |
+
+```javascript
+var ctx = {
+    // The ID of the current app.
+    appId: string,
+    
+    // The name of the current app.
+    appName: string,
+    
+    // The name of the operation, as it is also used in the UI.
+    // 
+    // For assets:
+    //  * Query
+    //  * PrepareQuery    Once for all assets
+    //  * Update
+    //  * Delete
+    //  * Move
+    //
+    // For content
+    //  * Query
+    //  * PrepareQuery    Once for all contents
+    //  * Create
+    //  * Update
+    //  * Delete
+    //  * Change
+    //  * Published
+    //  * Unpublished
+    operation: string,
+    
+    user: {
+        // The ID of the user or the name of the client,
+        // if the update or query is invoked from a client.
+        id: string,
+        
+        // The email address of the user, 
+        // if the user is not a client.
+        email: string,
+        
+        // True, if the current user is a client, false otherwise.
+        isClient: boolean,
+        
+        // Each user has a list of claims.
+        // Claim are just key-value-pairs. 
+        // Such a claim could be ... 
+        // * The display name of the user or
+        // * The link to the profile picture.
+        // 
+        // Most of them are not interesting for scripting,
+        // but you can also go to your profile and
+        // add custom properties as claims to your account 
+        // and use them in the scripts or rules.
+        claims: {
+            key: string
+        },
+    }
+}
+```
 
 #### Content Script Variables
 
 The following fields can be used for content scripts:
 
-| Name            | Type    | Description                                                                                                                                                                                         |
-| --------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ctx.contentId` | String  | The ID of the content item.                                                                                                                                                                         |
-| `ctx.data`      | Object  | The data for the content item as it is also described in the [Use Case introduction](../../introduction-and-use-case.md).                                                                           |
-| `ctx.dataOld`   | Object  | The old data of the content item as it is also described in the [Use Case introduction](../../introduction-and-use-case.md). Only for "Update" scripts. You can also use `ctx.oldData` as an alias. |
-| `ctx.permanent` | Boolean | For delete operations only. True when the content should be deleted permanently.                                                                                                                    |
-| `ctx.status`    | String  | The status of the content.                                                                                                                                                                          |
-| `ctx.statusOld` | String  | The old status of the content item. Only for "Change" scripts. You can also use `ctx.oldStatus` as an alias.                                                                                        |
+```javascript
+var ctx = {
+    ... ALL FROM ABOVE,
+    
+    // The ID of the content item.
+    contentId: string,
+    
+    // The data for the content item.
+    data: {
+        field: {
+            iv: any,
+        },
+        localizedField: {
+            en: any,
+            de: any,
+        }
+    },
+    
+    // The old data of the content item for 'Update' scripts.
+    dataOld: {
+        field: {
+            iv: any,
+        },
+        localizedField: {
+            en: any,
+            de: any,
+        }
+    },
+    
+    // Same as dataOld,
+    oldData: ...
+    
+    // The status of the content.
+    status: string,
+    
+    // The old status of the content item.
+    // For 'Change' scripts only.
+    statusOld: string,
+    
+    // True when the content should be deleted permanently.
+    // For 'Delete' scripts only.
+    permanent: boolean,
+}
+```
 
 #### Asset Script Variables
 
 The following fields can be used for Asset scripts:
 
-<table><thead><tr><th width="324.3333333333333">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>ctx.assetId</code></td><td>String</td><td>The ID of the asset.</td></tr><tr><td><code>ctx.asset</code></td><td>Object</td><td>The asset.</td></tr><tr><td><code>ctx.asset.fileHash</code> or<br><code>command.fileHash</code></td><td>String</td><td>The SHA256 hash of the file. Can be null for old files.</td></tr><tr><td><code>ctx.asset.fileName</code> or<br><code>command.fileName</code></td><td>String</td><td>The file name of the asset.</td></tr><tr><td><code>ctx.asset.fileSize</code> or<br><code>command.fileSize</code></td><td>Number</td><td>The size of the file in bytes.</td></tr><tr><td><code>ctx.asset.fileSlug</code> or<br><code>command.fileSlug</code></td><td>String</td><td>The URL slug of the asset.</td></tr><tr><td><code>ctx.asset.fileVersion</code></td><td>Number</td><td>The version of the file.</td></tr><tr><td><code>ctx.asset.isProtected</code> or<br><code>command.isProtected</code></td><td>Boolean</td><td>True, when the asset is not public.</td></tr><tr><td><code>ctx.asset.metadata</code> or<br><code>command.metadata</code></td><td>Object</td><td>The asset metadata.</td></tr><tr><td><code>ctx.asset.metadata['n']</code> or<br><code>command.metadata['n']</code></td><td>String</td><td>The asset metadata with name 'n'.</td></tr><tr><td><code>ctx.asset.mimeType</code> or<br><code>command.mimeType</code></td><td>String</td><td>The mime type.</td></tr><tr><td><code>ctx.asset.parentId</code> or<br><code>command.parentId</code></td><td>String</td><td>The ID of the parent folder. Empty for files without parent.</td></tr><tr><td><code>ctx.asset.parentPath</code> or<br><code>command.parentPath</code></td><td>Array[Object]</td><td>The full path in the folder hierarchy as array of folder infos.</td></tr><tr><td><code>ctx.command.permanent</code></td><td>Boolean</td><td>For delete operations only. True when the asset should be deleted permanently.</td></tr><tr><td><code>ctx.asset.tags</code> or<br><code>command.tags</code></td><td>String</td><td>The tags assigned to the asset.</td></tr></tbody></table>
+```javascript
+var ctx = {
+    ... ALL FROM ABOVE,
+    
+    // The ID of the asset.
+    assetId: string,
+    
+    // The asset.
+    asset: {
+        // The SHA256 hash of the file. Can be null for old files.
+        fileHash: string,
+        
+        // The file name of the asset, e.g. 'My File.png'
+        fileName: string,
+        
+        // The size of the file in bytes.
+        fileSize: nummber,
+        
+        // The URL slug of the asset, e.g. 'my-file.png'
+        fileSlug: string;
+        
+        // True, when the asset is not public.
+        isProtected: boolean,
+        
+        // The asset metadata.
+        metadata: {
+            // Example for images:
+            pixelWidth: number,
+            pixelHeight: number,
+            
+            // In general:
+            key: string,
+        },
+        
+        // The content type, e.g. 'image/png'.
+        mimeType: string,
+        
+        // The ID of the folder.
+        parentId: string,
+        
+        // All parent folders from the root to the current folder.
+        parentPath: [{
+            id: string,
+            folderName: string,
+        }],
+        
+        // True when the asset should be deleted permanently.
+        // For delete operations only. 
+        permanent: boolean,
+        
+        // The tags assigned to the asset.
+        tags: [
+            string,
+            string
+        ]
+    },
+};
+
+// Contains new values, when something has been changed.
+var command = {
+    // SEE: ctx.asset.    
+};
+```
 
 ### Methods
 
@@ -123,7 +266,33 @@ The following fields can be used for Asset scripts:
 
 These methods are used to make changes to the content item or to reject changes.
 
-<table><thead><tr><th width="235">Name</th><th>Description</th></tr></thead><tbody><tr><td><code>replace()</code></td><td>Content scripts only. Tells Squidex that you have made modifications to the <code>ctx.data</code> object and that this change should be applied to the content.</td></tr><tr><td><code>disallow()</code></td><td>Tells Squidex that this operation is not allowed and that a <code>403 (Forbidden)</code> status code should be returned. The user will see an alert in the Management UI.</td></tr><tr><td><code>reject(reason)</code></td><td>Tells Squidex that this operation is not valid and that a <code>400 (BadRequest)</code>status code should be returned. The user will see an alert in the Management UI.</td></tr><tr><td><code>complete()</code></td><td>Tells Squidex that the script should complete successfully.</td></tr></tbody></table>
+```javascript
+/**
+ * - Content scripts only.
+ * - Tells Squidex that you have made modifications to the ctx.data object.
+ * - This change should be applied to the content.
+ */
+function replace() {}
+
+/**
+ * - Tells Squidex that this operation is not allowed.
+ * - A 403 (Forbidden) status code should be returned.
+ * - The user will see an alert in the Management UI.
+ */
+function disallow() {}
+
+/**
+ * - Tells Squidex that this operation is not valid.
+ * - A 400 (BadRequest) status code should be returned.
+ * - The user will see an alert in the Management UI.
+ */
+function reject(reason) {}
+
+/**
+ * - Tells Squidex that the script should complete successfully.
+ */
+function complete() {}
+```
 
 #### Helper Methods
 
@@ -133,11 +302,86 @@ Squidex provides a set of general helper functions for scripting and rule format
 
 In addition to that, there are also methods that are only available for scripting.
 
-<table><thead><tr><th width="314">Name</th><th>Description</th></tr></thead><tbody><tr><td><ul><li><code>getJSON(url,</code> <br>   <code>callback, headers?)</code></li><li><code>postJSON(url, body,</code> <br>   <code>callback, headers?)</code></li><li><code>putJSON(url, body,</code> <br>   <code>callback, headers?)</code></li><li><code>patchJSON(url, body,</code><br>   <code>callback, headers?)</code></li><li><code>deleteJSON(url,</code><br>   <code>callback, headers?)</code></li></ul></td><td>Makes a request to the defined URL. If the request succeeds with a HTTP response status code (2XX) and a valid JSON response is returned the callback is invoked and the JSON response is passed to the callback as a JSON object. The script fails otherwise. You can also pass in an object with headers</td></tr><tr><td><code>getReferences(ids,</code><br>    <code>callback)</code></td><td>Queries the content items with the specified IDs and invokes the callback with the resulting content items when the request has been completed. If the current user does not have permissions to read the content items, the callback is invoked with an empty array.</td></tr><tr><td><code>getReference(id,</code><br>    <code>callback)</code></td><td>Queries the content item with the specified ID and invokes the callback with an array that includes the resulting content item when the request has been completed. If the current user does not have permissions to read the content item, the callback is invoked with an empty array.</td></tr><tr><td><code>getAssets(ids,</code><br>    <code>callback)</code></td><td>Queries the assets with the specified IDs and invokes the callback with the resulting assets when the request has been completed. If the current user does not have permissions to read assets, the script will fail.</td></tr><tr><td><code>getAsset(id,</code><br>    <code>callback)</code></td><td>Queries the asset with the specified ID and invokes the callback with an array that includes the resolved asset when the request has been completed. If the current user does not have permissions to read assets, the script will fail.</td></tr><tr><td><code>getAssetV2(id,</code><br>    <code>callback)</code></td><td>Queries the asset with the specified ID and invokes the callback with a a single asset when the request has been completed. If the current user does not have permissions to read assets, the script will fail.</td></tr><tr><td><code>getAssetText(asset,</code><br>    <code>callback)</code></td><td>Takes the specified asset and computes the text. The asset can not be larger than 4 MB, otherwise an error is returned.</td></tr><tr><td><code>getAssetBlurHash(asset,</code><br>    <code>callback)</code></td><td>Takes the specified asset and computes the blur hash. <br>Read more: <a href="https://blurha.sh/">https://blurha.sh/</a></td></tr><tr><td><code>translate(</code><br>    <code>text,</code><br>    <code>targetLanguage,</code><br>    <code>callback,</code><br>    <code>sourceLanguage?)</code></td><td>Translates a given text to the target language and invokes the callback with the translated text when completed. The source language is usually detected automatically, but can be passed in and usually provides better results.</td></tr><tr><td><code>generate(prompt,</code><br>    <code>callback)</code></td><td>Generates content described by the prompt using OpenAI or other services and invokes the callback with the generated text.</td></tr></tbody></table>
+```javascript
+/**
+ * - Makes a request to the defined URL.
+ * - If the request succeeds with a HTTP response status code (2XX) and a valid JSON response is returned
+ *   the callback is invoked and the JSON response is passed to the callback as a JSON object.
+ * - The script fails otherwise.
+ * - You can also pass in an object with headers.
+ * - If ignoreError is true, non-2XX responses return an object with the schema instead of throwing.
+ *   { statusCode: number, headers: { [key: string]: string }, body: string }
+ */
+function getJSON(url, callback, headers?, ignoreError?) {}
+function postJSON(url, body, callback, headers?, ignoreError?) {}
+function putJSON(url, body, callback, headers?, ignoreError?) {}
+function patchJSON(url, body, callback, headers?, ignoreError?) {}
+function deleteJSON(url, callback, headers?, ignoreError?) {}
+
+/**
+ * - Queries the content items with the specified IDs.
+ * - Invokes the callback with the resulting content items when the request has been completed.
+ * - If the current user does not have permissions to read the content items, the callback is invoked with an empty array.
+ */
+function getReferences(ids, callback) {}
+
+/**
+ * - Queries the content item with the specified ID.
+ * - Invokes the callback with an array that includes the resulting content item when the request has been completed.
+ * - If the current user does not have permissions to read the content item, the callback is invoked with an empty array.
+ */
+function getReference(id, callback) {}
+
+/**
+ * - Queries the assets with the specified IDs.
+ * - Invokes the callback with the resulting assets when the request has been completed.
+ * - If the current user does not have permissions to read assets, the script will fail.
+ */
+function getAssets(ids, callback) {}
+
+/**
+ * - Queries the asset with the specified ID.
+ * - Invokes the callback with an array that includes the resolved asset when the request has been completed.
+ * - If the current user does not have permissions to read assets, the script will fail.
+ */
+function getAsset(id, callback) {}
+
+/**
+ * - Queries the asset with the specified ID.
+ * - Invokes the callback with a single asset when the request has been completed.
+ * - If the current user does not have permissions to read assets, the script will fail.
+ */
+function getAssetV2(id, callback) {}
+
+/**
+ * - Takes the specified asset and computes the text.
+ * - The asset can not be larger than 4 MB, otherwise an error is returned.
+ */
+function getAssetText(asset, callback) {}
+
+/**
+ * - Takes the specified asset and computes the blur hash.
+ * - Read more: https://blurha.sh/
+ */
+function getAssetBlurHash(asset, callback) {}
+
+/**
+ * - Translates a given text to the target language.
+ * - Invokes the callback with the translated text when completed.
+ * - The source language is usually detected automatically, but can be passed in and usually provides better results.
+ */
+function translate(text, targetLanguage, callback, sourceLanguage?) {}
+
+/**
+ * - Generates content described by the prompt using OpenAI or other services.
+ * - Invokes the callback with the generated text.
+ */
+function generate(prompt, callback) {}
+```
 
 ## Use Cases
 
-### Debugging: Write the Context to a Field
+### Write the Context to a Field
 
 If you want to understand your data structure and the context object, you can just write it to a string field.
 
@@ -239,6 +483,35 @@ getJSON(url, function(result) {
 ```
 
 When you make an asynchronous call to another service or content, the script engine cannot stop the script automatically. Therefore, it is very important to finish the script with a call to `replace()`, even if you do not make a change to the content data.
+
+### Advanced Use Case with Modern ECMAScript
+
+Using async/await with an Immediately Invoked Function Expression (IIFE) eliminates the complexity of callback-based patterns and enables clean asynchronous code. This approach is ideal for handling multiple external service calls or avoiding callback hell.
+
+```javascript
+const data = ctx.data;
+const url = 'https://jsonplaceholder.typicode.com/todos/1';
+
+function todoRequest(url) {
+    return new Promise((resolve, reject) => {
+        getJSON(url, (result) => {
+            result.id === 1 ? resolve(result) : reject(new Error('failure'));
+        });
+    });
+}
+
+(async () => {
+    try {
+        const todo = await todoRequest(url);
+        data.title.iv = todo.title;
+
+        // Tell Squidex that the content should be replaced.
+        replace();
+    } catch(ex) {
+        reject(ex.message);
+    }
+})()
+```
 
 ## Restrictions
 

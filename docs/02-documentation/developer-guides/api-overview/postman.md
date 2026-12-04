@@ -25,7 +25,7 @@ Postman is a free collaboration platform for API development and a good way to g
 
 If you do not yet have an App, you can refer to one of the quick start guides to create an App that has a pre-defined schema and sample content.
 
-[Broken link](broken-reference)
+[Quick Start Guides](../../../01-getting-started/quick-start-guides/README.md)
 
 Alternatively, if you wish to create an app from scratch and learn how to create a schema and add content then the following link is a good place to start.
 

@@ -46,7 +46,24 @@ To build for the project-pages URL instead (`https://squidex.github.io/squidex-d
 | `docusaurus.config.js` | Site config, navbar, footer, redirects, search |
 | `src/css/custom.css` | Squidex brand theme |
 | `scripts/migrate-gitbook.mjs` | One-time GitBook → Docusaurus migration script (historical) |
-| `05-integrated/` | In-app help snippets fetched by the Squidex UI (not part of this site) |
+| `integrated-help/` | **Canonical** in-app help snippets (edit these) |
+| `05-integrated/` | Generated mirror of `integrated-help/` — **do not edit** |
+
+## In-app help (`integrated-help/` and `05-integrated/`)
+
+The Squidex admin UI loads contextual help straight from a fixed raw GitHub path:
+`https://raw.githubusercontent.com/squidex/squidex-docs2/master/05-integrated/<page>.md`.
+Raw URLs can't redirect, and older/self-hosted Squidex installs are pinned to that path, so
+`05-integrated/` must keep serving those files.
+
+Edit help content in **`integrated-help/`** only, then run:
+
+```bash
+npm run sync-help   # regenerates 05-integrated/ as an exact copy
+```
+
+Commit both folders. CI fails if they drift out of sync. (These files are not part of the
+documentation site.)
 
 ## Search
 
