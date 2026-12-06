@@ -65,6 +65,10 @@ const config = {
           // Keep the "01-", "02-", "04-" folder prefixes in doc ids and URLs so the
           // former GitBook paths (and the redirects below) stay valid.
           numberPrefixParser: false,
+          // Show git-based "Last updated" info. The deploy workflow checks out with
+          // fetch-depth: 0, so the full history is available for accurate timestamps.
+          showLastUpdateTime: true,
+          showLastUpdateAuthor: true,
         },
         blog: false,
         theme: {
