@@ -55,7 +55,7 @@ The `config` feature of the utility is used to manage configurations.
 .\sq.exe config add [APP_NAME] [CLIENT_ID] [CLIENT_SECRET]
 ```
 
-![Adding an app configuration](/assets/2023-02-21_23-03.png)
+![Adding an app configuration](/images/squidex/adding-an-app-configuration.png)
 
 ### STEP 2: Show all Configurations
 
@@ -63,7 +63,7 @@ The `config` feature of the utility is used to manage configurations.
 .\sq.exe config list
 ```
 
-![List all added configurations](/assets/2023-02-21_23-07.png)
+![List all added configurations](/images/squidex/list-all-added-configurations.png)
 
 To view the configurations as a table use `-t` or `--table`.
 
@@ -72,7 +72,7 @@ To view the configurations as a table use `-t` or `--table`.
 .\sq.exe config list --table
 ```
 
-![List all added configurations in a table](/assets/2023-02-21_23-08.png)
+![List all added configurations in a table](/images/squidex/list-all-added-configurations-in-a-table.png)
 
 ### STEP 3: Switch to Another Config
 
@@ -126,7 +126,7 @@ The CLI creates a set of sample configuration files that begin with \_\_ (see sc
 
 The screenshot below shows a typical folder structure with sample configuration files:
 
-![Use Case - Create Sample Configuration files](/assets/2023-03-02_20-00.png)
+![Use Case - Create Sample Configuration files](/images/squidex/use-case-create-sample-configuration-files.png)
 
 The CLI also generates JSON schema files that are referenced by the configuration files and provide basic intelligence features in editors such as [Visual Studio Code](https://code.visualstudio.com). You will see error messages when you do not follow the JSON schema. Do also look out for additional errors that might occur when synchronizing your configuration.
 
@@ -187,7 +187,7 @@ For example, in the following screenshot we are exporting the configuration of a
 .\sq.exe sync out blog-with-squidex
 ```
 
-![Synchronize out / Export configuration from app to folder](/assets/2023-03-02_20-22.png)
+![Synchronize out / Export configuration from app to folder](/images/squidex/synchronize-out-export-configuration-from-app-to-folder.png)
 
 The `sync out` command also provide flags to control the synchronization process.
 
@@ -381,11 +381,11 @@ For example `--help` at the utility level will show all features the CLI support
 
 `.\sq.exe --help`
 
-![Help Example 1](/assets/2023-03-01_12-28.png)
+![Help Example 1](/images/squidex/help-example-1.png)
 
 Similarly a `--help` parameter after a feature gives information about all the commands the feature supports. For example:
 
 `.\sq.exe config --help`
 
-![Help Example 2](/assets/2023-03-01_12-30.png)
+![Help Example 2](/images/squidex/help-example-2.png)
 

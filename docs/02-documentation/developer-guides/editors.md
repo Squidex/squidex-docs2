@@ -10,7 +10,7 @@ Custom editors enable developers to replace the default editors with HTML5 appli
 
 Technically speaking, a UI editor lives in a sandboxed `iframe`,which interacts with the web application through a small SDK using messaging. This SDK is a proxy of the Angular [ControlValueAccessor](https://angular.io/api/forms/ControlValueAccessor), without having the dependencies of Angular itself.
 
-![Using an custom editor for a field](/assets/2023-01-04_22-34.png)
+![Using an custom editor for a field](/images/squidex/using-an-custom-editor-for-a-field.png)
 
 Let's take a look at what the code looks like:
 
@@ -167,7 +167,7 @@ Required Field Type: `string`
 
 Reference: [the CKEditor sample](https://squidex.github.io/squidex-samples/editors/cke-simple.html)
 
-![Example of a field using the simple CKE editor](/assets/2023-01-04_22-48.png)
+![Example of a field using the simple CKE editor](/images/squidex/example-of-a-field-using-the-simple-cke-editor.png)
 
 Clone the sample and configure the CKE editor as you need it.
 
@@ -179,7 +179,7 @@ Reference: [the country selector sample](https://squidex.github.io/squidex-sampl
 
 Let's assume in the _FoodCrunch_ use case, that a field needs to be added with the information about the country the startup is from. This can be achieved using the country selector editor:
 
-![Country selector editor](/assets/2023-01-04_22-57.png)
+![Country selector editor](/images/squidex/country-selector-editor.png)
 
 ### 3. Product Taxonomy
 
@@ -209,7 +209,7 @@ The data format is a list of URL like paths for each product category that will 
 
 Citing the _FoodCrunch_ use case again, let's say there's need to use a taxonomy to tag startups based on their operations:
 
-![Product Taxonomy](/assets/2023-01-05_11-47.png)
+![Product Taxonomy](/images/squidex/product-taxonomy.png)
 
 ### 4. JSON Tree
 
@@ -219,7 +219,7 @@ Reference: [the jsTree editor sample](https://squidex.github.io/squidex-samples/
 
 Create a visual tree for a JSON object. For example, one of the food startups wants to show a visual tree of the locations they operate in around the world:
 
-![JSON Tree](/assets/2023-01-05_12-05.png)
+![JSON Tree](/images/squidex/json-tree.png)
 
 ### 5. JSON Schema Editor
 
@@ -231,7 +231,7 @@ This editor downloads the JSON schema from the URL that is defined via the URL f
 
 [the react-jsonschema editor sample (with schema)](https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json)
 
-![JSON Schema from external URL](/assets/2023-01-05_12-50.png)
+![JSON Schema from external URL](/images/squidex/json-schema-from-external-url.png)
 
-![JSON schema used in the example above](/assets/2023-01-05_12-53.png)
+![JSON schema used in the example above](/images/squidex/json-schema-used-in-the-example-above.png)
 

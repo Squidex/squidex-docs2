@@ -1,113 +1,119 @@
-# Docs TODO — Top 20 Improvements
+# Docs TODO — content gaps vs. the current Squidex feature set
 
-A prioritized list of changes for the Squidex documentation (Docusaurus site at
-https://docs.squidex.io). Each item notes *why* and *where*. Findings are grounded in
-the current repo state; the production build (`npm run build`) is currently clean of
-broken links.
+Comparison of the docs in this repo against Squidex capabilities through **v7.24.0 (2026‑09‑28)**,
+based on the [Squidex CHANGELOG](https://github.com/Squidex/squidex/blob/master/CHANGELOG.md).
 
-Legend: 🔴 high impact · 🟡 medium · 🟢 polish
+Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented · 🟡 thin/stale content.
 
 ---
 
-## Content correctness & migration cleanup
+## 🔴 Factually wrong or misleading right now
 
-- [x] **1. 🔴 Fix "raw URL as link text" everywhere (~118 occurrences).** GitBook migration
-  left links like `[https://github.com/squidex/squidex](https://github.com/squidex/squidex)`
-  that render the full URL as the visible text. Replace with descriptive labels
-  (e.g. "the Squidex GitHub repo"). Find them with:
-  `grep -rnoE "\[https?://[^]]+\]\(https?://[^)]+\)" docs`.
+1. ✅ **Rewrite the Rules docs for the new Flows system.**
+   `docs/02-documentation/concepts/rules.md` (and the whole `rule-formatting/` section) describes the
+   old *Trigger → Action* model. v7.19.0 replaced it with a **flows** system ("Rules: New workflow
+   (flows) system"). The page is now structurally wrong: it should explain flows, flow steps, and how
+   existing rules map onto them. Highest‑impact item on this list.
 
-- [x] **2. 🔴 Fix bare `.md` / path link text on the landing page.** `docs/README.md` shows
-  link text like `introduction-and-use-case.md` and `installation`. These read like broken
-  internal references to users. Give them human labels ("Introduction & first steps",
-  "Installation instructions").
+2. ✅ **Fix the false GraphQL‑mutations statement.**
+   `api-overview/README.md` says *"Mutations have not yet been implemented…"*. GraphQL mutations exist
+   (v7.14.0 fixed JSON variables in mutations, implying they shipped earlier). Remove the claim and add
+   a short mutations section with an example.
 
-- [x] **3. 🔴 Resolve "coming soon" / unfinished sections.** Either write the content or
-  remove the promise. Known spots:
-  - `docs/01-getting-started/installation/external-identity-providers/README.md:9` ("More options coming soon.")
-  - `docs/02-documentation/concepts/notifications.md:25` ("installation instructions (coming soon)").
+3. ✅ **Correct the content‑status / "Archived" description.**
+   `concepts/content/README.md` lists only Draft / Published / Archived and barely mentions workflows.
+   Status is workflow‑driven and configurable; rewrite to reference the Workflows concept rather than a
+   fixed 3‑state model.
 
-- [x] **4. 🟡 Verify the stray GitBook tag in Liquid docs.** `rule-formatting/liquid.md:51`
-  contains `{% asset 'ref', id %}` — confirm this is intended Liquid syntax (likely yes) and
-  not a half-migrated GitBook block; fence/escape it so MDX/Markdown renders it verbatim.
+4. ✅ **Fix the DateTime API example typo.**
+   In `concepts/schemas/README.md` the DateTime sample is `"iv": 2021-01-10T00:00:00z"` — missing the
+   opening quote and lowercase `z`. Should be a valid quoted ISO‑8601 string.
 
-## Freshness & accuracy
+5. ✅ **Audit the Cloud CDN section.**
+   *Done:* `api-overview/README.md` no longer marks the CDN as BETA. It is implemented via Fastly, the
+   `contents.squidex.io` endpoints are current, and the "costs reduced by 50%" claim still holds and was kept.
 
-- [x] **5. 🔴 Refresh framework versions in quick-start guides.** Angular, React and Vue blog
-  guides all require "Node.js 16 or above"
-  (`quick-start-guides/*.md:15`). Node 16 is EOL — bump to a current LTS and re-test the steps.
+---
 
-- [x] **6. 🟡 Audit SDK version guidance.** `.NET` SDK pages split on v15
-  (`software-development-kits/net-standard/`), Java shows `1.0.0`, and PHP/TypeScript pages
-  need a currency check against published package versions. Confirm each version/package
-  name is still shipping and update code snippets.
+## 🟠 Major features with no documentation
 
-- [x] **7. 🟡 Re-check `.NET` DI example links.** Several SDK pages link to
-  `aspnetcore-7.0` docs. Point to a current/"latest" ASP.NET Core version to avoid a dated
-  feel.
+6. ✅ **AI features (OpenAI / DALL·E).** Documented in `concepts/ai.md`: the chat assistant with
+   conversation history (v7.19.0), text/article generation with `<IMG>` image placeholders (v7.14.0),
+   DALL·E image generation, AI schema generation (v7.21.0), and the `CHATBOT__OPENAI__*` configuration.
 
-- [x] **8. 🟡 Review deprecated/legacy hosting platforms.** `install-on-heroku.md` (and its
-  mention in `installation/README.md`) — Heroku's free tier is gone; confirm the platform is
-  still supported/recommended or mark it legacy. Do the same sweep across the other
-  `platforms/install-on-*.md` pages for stale provider UI/screenshots.
+7. ✅ **Rich Text field.** Added a Rich Text field-type section to `concepts/schemas/README.md`
+   (JSON document, GraphQL `html`/`markdown`/`text` rendering, embedded assets/content and the
+   `plainHtml` node), and added the Rich Text option to the String-editor list.
 
-- [x] **9. 🟡 Confirm the 3.0 API compatibility page still belongs under `04-next`.**
-  `docs/04-next/3.0-compatibility.md` documents a 2.0→3.0 transition that is years old. Decide
-  whether it is historical reference (move/relabel) or should be retired.
+8. ✅ **Database / storage backends.** Added a "Database and storage" section to
+   `installation/configuration.md` covering `STORE__TYPE` / `EVENTSTORE__TYPE`, the SQL providers
+   (Postgres, MySQL, SQL Server) with the MySQL caveats, the MongoDB derivates (FerretDB, DocumentDB,
+   CosmosDB) and the `assetStore` options.
 
-- [x] **10. 🟢 Keep the roadmap pointer current.** `roadmap.md` points to a Trello board;
-  verify the board is still maintained and public, or replace with wherever the roadmap lives
-  now.
+9. ✅ **Content export to CSV/JSON.** v7.24.0 added background export jobs
+   (`POST apps/{app}/schemas/{schema}/contents/export`) and an export dialog. Document it in the content
+   and API sections.
 
-## Metadata, SEO & navigation
+10. ✅ **Bulk / update statements (Upsert, Update, Patch).** Added a "Bulk operations" section to
+    `api-overview/README.md` documenting `POST /api/content/{app}/{schema}/bulk`, every job type
+    (Upsert, Create, Update, Patch, ChangeStatus, Delete, Validate), the job fields and request
+    options, with an example and a note about the asset bulk endpoint.
 
-- [x] **11. 🟡 Add `description:` front matter to pages missing it.** Improves SEO and search
-  snippets. Missing on at least: `installation/configuration.md`, `installation/install-docker.md`,
-  `platforms/install-on-azure-arm.md`, `platforms/README.md`, `installation/README.md`,
-  `developer-guides/README.md`.
+11. ✅ **Auto‑translation.** Added an "Automatic Translation" section to `concepts/localization.md`
+    covering the **Autotranslate** UI action, the DeepL / Google Cloud provider configuration keys and
+    a pointer to the `translate` scripting helper (already documented in the scripting reference's
+    Execution and Variables page).
 
-- [x] **12. 🟡 Enable "Last updated" (and optionally reading time) on docs.** Add
-  `showLastUpdateTime` / `showLastUpdateAuthor` to the `docs` preset options in
-  `docusaurus.config.js`. Readers currently can't tell how fresh a page is.
+12. ✅ **Asset scripting.** Already covered on this branch: the scripting `README.md` documents how to
+    define asset scripts (Annotate/Create/Move/Delete/Update) and `scripting/execution-and-variables.md`
+    documents the asset `ctx` variables and the `command` object. No further change needed.
 
-- [x] **13. 🟢 Add a custom 404 page.** Given the volume of migrated/redirected URLs, a helpful
-  404 (`src/pages/404.js`) with search + top links reduces dead-ends when a redirect is missed.
+13. ✅ **Cron‑job rule/flow trigger.** Already documented in `concepts/rules.md`: the Cron job trigger
+    is listed in the triggers table with the 4‑hour minimum interval note. No further change needed.
 
-- [x] **14. 🟢 Tighten broken-link policy once content is clean.** Build is clean today, so
-  consider switching `onBrokenLinks` / `onBrokenAnchors` from `'warn'` to `'throw'` in
-  `docusaurus.config.js` to prevent regressions in CI.
+14. ✅ **Content indexes.** Added an "Indexes" section (UI tab + `indexes` API endpoints, background
+    job behaviour) and a "Deleting a Schema" section (soft vs. `?permanent=true` deletion) to
+    `concepts/schemas/README.md`.
 
-## Clarity & structure
+15. ✅ **New schema field capabilities.** Added a "Search Fields" section (up to 4 contains-match
+    fields alongside the full-text index) and a "User Info" field type (API key + role, `ApiKey`
+    auth header, Default Role) to `concepts/schemas/README.md`.
 
-- [x] **15. 🟡 Split the giant scripting reference.** `developer-guides/scripting/README.md`
-  is ~500+ lines covering many topics. Break into subpages (basics, HTTP requests, helper
-  methods, examples) with a short overview, so each is navigable and linkable.
+---
 
-- [x] **16. 🟡 Clarify Cloud vs. self-hosted base URLs in examples.** Many samples hardcode
-  `https://cloud.squidex.io` (~26 pages). Add a consistent note that self-hosters should
-  substitute their own domain, ideally via a reusable snippet/callout.
+## 🟡 Thin, empty, or stale pages
 
-- [x] **17. 🟢 Standardize admonitions.** Convert prose "Note:/Important:/Hint:" lines to
-  Docusaurus admonitions (`:::note`, `:::tip`, `:::caution`) for consistent styling and
-  scannability across the docs.
+16. ✅ **Empty landing pages.** Filled `concepts/README.md` with a grouped index of all concept pages,
+    and `software-development-kits/README.md` with an overview table of the four SDKs.
 
-## Assets & quality
+17. ✅ **Reconcile the SDK list.** Updated the SDK landing page description and added a table listing
+    .NET (`Squidex.ClientLibrary`), TypeScript/JavaScript (`@squidex/squidex`), Java (`io.squidex:squidex`)
+    and PHP (`squidex/squidex`) with their registries, plus a note that the TypeScript SDK is the JS/Node
+    one (no separate JS package).
 
-- [x] **18. 🟡 Audit images (~376 referenced).** Check for missing/oversized/retina-blurry
-  screenshots, and add meaningful `alt` text for accessibility. Replace any screenshots that
-  show an outdated admin UI.
+18. ✅ **Flesh out the Content concept page.** Added "Versions and History" (version/ETag, view/compare/
+    restore, the `GET .../{id}/{version}` endpoint), "Drafts" (New Draft, published vs. draft, `X-Unpublished`)
+    and "Editing Multiple Items" (list multi-select + the bulk API) sections to `concepts/content/README.md`.
 
-- [x] **19. 🟢 Add a link checker to CI.** External links (forum, Trello, cloud endpoints,
-  third-party docs) aren't validated by the build. Add a scheduled external-link check so dead
-  outbound links get caught over time.
+19. ✅ **Team‑level identity / custom OIDC.** Added a "Single Sign-On with a Custom OIDC Server" section to
+    `concepts/teams.md` (domain, display name, authority, client, DNS verification, auth API), an "Additional
+    OIDC Options" table incl. the `oidcPrompt` parameter to `installation/install-identity.md`, and
+    cross-links from `external-identity-providers/README.md`.
 
-- [x] **20. 🟢 Review landing/entry experience.** `docs/README.md` is a thin welcome. Consider a
-  clearer "choose your path" layout (Cloud vs. self-host vs. contributor), prominent search,
-  and links to the most-visited pages (API, rules, schemas) to orient new users.
+20. **Refresh stale references, screenshots and scripting reference.**
+    - ✅ Verified Subscriptions pricing / API limits in `subscriptions.md` against the live pricing page
+      (Free 20k, Basic 100k/300k, Pro 500k/1.5M, Business 1.5M/4.5M, 0.2€ / 1000 overage) — still current.
+    - ✅ Confirmed the Roadmap Trello board link in `roadmap.md` still resolves to the public "Squidex
+      Roadmap" board — still canonical.
+    - ✅ Added the scripting `console.log/info/warn/error/debug` helpers to
+      `developer-guides/scripting/execution-and-variables.md`.
+    - ⬜ **Remaining:** audit/reshoot the dated 2022–2023 `static/images/squidex/*.png` screenshots (dark
+      theme / current UI). This is a large, self-contained migration (define a shot in `screenshots/shots.ts`
+      per image, capture against a configured instance, repoint each doc) — best done as its own effort.
 
 ---
 
 ### Notes
-- Keep `05-integrated/` untouched here — those files are in-app help loaded from a hard-coded
-  raw-GitHub path and are not part of this site (see `CLAUDE.md`).
-- Re-run `npm run build` after changes; it should continue to report no broken links/anchors.
+- `04-next/3.0-compatibility.md` is already clearly marked as a historical reference — leave as‑is.
+- Several items above pair a *concept* page with an *API/developer‑guide* page; update both so they stay
+  consistent.

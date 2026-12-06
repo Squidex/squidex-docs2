@@ -43,55 +43,55 @@ Over the course of this installation you will create the following resources:
 
 Visit [MongoDB Atlas on Google Cloud](https://www.mongodb.com/cloud/atlas/mongodb-google-cloud) and click **Start Free** (1).
 
-![Create MongoDB Step 1](/images/started/gcp/2022-10-20_07-33.png)
+![Create MongoDB Step 1](/images/gcp/create-mongodb-step-1.png)
 
 Register by clicking **Sign up with Google** (2) and sign-in using your existing Google Cloud credentials. This is the fastest way to register. On successful registration and login you will be redirected to the cloud.mongodb.com portal _Projects_ page.
 
-![Create MongoDB Step 2](/images/started/gcp/2022-10-20_07-37.png)
+![Create MongoDB Step 2](/images/gcp/create-mongodb-step-2.png)
 
 Start by creating a project. Click **New Project** (3).
 
-![Create MongoDB Step 3](/images/started/gcp/2022-10-20_07-46.png)
+![Create MongoDB Step 3](/images/gcp/create-mongodb-step-3.png)
 
 Provide a project name such as _Squidex_ (4) and click **Next** (5) to continue.
 
-![Create MongoDB Step 4](/images/started/gcp/2022-10-20_07-51.png)
+![Create MongoDB Step 4](/images/gcp/create-mongodb-step-4.png)
 
 Finish project creation by clicking **Create Project** (6).
 
-![Create MongoDB Step 5](/images/started/gcp/2022-10-20_07-53.png)
+![Create MongoDB Step 5](/images/gcp/create-mongodb-step-5.png)
 
 The next step is to create the MongoDB database. Click **Build a Database** (7) to start.
 
-![Create MongoDB Step 6](/images/started/gcp/2022-10-20_07-56.png)
+![Create MongoDB Step 6](/images/gcp/create-mongodb-step-6.png)
 
 Select **Create** under _Shared_ which provides 1 free cluster.
 
-![Create MongoDB Step 7](/images/started/gcp/2022-10-20_07-58.png)
+![Create MongoDB Step 7](/images/gcp/create-mongodb-step-7.png)
 
 Ensure again that **Free Shared** (9) option is selected, click **Google Cloud** (10), select a region of choice (11) and click **Create Cluster** (12).
 
-![Create MongoDB Step 8](/images/started/gcp/2022-10-20_08-31.png)
+![Create MongoDB Step 8](/images/gcp/create-mongodb-step-8.png)
 
 In the next step, set Security details. Enter a Username (13) and Password (14) of choice (or click Autogenerate Secure Password to get one generated). Click **Create User** (15).
 
-![Create MongoDB Step 10](/images/started/gcp/2022-10-20_08-12.png)
+![Create MongoDB Step 10](/images/gcp/create-mongodb-step-10.png)
 
 Finally, add network access permissions so Squidex can talk to it. Ensure **My Local Environment** (16) is selected, enter 0.0.0.0/0 (17) for IP Address and any Description (18). Click **Add Entry** (19).
 
-![Create MongoDB Step 11](/images/started/gcp/2022-10-20_08-15.png)
+![Create MongoDB Step 11](/images/gcp/create-mongodb-step-11.png)
 
 Click **Finish and Close**. This will redirect you to the Database Deployments page similar to the screenshot below.
 
-![Create MongoDB Step 12](/images/started/gcp/2022-10-20_12-45.png)
+![Create MongoDB Step 12](/images/gcp/create-mongodb-step-12.png)
 
 You will need the connection information for this MongoDB for use in the app configuration later. To copy the connection string click **Connect** (20) and then select **Connect your application** (21).
 
-![Create MongoDB Step 13](/images/started/gcp/2022-10-20_12-41.png)
+![Create MongoDB Step 13](/images/gcp/create-mongodb-step-13.png)
 
 Select C#/.NET (22) & 2.13 or later (23), copy the connection string (24) and click **Close** (24)
 
-![Create MongoDB Step 14](/images/started/gcp/2022-10-20_12-44.png)
+![Create MongoDB Step 14](/images/gcp/create-mongodb-step-14.png)
 
 This completes creating the free MongoDB Atlas cluster.
 
@@ -99,7 +99,7 @@ This completes creating the free MongoDB Atlas cluster.
 
 The following steps require Google cloud CLI, which can be installed on your development machine or you can use the Cloud Shell. The later is preferred for convenience. To launch Cloud Shell click  on the google cloud web console next to the search bar.
 
-![Upload Squidex image to Artifact Registry](/images/started/gcp/2022-10-20_18-24.png)
+![Upload Squidex image to Artifact Registry](/images/gcp/upload-squidex-image-to-artifact-registry.png)
 
 Run the following commands in sequence to create an Artifact Registry, download the latest Squidex from dockerhub and push it to Artifact Registry.
 
@@ -139,15 +139,15 @@ Follow the steps below to create a Cloud Storage bucket for Squidex assets.
 
 Sign into Google Cloud Console and navigate to Cloud Storage page. Select **Buckets** (1) (should be already selected) and click **+ Create** (2).
 
-![Create Bucket Step 2](/images/started/gcp/2022-10-20_00-32.png)
+![Create Bucket Step 2](/images/gcp/create-bucket-step-2.png)
 
 Enter a unique name (3) for the bucket and click **Create** (4). You can leave the rest of the settings as it is or feel free to modify them as per needs.
 
-![Create Bucket Step 3](/images/started/gcp/2022-10-20_00-49.png)
+![Create Bucket Step 3](/images/gcp/create-bucket-step-3.png)
 
 You may be prompted with a message. Click **Confirm** (5).
 
-![Create Bucket Step 4](/images/started/gcp/2022-10-20_00-52.png)
+![Create Bucket Step 4](/images/gcp/create-bucket-step-4.png)
 
 You will be taken to the bucket page. This completes the storage bucket creation step.
 
@@ -155,11 +155,11 @@ You will be taken to the bucket page. This completes the storage bucket creation
 
 Navigate to Cloud Run page in Google Cloud. Click **+ Create Service** (1) to begin.
 
-![Create Cloud Run Step 1](/images/started/gcp/2022-10-20_13-21.png)
+![Create Cloud Run Step 1](/images/gcp/create-cloud-run-step-1.png)
 
 Click **Select** (2), choose **Artifact Registry** tab and select (3) the Squidex image added earlier. Click **Select** (4) to continue.
 
-![Create Cloud Run Step 2](/images/started/gcp/2022-10-20_13-24.png)
+![Create Cloud Run Step 2](/images/gcp/create-cloud-run-step-2.png)
 
 A Service name (5) is already assigned, modify this if needed. Set **Minimum number of instance** to _1_ and **Maximum number of instance** to _1_ (6).
 
@@ -169,15 +169,15 @@ At this point Squidex has not been tested for autoscaling on Cloud Run, setting 
 
 :::
 
-![Create Cloud Run Step 3](/images/started/gcp/2022-10-20_13-29.png)
+![Create Cloud Run Step 3](/images/gcp/create-cloud-run-step-3.png)
 
 Scroll down and select **Allow all traffic** (7) and **Allow unauthenticated invocations** (8). Then expand (9) the _Containers, Connections, Security_ section.
 
-![Create Cloud Run Step 4](/images/started/gcp/2022-10-20_13-31.png)
+![Create Cloud Run Step 4](/images/gcp/create-cloud-run-step-4.png)
 
 Set **Container port** to _5000_ (10) and set Memory to _1_ and CPU to _1_ (11).
 
-![Create Cloud Run Step 5](/images/started/gcp/2022-10-20_13-34.png)
+![Create Cloud Run Step 5](/images/gcp/create-cloud-run-step-5.png)
 
 Finally we set the environment variables. Click **+Add Variable** (12) and set the following environment variables (13) one by one replacing the values with your actual values where applicable, click **Create** (14) when done.
 
@@ -189,11 +189,11 @@ Finally we set the environment variables. Click **+Add Variable** (12) and set t
 | `[STORE__MONGODB__CONFIGURATION]` | *[MONGODB CONNECTION STRING]* | Provide your own value |
 | `[ASPNETCORE_URLS]` | http://+:5000 | Do not change this value |
 
-![Create Cloud Run Step 6](/images/started/gcp/2022-10-20_13-42.png)
+![Create Cloud Run Step 6](/images/gcp/create-cloud-run-step-6.png)
 
 Wait until the deployment is complete and you have sucessful notification with a green check. Copy the URL (15) and click **Edit & Deploy New Version** (16).
 
-![Create Cloud Run Step 7](/images/started/gcp/2022-10-20_13-52.png)
+![Create Cloud Run Step 7](/images/gcp/create-cloud-run-step-7.png)
 
 Add a new environment variable by clicking **+Add Variable** (17) and then adding the following (18). Click **Deploy** (19) when done.
 
@@ -207,10 +207,10 @@ If you want to use your \*\*custom domain\*\*, enter the domain/sub-domain here 
 
 :::
 
-![Create Cloud Run Step 8](/images/started/gcp/2022-10-20_13-56.png)
+![Create Cloud Run Step 8](/images/gcp/create-cloud-run-step-8.png)
 
 This should deploy a new revision of the Cloud Run and update the Base URL value in the app.
 
-![Create Cloud Run Step 9](/images/started/gcp/2022-10-20_16-45.png)
+![Create Cloud Run Step 9](/images/gcp/create-cloud-run-step-9.png)
 
 You can now open the URL in a browser and continue with Squidex setup.

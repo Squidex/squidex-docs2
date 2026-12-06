@@ -108,7 +108,7 @@ Squidex should be up and running now. You can visit your installation under the 
 
 You should see the following screen:
 
-![Setup Screen](/assets/image-76-1-1-1.png)
+![Setup Screen](/images/docker/setup-screen.png)
 
 The setup screen shows a checklist with hints and warnings. As long as there is no error (a red icon), everything is fine.
 
@@ -129,7 +129,7 @@ docker logs <CONTAINER-ID> # Read the logs
 
 You are very likely running under `localhost`. In which case the webserver (Caddy) cannot create a valid certificate and will create a self signed certificate. Usually, there\`is a button to continue to localhost:
 
-![Accept self signed certificate with Chrome](/assets/image-73.png)
+![Accept self signed certificate with Chrome](/images/docker/accept-self-signed-certificate-with-chrome.png)
 
 :::info
 
@@ -171,7 +171,6 @@ sudo systemctl restart docker
 
 This problem occurs because you are using a host name or IP address that is not reachable from the Docker itself. You can think about Squidex being two processes in one application. There is the OpenID Connect Token Server (that generates the access tokens and the API). When the API receives an access token it makes a request to the Token Server to validate the token (see the following diagram).
 
-![Authentication Flow](/assets/untitled-presentation.png)
 
 When you use a local host name or IP address such as `localhost` or `127.0.0.1,` you're referring to the host name, but containers inside docker cannot resolve the network routes and therefore the authentication flow fails. The solution is to either use another local host name, that you have to configure in the host file of your operation system or to use a real host name, such as a public domain name.
 

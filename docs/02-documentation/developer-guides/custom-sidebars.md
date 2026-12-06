@@ -10,7 +10,7 @@ Custom sidebar plugins enable developers to add custom UI extensions to the side
 
 Below is an example of a custom sidebar extension for a search:
 
-![Custom Sidebar Extension](/assets/2023-01-05_14-13.png)
+![Custom Sidebar Extension](/images/squidex/custom-sidebar-extension.png)
 
 Technically speaking, a UI editor lives in a sandboxed `iframe`, which interacts with the web application through a small SDK using messaging. The UI editor cannot directly interact with other elements of the Management UI.
 
@@ -18,7 +18,7 @@ Technically speaking, a UI editor lives in a sandboxed `iframe`, which interacts
 
 You can configure the sidebar plugin for each schema individually. Each schema has two URLs, the first URL named **Contents Sidebar Extension** (notice Contents as plural) points to the sidebar plugin for the content list. The second URL,  named Content Sidebar Extension (notice Content as singular) points to the sidebar plugin for single content items. You can only configure one of them or both. You can point both settings to the same URL.
 
-![Configuring sidebar plugin](/assets/2023-01-05_14-19.png)
+![Configuring sidebar plugin](/images/squidex/configuring-sidebar-plugin.png)
 
 ### Write a sidebar plugin
 

@@ -50,19 +50,19 @@ Just follow the link: [the Squidex Vultr Marketplace app](https://www.vultr.com/
 1. Select your target location close to your center of operation.
 2. Select the size of your machine. At least 4GB or memory with 2 virtual cores are recommended.
 
-![Recommended server size](/assets/image-60.png)
+![Recommended server size](/images/squidex/recommended-server-size.png)
 
 ### Step 3: Wait For the Server to Spin Up
 
 It can take a while until your server is ready to be used.
 
-![Waiting for the server](/assets/image-61.png)
+![Waiting for the server](/images/squidex/waiting-for-the-server.png)
 
 ### Step 4: Create a DNS Record
 
 Click your new server and wait until you get an IP address.
 
-![IP address is ready](/assets/image-62.png)
+![IP address is ready](/images/squidex/ip-address-is-ready.png)
 
 Create a DNS A record to this IP address.
 
@@ -72,7 +72,7 @@ The server will pull all images now and start them in the right order. Furthermo
 
 Squidex is ready for use. If you visit your installation under [https://mydomain.com](https://mydomain.com) you will see a simple setup guide where you can create the initial admin user. If you have configured an external authentication provider (for example Github or Google) you can just login and as the first user you will get admin permissions automatically.
 
-![Setup guide](/assets/image-3.png)
+![Setup guide](/images/squidex/setup-guide.png)
 
 ## Configuring Object Storage
 
@@ -82,23 +82,23 @@ Vultr Object Storage provides an option for cost-effective and scalable S3 compa
 
 Follow this link [Vultr Object Storage](https://my.vultr.com/objectstorage/add/) and proceed to add object storage to your account.
 
-![Vultr object storage setup](/assets/vultr-object-storage.png)
+![Vultr object storage setup](/images/squidex/vultr-object-storage-setup.png)
 
 ### Step 2: Add a Bucket and a Folder
 
 Navigate to the buckets tab and add a bucket.
 
-![Vultr object storage bucket list](/assets/vultr-object-storage-bucket-list.png)
+![Vultr object storage bucket list](/images/squidex/vultr-object-storage-bucket-list.png)
 
 Click on the bucket you've just created and add a folder.
 
-![Vultr object storage bucket list](/assets/vultr-object-storage-folder-list.png)
+![Vultr object storage bucket list](/images/squidex/vultr-object-storage-bucket-list-2.png)
 
 ### Step 3: Configure Asset Storage to Use S3
 
 Navigate to the overview tab and make note of your S3 credentials.
 
-![Vultr object storage bucket list](/assets/vultr-object-storage-keys.png)
+![Vultr object storage bucket list](/images/squidex/vultr-object-storage-bucket-list-3.png)
 
 Edit the `/home/.env` file using your editor of choice and add the following environment variables using the appropriate values for each (leave the S3\_REGION variable empty for now):
 

@@ -12,7 +12,7 @@ This documentation is based on the _FoodCrunch_ use case. Please open the link b
 
 An App in Squidex is the highest level of organization for your content. An App could represent a project, a team or an application in your organization or structure. This is where the schema, actual content, assets and settings etc., live.
 
-![Apps overview in Squidex (self-hosted) or Squidex Cloud](/assets/2022-10-27_18-04.png)
+![Apps overview in Squidex (self-hosted) or Squidex Cloud](/images/squidex/apps-overview-in-squidex-self-hosted-or-squidex-cloud.png)
 
 An App is made up of the following:
 
@@ -31,4 +31,4 @@ An App is made up of the following:
 
 :::
 
-![Dashboard of an App](/assets/2022-10-27_18-10.png)
+![Dashboard of an App](/images/squidex/dashboard-of-an-app.png)

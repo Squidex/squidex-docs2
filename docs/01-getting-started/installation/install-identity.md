@@ -30,13 +30,13 @@ git clone https://github.com/Squidex/squidex-identity.git
 
 You can create the App with predefined schemas either in the Cloud or in your custom installation:
 
-![Create Identity App](/images/started/identity/new-identity-app-1.png)
+![Create Identity App](/images/identity/create-identity-app.png)
 
 ### 1.3. Update the Identity Configuration
 
 Update the configuration with the URL to your Squidex instance along with the Client ID and Secret of the default client.
 
-![Copy Default Client](/images/started/identity/default-client-1.png)
+![Copy Default Client](/images/identity/copy-default-client.png)
 
 Update the configuration file at: `Squidex.Identity/appsettings.json`.
 
@@ -62,7 +62,7 @@ If you create an identity App in Squidex you will see a schema with the settings
 
 Most settings are optional but you must setup credentials to an SMTP server.
 
-![Site Setting](/assets/content-setting-1-1-1-1.png)
+![Site Setting](/images/identity/site-setting.png)
 
 Email Delivery Service:
 
@@ -81,7 +81,7 @@ The redirect URLs for other authentication providers are:
 * `http://localhost:3500/signin-facebook`
 * `http://localhost:3500/signin-github`
 
-![Authentication Schemes](/assets/authentication-schemes-1-1.png)
+![Authentication Schemes](/images/identity/authentication-schemes.png)
 
 ## 4. External Clients
 
@@ -93,9 +93,9 @@ You can also setup Squidex as an external client, so that the same users can als
 
 During first step, you have to create a new client:
 
-![Self-Hosted](/assets/self-hosted-1-1-1.png)
+![Self-Hosted](/images/identity/self-hosted.png)
 
-![Self-Hosted](/assets/self-hosted-2-1.png)
+![Self-Hosted](/images/identity/self-hosted-2.png)
 
 In the second step you have to update the Squidex configuration at `Squidex/appsettings.json`.
 
@@ -112,4 +112,27 @@ In the second step you have to update the Squidex configuration at `Squidex/apps
 
 Then you can register at Squidex identity.
 
-![Self-Hosted](/images/started/identity/self-hosted-register.png)
+![Self-Hosted](/images/identity/self-hosted-3.png)
+
+### Additional OIDC Options
+
+The custom OIDC provider can be fine-tuned with further settings under `identity`:
+
+| Setting                      | Description                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `oidcPrompt`                 | The OIDC `prompt` parameter sent to the provider, for example `login` (force re-authentication), `consent` or `select_account`. Leave `null` to omit it. |
+| `oidcScopes`                 | The scopes to request. Defaults to `email`.                                                                   |
+| `oidcResponseType`           | `id_token` (default) or `code`.                                                                               |
+| `oidcMetadataAddress`        | An explicit metadata (discovery) URL, if it differs from the authority.                                       |
+| `oidcGetClaimsFromUserInfoEndpoint` | Set to `true` to load claims from the user-info endpoint instead of the token.                        |
+| `oidcRequireVerifiedEmail`   | Require the `email_verified` claim; only users with a verified email can create or claim an account.          |
+| `oidcOnSignoutRedirectUrl`   | Where to redirect the user after signing out.                                                                 |
+
+These are set with environment variables as well, for example `IDENTITY__OIDCPROMPT=login`.
+
+:::info
+
+On Squidex Cloud, teams can configure their own OIDC provider without touching the server
+configuration. See [Teams](../../02-documentation/concepts/teams.md#single-sign-on-with-a-custom-oidc-server).
+
+:::

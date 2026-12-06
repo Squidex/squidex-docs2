@@ -111,10 +111,10 @@ With GraphQL you can get the exact information you are looking for. You have to 
 
 This example is NOT from the _FoodCrunch_ use case
 
-![Use GraphQL to get asset information](/assets/2023-04-10_19-49.png)
+![Use GraphQL to get asset information](/images/squidex/use-graphql-to-get-asset-information.png)
 
 ### Using Headers in the REST Endpoint
 
 When using the normal REST endpoint, you can use the `X-Resolve-Urls` to define the fields that should be resolved. The value of this header must be a comma-separated list of field names:
 
-![Resolve the image URL](/assets/image-12.png)
+![Resolve the image URL](/images/squidex/resolve-the-image-url.png)

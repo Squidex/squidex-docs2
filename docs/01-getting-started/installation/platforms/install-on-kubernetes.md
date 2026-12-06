@@ -68,7 +68,7 @@ kubectl rollout status deployments
 
 Below is a sample screenshot of a successful rollout
 
-![Successful rollout of Squidex deployments](/assets/2022-12-08_16-46.png)
+![Successful rollout of Squidex deployments](/images/kubernetes/successful-rollout-of-squidex-deployments.png)
 
 ### 5. Verify resources/objects
 
@@ -78,7 +78,7 @@ You can verify / see all the objects created by running:
 kubectl get all
 ```
 
-![Screenshot of all objects deployment by the helm chart](/assets/2022-12-08_16-54.png)
+![Screenshot of all objects deployment by the helm chart](/images/kubernetes/screenshot-of-all-objects-deployment-by-the-helm-chart.png)
 
 ### 6. Access Squidex
 

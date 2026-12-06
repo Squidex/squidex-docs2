@@ -39,7 +39,7 @@ Each App has its own content API. The documentation is generated when you change
 
 You can find the link to your Content API in the API section of the Management UI.
 
-![Content API](/assets/2023-04-10_09-53.png)
+![Content API](/images/squidex/content-api.png)
 
 For example, this this is the Content API for the App that serves the content for the Squidex website:
 
@@ -47,9 +47,59 @@ For example, this this is the Content API for the App that serves the content fo
 
 ### Content GraphQL API
 
-The [GraphQL ](https://graphql.org)endpoint is also generated per client. The documentation is provided by GraphQL, an integrated, interactive GraphQL query editor. This endpoint can only be used to query content items and assets. Mutations have not yet been implemented due to several restrictions with the underlying GraphQL framework. The GraphQL endpoint is also cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before you see your changes.
+The [GraphQL](https://graphql.org) endpoint is also generated per App. The documentation is provided by GraphiQL, an integrated, interactive query editor. This endpoint can be used to query content items and assets, and to create, update and delete content items with [mutations](#mutations). The generated schema is cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before schema changes are reflected in the GraphQL endpoint.
 
-![GraphQL](/assets/2023-04-10_09-57.png)
+![GraphQL](/images/squidex/graphql.png)
+
+#### Mutations
+
+In addition to queries, the GraphQL endpoint can create, update and delete content items. Like the query fields, the mutation fields are **generated from your schemas**, so the exact field names and input types are always visible in the interactive GraphiQL explorer for your App.
+
+For each schema the following mutations are generated. The example field names below are for a schema named `blog`; `!` marks a required argument.
+
+| Mutation            | Arguments                                                  | Description                                                                       |
+| ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `createBlogContent` | `data!`, `publish`, `status`, `id`                         | Create a content item. Set `publish: true` to publish it immediately.             |
+| `updateBlogContent` | `id`, `data!`, `expectedVersion`                           | Update the data of a content item.                                                |
+| `upsertBlogContent` | `id!`, `data!`, `publish`, `patch`, `status`, `expectedVersion` | Create the content item, or update it if it already exists.                  |
+| `patchBlogContent`  | `id`, `data!`, `expectedVersion`                           | Update individual fields of a content item.                                       |
+| `changeBlogContent` | `id!`, `status!`, `dueTime`, `expectedVersion`             | Change the status of a content item, e.g. to publish it. `dueTime` schedules it.  |
+| `deleteBlogContent` | `id!`, `expectedVersion`                                   | Delete a content item.                                                            |
+
+:::info
+
+`createBlogContent` and the update/patch mutations accept an `id`, which is optional for create and
+update/patch (Squidex generates one when omitted). The `data` argument has the same shape as the
+content JSON, so every field is partitioned by language (`iv` for non-localized fields).
+
+:::
+
+A simple example that creates and immediately publishes a blog post:
+
+```graphql
+mutation {
+  createBlogContent(
+    data: {
+      title: { iv: "Sustainable eating by FoodCo" }
+      text: { iv: "..." }
+    }
+    publish: true
+  ) {
+    id
+    version
+    data {
+      title { iv }
+    }
+  }
+}
+```
+
+:::info Optimistic concurrency
+
+Pass `expectedVersion` with the version you expect the content to have, and the mutation fails if
+the item has been changed in the meantime. Omit it (the default is "any version") to skip the check.
+
+:::
 
 ### General API
 
@@ -59,9 +109,113 @@ For Squidex Cloud, the generated documentation can be found at:
 
 [the Squidex API documentation](https://cloud.squidex.io/api/docs)
 
-![General API](/assets/2023-04-10_09-59.png)
+![General API](/images/squidex/general-api.png)
 
-## Cloud CDN (BETA)
+## Exporting content
+
+You can export all content items of a schema to a **CSV** or **JSON** file. The export runs as a
+background job; the equivalent UI is described in [Exporting Content](../../concepts/content/export.mdx).
+
+Start an export with:
+
+`POST /api/apps/{app}/schemas/{schema}/contents/export`
+
+| Field         | Type    | Description                                                                      |
+| ------------- | ------- | ------------------------------------------------------------------------------- |
+| `format`      | string  | `Csv` or `Json`.                                                                |
+| `unpublished` | boolean | Export the latest version of each item instead of only the published version.    |
+| `fields`      | string  | Optional, comma-separated list of columns, e.g. `id, Title=data.title.iv`.        |
+
+Example:
+
+```bash
+curl -X POST \
+  https://cloud.squidex.io/api/apps/{app}/schemas/{schema}/contents/export \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json" \
+  -d '{ "format": "Csv", "unpublished": false, "fields": "id, Title=data.title.iv" }'
+```
+
+The endpoint returns `204 No Content` and queues a background job. Poll the jobs of the app with
+`GET /api/apps/{app}/jobs`; each finished export job exposes a `download` link under `_links` that
+serves the generated file.
+
+## Bulk operations
+
+Instead of one request per content item, you can create, change or delete many items in a single
+call. This is the fastest way to import data or to apply the same change to a set of items.
+
+`POST /api/content/{app}/{schema}/bulk`
+
+The body contains a list of `jobs`; each job carries its own update `type`:
+
+| Type             | Description                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `Upsert`         | Create the item, or update it if an item with the given `id` already exists.                 |
+| `Create`         | Create a new item.                                                                           |
+| `Update`         | Replace the data of an existing item.                                                        |
+| `Patch`          | Update only the fields that are present in `data`, leaving the rest untouched.               |
+| `ChangeStatus`   | Move the item to another `status` (for example to publish it), optionally at a `dueTime`.    |
+| `Delete`         | Delete the item. Set `permanent: true` to delete it irreversibly.                            |
+| `Validate`       | Validate the item without changing it.                                                       |
+
+Each job accepts the following fields:
+
+| Field             | Type    | Description                                                                               |
+| ----------------- | ------- | ----------------------------------------------------------------------------------------- |
+| `type`            | string  | One of the update types above.                                                            |
+| `id`              | string  | The ID of the item to change. Optional for `Create`/`Upsert` (Squidex generates one).     |
+| `query`           | object  | An alternative to `id`: a query that selects the items to change (see [Querying](api.mdx)). |
+| `data`            | object  | The content data, partitioned by language, for `Upsert`, `Create`, `Update` and `Patch`.  |
+| `status`          | string  | The target status for `ChangeStatus` and `Upsert`.                                        |
+| `dueTime`         | string  | Optional ISO-8601 time to schedule a status change instead of applying it immediately.    |
+| `permanent`       | boolean | Delete the item permanently instead of soft-deleting it (for `Delete`).                   |
+| `expectedCount`   | number  | The number of items a `query` is expected to match; raise it to change more than one.      |
+| `expectedVersion` | number  | The version the item must have, for optimistic concurrency. Defaults to "any version".    |
+
+The request itself also accepts a few options:
+
+| Field                  | Type    | Description                                                                          |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `doNotScript`          | boolean | Skip schema scripts for faster inserts. Default: `true`.                              |
+| `doNotValidate`        | boolean | Skip validation for faster inserts. Default: `false`.                                 |
+| `enrichRequiredFields` | boolean | Also enrich required fields with their default values. Default: `false`.             |
+
+Example that upserts one item and publishes another:
+
+```bash
+curl -X POST \
+  https://cloud.squidex.io/api/content/{app}/{schema}/bulk \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jobs": [
+      {
+        "type": "Upsert",
+        "id": "1a8f...",
+        "data": { "title": { "iv": "Sustainable eating by FoodCo" } },
+        "status": "Published"
+      },
+      {
+        "type": "ChangeStatus",
+        "id": "2b9e...",
+        "status": "Published"
+      }
+    ]
+  }'
+```
+
+The response is an array with one result per job, each reporting the `contentId` and whether it
+succeeded, so you can map failures back to the job that caused them.
+
+:::info
+
+The same mechanism exists for assets at `POST /api/apps/{app}/assets/bulk`, with jobs for annotating,
+moving and deleting assets.
+
+:::
+
+## Cloud CDN
 
 The Cloud version provides CDN endpoints for professional and business plans.
 

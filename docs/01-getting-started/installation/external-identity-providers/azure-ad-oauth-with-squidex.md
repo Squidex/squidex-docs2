@@ -39,10 +39,10 @@ During this step, you will register an application with Azure AD and gather a fe
 1. Start by navigating to [the Azure portal](https://portal.azure.com).
 2.  In the top search box, type **Active Directory** (1) and select **Azure Active Directory** (2) from the list.
 
-    ![Navigate to Azure Active Directory](/assets/2023-01-11_01-41.png)
+    ![Navigate to Azure Active Directory](/images/azure/navigate-to-azure-active-directory.png)
 3.  On the Azure AD page, select **App registrations** (3) from the left blade and then click **+ New registration** (4).
 
-    ![Start registration of a new app](/assets/2023-01-11_01-44.png)
+    ![Start registration of a new app](/images/azure/start-registration-of-a-new-app.png)
 4.  On the _Register an application_ screen enter a **Name** (5) for the App, select **Accounts in this organizational directory only** (6).\
     Under the **Redirect URI (optional)** section, set the following values:
 
@@ -52,20 +52,20 @@ During this step, you will register an application with Azure AD and gather a fe
 
     Click **Register** (8) when done.
 
-    ![Register an app](/assets/2023-01-13_01-26.png)
+    ![Register an app](/images/azure/register-an-app.png)
 5.  In the Azure AD app details page, copy the **Application (client) ID** (9) and **Directory (tenant) ID** (10) values as they will be needed later.
 
-    ![Note down App ID and Tenant ID](/assets/2023-01-13_01-35.png)
+    ![Note down App ID and Tenant ID](/images/azure/note-down-app-id-and-tenant-id.png)
 6.  Select **Certificates & Secrets** (11) from the left, next click **+ New client secret** \
     (12). Give a **Description** (13) for the secret and click **Add** (14).
 
-    ![Generate client secret](/assets/2023-01-13_01-38.png)
+    ![Generate client secret](/images/azure/generate-client-secret.png)
 7.  Copy the secret **Value** (15) shown in this step.
 
-    ![Note down client secret value](/assets/2023-01-13_01-53.png)
+    ![Note down client secret value](/images/azure/note-down-client-secret-value.png)
 8.  Finally click on **Authentication** (16), check **ID tokens** (17) and click **Save** (18).
 
-    ![Enable ID token](/assets/2023-01-13_02-52.png)
+    ![Enable ID token](/images/azure/enable-id-token.png)
 
 ## Configure Squidex for Azure AD
 
@@ -83,13 +83,13 @@ When the values are `null`, Microsoft authentication is disabled.
 
 For example, if using Kubernetes Helm charts, these variables should be updated with the values in the `values.yaml` file.
 
-![Sample helm values.yaml configuration for enabling Microsoft authentication](/assets/2023-01-13_19-03.png)
+![Sample helm values.yaml configuration for enabling Microsoft authentication](/images/azure/sample-helm-values-yaml-configuration-for-enabling-microsoft.png)
 
 ### Azure App Service Example
 
 Similarly, if Squidex is running on an Azure App Service, they are added to the _Configuration_ of the app service. An example is provided below.
 
-![Sample app service configuration for enabling Microsoft authentication](/assets/2023-01-13_18-50.png)
+![Sample app service configuration for enabling Microsoft authentication](/images/azure/sample-app-service-configuration-for-enabling-microsoft-auth.png)
 
 ### Docker Example
 
@@ -101,7 +101,7 @@ The rest of the steps here refer to a Docker based containerized installation th
     \
     A sample screenshot is provided below.
 
-    ![Sample docker environment values for enabling Microsoft authentication](/assets/2023-01-13_02-15.png)
+    ![Sample docker environment values for enabling Microsoft authentication](/images/azure/sample-docker-environment-values-for-enabling-microsoft-auth.png)
 2. Next update the Squidex container by recreating it. Run the following command to do so:\
    \
    `docker-compose up -d --force-recreate squidex_squidex`\
@@ -113,13 +113,13 @@ The rest of the steps here refer to a Docker based containerized installation th
 1. Reload the Squidex page and click **Login to Squidex**.
 2.  You should see a **Login with Microsoft** button. In the Signup section, you can also **Signup with Microsoft**.
 
-    ![Signin with Microsoft](/assets/2023-01-13_02-25.png)
+    ![Signin with Microsoft](/images/azure/signin-with-microsoft.png)
 
-    ![Signup with Microsoft](/assets/2023-01-13_02-38.png)
+    ![Signup with Microsoft](/images/azure/signup-with-microsoft.png)
 
 3. On the next screen, enter a username and password from the Azure AD tenant.
 4.  When prompted for permissions, click **Accept**.
 
-    ![Accept permissions](/assets/2023-01-13_02-33.png)
+    ![Accept permissions](/images/azure/accept-permissions.png)
 
 5. You should be now be able to Signup or Login with a Microsoft account from the configured Azure AD tenant using OAuth.

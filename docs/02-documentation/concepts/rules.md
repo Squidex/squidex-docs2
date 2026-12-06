@@ -8,43 +8,153 @@ This documentation is based on the _FoodCrunch_ use case. Please open the link b
 
 [introduction-and-use-case.md](../introduction-and-use-case.md)
 
+:::info Rules are now flows
+
+Rules used to be a **trigger** plus a single **action**. Since Squidex 7.19 the action has
+been replaced by a **flow** — an ordered sequence of **steps**. A rule is now a **trigger**
+plus a **flow**. Existing rules are migrated to flows automatically on upgrade, so nothing
+needs to be rewritten. See [Migrating from actions to flows](#migrating-from-actions-to-flows)
+at the end of this page.
+
+:::
+
 ## Concepts
 
 ### Event
 
 Whenever you make a change in Squidex, such as creating content or updating settings, an event is created. An event describes what happened in the past and has a unique name, for example `ContentChanged`. You can react to events by defining rules.
 
+### Trigger and flow
+
 A rule has two parts:
 
-1.  A **Trigger** that defines when to execute the rule. This is also called **If** in the UI.\
-    The following triggers are currently available in rules:\
+1.  A **Trigger** that defines when to run the rule. This is also called **If** in the UI.
+    A trigger has a type (for example _Content changed_ or _Asset changed_) and an optional
+    **condition** — a JavaScript expression that must return `true` for the flow to run.
 
-    ![Triggers in rules](/assets/2022-11-08_23-32.png)
-2.  An **Action** that defines what to do. This is otherwise called **then** in the UI.\
-    The following actions are currently available:\
+    ![Triggers in rules](/images/squidex/triggers-in-rules.png)
+2.  A **Flow** that defines what to do. This is otherwise called **Then** in the UI. A flow is
+    an ordered sequence of **steps** that run one after another. Each step performs a single
+    operation, such as calling a webhook, sending an email or pushing data to a search index.
 
-    ![Actions in rules](/assets/2022-11-08_23-33.png)
+    ![Steps in a flow](/images/squidex/steps-in-a-flow.png)
 
 To create a rule go to **Rules** (1) and click **+ Add Rule** (2) or **+ New Rule**.
 
-![Creating a rule](/assets/2022-11-08_23-16.png)
+![Creating a rule](/images/squidex/creating-a-rule.png)
 
 The final list of rules would look something similar to the screenshot below:
 
-![A rule that creates a twitter update when content has changed](/images/articles/rules/rule.png)
+![A rule that posts an update when content has changed](/images/squidex/a-rule-that-posts-an-update-when-content-has-changed.png)
 
-## Workflow
+## Triggers
 
-To execute a rule the following steps are performed:
+The trigger decides **which events** a rule reacts to. The following trigger types are available:
+
+| Trigger             | Reacts to                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| **Content changed** | Content items being created, updated, published, unpublished, status-changed or deleted.   |
+| **Asset changed**   | Assets being uploaded, replaced, annotated or deleted.                                      |
+| **Comment**         | Comments, for example when a user is mentioned.                                             |
+| **Schema changed**  | Schemas being created, updated or deleted.                                                  |
+| **Usage**           | API usage exceeding a configured limit within a number of days.                             |
+| **Cron job**        | A schedule, so the flow runs on a time basis rather than in reaction to a change.           |
+
+:::info Cron jobs
+
+A cron trigger runs the flow on a schedule (for example _every day at 6 AM_). To protect the
+system, a flow cannot run more often than **every 4 hours**.
+
+:::
+
+### Conditions
+
+Most triggers accept an optional **condition**: a JavaScript expression that must evaluate to
+`true` for the flow to run. This lets a single rule react to a narrow set of events instead of
+creating many overlapping rules.
+
+Here are some examples:
+
+Specific asset events:
+
+```javascript
+event.type == 'Created' || event.type == 'Updated'
+```
+
+Large assets only:
+
+```javascript
+event.fileSize > 100000000
+```
+
+Images only:
+
+```javascript
+event.isImage
+```
+
+The condition has access to the full enriched event (described under
+[Flow execution](#flow-execution) below).
+
+## Flows and steps
+
+A **flow** is an ordered list of **steps**. When the trigger matches, the steps run from top to
+bottom. To build a flow, open the rule and click **Add Step**, then choose the step type and
+configure it.
+
+![Adding a step to a flow](/images/squidex/steps-in-a-flow.png)
+
+### Step types
+
+Each step performs one operation. The step types that used to exist as single "rule actions" are
+now available as flow steps, and new ones are added over time. The exact list is shown in the UI
+when you add a step; common examples include:
+
+* **Webhook** — send the event to an HTTP endpoint (see [Webhooks](#webhooks) below).
+* **Send email** — send an email over SMTP.
+* **Search indexing** — push content to Algolia, Elasticsearch, OpenSearch or Typesense.
+* **Messaging / chat** — post to Slack, Discord or Microsoft Teams.
+* **Queues** — enqueue a message to an Azure Storage Queue or an Azure Service Bus queue/topic.
+* **Content** — create, update (upsert/patch) or delete content items.
+* **Notification** — send an in-app notification to a user.
+* **Script** — run a custom script for advanced logic.
+
+:::info
+
+The text settings of most steps support placeholders and expressions so that you can build the
+payload from the event data. See [Rule formatting](../developer-guides/rule-formatting/).
+
+:::
+
+### Branching with the If step
+
+A flow can branch with an **If** step. This lets you react differently depending on the content
+of the event — for example, send a Slack message for published items but only an email for
+drafts — instead of creating several rules with overlapping conditions.
+
+### Error handling and retries
+
+Steps run in sequence. If a step fails, Squidex retries it several times with increasing delays
+before giving up (see [Execution](#4-execution)). Each step has an **Ignore error** option:
+
+> Ignore when this step fails and continue with the next step (after all retries), otherwise
+> completes the flow.
+
+In other words, if **Ignore error** is off (the default) and a step keeps failing, the flow
+stops. If it is on, the flow continues with the next step even when that step could not complete.
+
+## Flow execution
+
+To run a flow for an event the following steps are performed:
 
 1. **Enrichment**: The event is enriched with additional information.
-2. **Matching**: The matching rules are determined by comparing the rule triggers with the enriched event.
-3. **Formatting**: An rule job is created and stored. It contains all information to execute the rule for the current event.
-4. **Execution**: The rule job is queried from the store and executed. If not succeeded it will be marked for a retry at a later point of time.
+2. **Matching**: The matching rules are determined by comparing the trigger (and its condition) with the enriched event.
+3. **Formatting**: A flow job is created and stored. It contains all the information needed to run the flow for the current event.
+4. **Execution**: The job is read from the store and the steps are executed. Steps that do not succeed are retried later.
 
 ### 1. Enrichment
 
-Events contain only the bare minimum of information. For the `ContentPublished` event only the if of the content that has been published is needed. All other information can be derived. In addition to that, metadata is only stored, such as the time stamp and the ID of the user who created the content. This is common for all events. However, for next steps additional information is needed. Therefore, these are retrieved from the system and enriched events are created.
+Events contain only the bare minimum of information. For the `ContentPublished` event only the id of the content that has been published is needed. All other information can be derived. In addition to that, only metadata is stored, such as the time stamp and the ID of the user who created the content. This is common for all events. However, for the next steps additional information is needed. Therefore, these are retrieved from the system and enriched events are created.
 
 The enriched events have the following structure:
 
@@ -69,7 +179,7 @@ The enriched events have the following structure:
     "lastModified": "2018-01-01T12:00:00Z",
     "lastModifiedBy": { "type": "subject", "id": "123..." },
     "schemaId": { "name": "my-schema", "id": "123..." }, // Schema id
-    "status": "Draft", // Status of the content: Draft, Archived, Published
+    "status": "Draft", // Status of the content, defined by the workflow
     "timestamp": "2018-01-01T12:00:00Z",
     "type": "Created", // The type of the event.
     "user": { // The user information.
@@ -126,50 +236,36 @@ The asset event type can be one of the following values:
 * `Annotated`: The metadata or slug has been changed.
 * `Deleted`: The asset has been deleted.
 
-It is important to understand the structure because it is used in the matching step. Furthermore, some actions just pass over the enriched events to other systems. For example, the `webhook` action adds the event to the request body in (almost) the same format.
+It is important to understand the structure because it is used in the matching step. Furthermore, some steps just pass the enriched event over to other systems. For example, the webhook step adds the event to the request body in (almost) the same format.
 
 ### 2. Matching
 
 Let's have a look at a trigger definition first:
 
-![Triggers when a blog post is published or restored](/assets/content-trigger.png)
+![Triggers when a blog post is published or restored](/images/squidex/triggers-when-a-blog-post-is-published-or-restored.png)
 
-In the matching process, it is checked whether the action should be executed. There are several conditions:
+In the matching process, it is checked whether the flow should run. There are several conditions:
 
-1. The event type must be correct:
-   * A rule with a `AssetChanged` trigger can only handle asset events.
-   * A rule with a `ContentChanged` trigger can only handle content events.
-2. If a condition is defined it must evaluate to true.
+1. The event type must match the trigger:
+   * A rule with an `Asset changed` trigger can only handle asset events.
+   * A rule with a `Content changed` trigger can only handle content events.
+2. If a condition is defined it must evaluate to `true`.
 
-A condition is a JavaScript expression that must return `true` to execute the rule.
+A condition is a JavaScript expression that must return `true` to run the flow. See the examples
+under [Conditions](#conditions) above.
 
-Here are some examples to demonstrate this:
+:::info Loop protection
 
-Specific asset events:
+Events that were created by another rule are skipped, to prevent endless loops.
 
-```
-event.type == 'Created' || event.type == 'Updated'
-```
-
-Large assets only:
-
-```
-event.fileSize > 100000000
-```
-
-Images only:
-
-```
-event.isImage
-```
-
-Of course, it can be more complex if necessary.
+:::
 
 ### 3. Formatting
 
-When configuring an action, several settings must be defined. In our example above we create a Twitter update and have to define the text we want to publish.
+When configuring a step, several settings must be defined. For example, a step that posts a
+social-media update has to define the text to publish.
 
-Almost all text settings for actions support placeholders that allow information from the enriched event to be integrated. Furthermore, JavaScript expressions are used for complex use cases.
+Almost all text settings for steps support placeholders that allow information from the enriched event to be integrated. Furthermore, JavaScript expressions are used for complex use cases.
 
 More information can be found at:
 
@@ -177,7 +273,7 @@ More information can be found at:
 
 ### 4. Execution
 
-Squidex will make several attempts to execute a job:
+Each step is executed on its own and Squidex will make several attempts to run a failing step:
 
 1. The first attempt occurs a few seconds after the event has happened.
 2. The next attempt occurs after 5 minutes.
@@ -185,11 +281,51 @@ Squidex will make several attempts to execute a job:
 4. Another attempt occurs after 6 hours.
 5. The next attempt occurs following 12 hours.
 
-Jobs expire after 2 days and are deleted automatically.
+Jobs expire after 2 days and are deleted automatically. When a step has exhausted its retries,
+the [Ignore error](#error-handling-and-retries) option decides whether the flow continues with
+the next step or stops.
+
+## Simulator
+
+Before you enable a rule you can test it with the **Simulator**, which replays the last events
+against the rule without actually running the steps. For each event the simulator shows how far
+the rule got in the pipeline:
+
+1. The event is queried from the database.
+2. The event is enriched with additional data.
+3. The trigger type is checked.
+4. The condition is evaluated.
+
+Events that would run the flow are shown as _Success_; events that are filtered out are shown as
+_Skipped_, together with the reason. This is useful to confirm that your trigger and condition
+select exactly the events you expect.
+
+:::info
+
+You may not see any successful event if there are no relevant operations that meet the conditions
+of the rule.
+
+:::
+
+## Migrating from actions to flows
+
+The flow system is backwards compatible. When you upgrade to Squidex 7.19 or later, **existing
+rules are migrated to flows automatically** — the single action of each rule becomes a flow with
+one step, so you do not have to rewrite anything.
+
+There are a few things to be aware of:
+
+* **Rule logs are not migrated.** Because the database representation changed, existing rule log
+  entries (the history of past executions) could not be carried over.
+* **Clear failed items first.** If you have failing items in your rule log, it is recommended to
+  let them succeed (or to disable the rule enqueue in the administration section until the queue
+  has been processed) before you upgrade. If the rule log is clean, there is nothing to do.
+* **Obsolete types are removed.** If a rule used a trigger or action type that no longer exists,
+  the simulator reports a _STOP_ with the reason that the type is obsolete and has been removed.
 
 ## Webhooks
 
-Webhooks are the most flexible rule actions. You have to provide an HTTP endpoint to Squidex and each event is sent to this endpoint as a `POST` request.
+The **Webhook** step is the most flexible step. You provide an HTTP endpoint to Squidex and each event is sent to this endpoint as a `POST` request.
 
 #### Request Headers
 

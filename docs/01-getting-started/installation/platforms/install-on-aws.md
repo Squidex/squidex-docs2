@@ -22,35 +22,35 @@ Squidex is free, but you still need to subscribe to the Amazon Marketplace listi
 
 In the listing page, click **Continue to Subscribe** (1).
 
-![Subscribe to AWS marketplace listing](/assets/2023-05-02_11-45.png)
+![Subscribe to AWS marketplace listing](/images/squidex/subscribe-to-aws-marketplace-listing.png)
 
 Read the EULA and accept the terms by clicking **Accept Terms** (2).
 
-![Accept terms to subscribe to the listing](/assets/2023-05-02_11-48.png)
+![Accept terms to subscribe to the listing](/images/squidex/accept-terms-to-subscribe-to-the-listing.png)
 
 Wait until AWS processes your subscription (3).
 
-![Subscription being processed by AWS](/assets/2023-05-02_11-49.png)
+![Subscription being processed by AWS](/images/squidex/subscription-being-processed-by-aws.png)
 
 Once that is ready, click **Continue to Configuration** (1).
 
-![Continue to Configuration](/assets/2023-05-02_11-51.png)
+![Continue to Configuration](/images/squidex/continue-to-configuration.png)
 
 ## 3. Instance Configuration
 
 Pick a **Delivery Method** (1), a **Software Version** (2) and a **Region** (3), then click **Continue to Launch** (4).
 
-![Choose a software configuration](/assets/2023-05-02_14-06.png)
+![Choose a software configuration](/images/squidex/choose-a-software-configuration.png)
 
 This will take you to the configuration of the EC2 instance to be launched.
 
 Pick the **EC2 Instance Type** (5). We recommend at least a **m5.large**.
 
-![Choose an instance type](/assets/2023-05-04_17-06.png)
+![Choose an instance type](/images/squidex/choose-an-instance-type.png)
 
 Scroll down and select a **VPC** (6) and **Subnet** (7) from the pre-populated list. Next, select a **Security Group** (8) or click **Create New Based On Seller Settings** to automatically create one based on Squidex requirements.
 
-![Choose network configuration and security group](/assets/2023-05-04_17-10.png)
+![Choose network configuration and security group](/images/squidex/choose-network-configuration-and-security-group.png)
 
 Finally, select a **Key Pair** (9) and click **Launch** (10).
 
@@ -60,17 +60,17 @@ You must have an AWS Key Pair and selected here, otherwise you will not be able 
 
 :::
 
-![Select key pair and launch](/assets/2023-05-04_17-19.png)
+![Select key pair and launch](/images/squidex/select-key-pair-and-launch.png)
 
 Once the instance is launched, go to the **EC2 Console** (11).
 
-![EC2 instance successfully deployed](/assets/2023-05-02_15-19.png)
+![EC2 instance successfully deployed](/images/squidex/ec2-instance-successfully-deployed.png)
 
 ## 4. Connect
 
 Once the instance is ready, take its **Public IPv4** (1) and connect to it using SSH and the key pair you selected previously.
 
-![Retrieve Public IP](/assets/2023-05-02_15-15.png)
+![Retrieve Public IP](/images/squidex/retrieve-public-ip.png)
 
 ```bash
 ssh -i path/to/keypair.pem ubuntu@[PUBLIC IP]

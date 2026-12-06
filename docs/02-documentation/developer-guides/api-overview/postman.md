@@ -45,15 +45,15 @@ To acquire a token you should perform the following steps:
 
 Go to the **Settings** (1) section of your App, select **Clients** (2) under _Security_ and then click the **Connect** (3) button.
 
-![Acquire a token - 1](/assets/2023-04-10_12-43.png)
+![Acquire a token - 1](/images/postman/acquire-a-token-1.png)
 
 Next, we provide explanations on how to connect to your App. For now, we must connect manually with Postman. Click the first option i.e. **Connect manually** (4).
 
-![Acquire a token - 2](/assets/2023-04-10_12-44.png)
+![Acquire a token - 2](/images/postman/acquire-a-token-2.png)
 
 In the next step, you see the token that is generated for you and how to use it. Just copy the token by clicking the **copy-button** (5) as shown in the screenshot below:
 
-![Acquire a token - 3](/assets/2023-04-10_12-45.png)
+![Acquire a token - 3](/images/postman/acquire-a-token-3.png)
 
 This token is valid for 30 days, but can be renewed as often as you want.
 
@@ -72,25 +72,25 @@ Squidex creates an OpenAPI documentation for your App. We are going to download 
 
 Go to the **API** (1) section of your App and click the **Content API** (2) link to open the API docs in a new tab.
 
-![Content API](/assets/2023-04-10_13-23.png)
+![Content API](/images/postman/content-api.png)
 
 The documentation shows all the end points that are available for your content. **Download** (3) the OpenAPI specification file and save it in your file system to import it with Postman. The file is called `swagger.json`.
 
-![Download OpenAPI specification](/assets/2023-04-10_13-26.png)
+![Download OpenAPI specification](/images/postman/download-openapi-specification.png)
 
 ### 3. Import the OpenAPI into Postman
 
 Next, you need to import the OpenAPI file to Postman. To do this, launch Postman and click the **Import** (1) button in your Workspace (or alternatively click File and then Import).
 
-![Import OpenAPI file - 1](/assets/2023-04-10_13-42.png)
+![Import OpenAPI file - 1](/images/postman/import-openapi-file-1.png)
 
 Next, select the downloaded **file** (2) that you have saved before.
 
-![Import OpenAPI file - 2](/assets/2023-04-10_13-48.png)
+![Import OpenAPI file - 2](/images/postman/import-openapi-file-2.png)
 
 Select **Postman Collection** (3) (this should be selected by default) and click **Import** (4).
 
-![Import OpenAPI file - 3](/assets/2023-04-10_13-50.png)
+![Import OpenAPI file - 3](/images/postman/import-openapi-file-3.png)
 
 You should be able to see the API now.
 
@@ -104,7 +104,7 @@ We are now ready to make requests using Postman. To make a request:
 4. Next, select the **query** endpoint (8) to query all content items.
 5. **Uncheck** (9) all query parameters.
 
-![GET request using Postman - 1](/assets/2023-04-10_14-09.png)
+![GET request using Postman - 1](/images/postman/get-request-using-postman-1.png)
 
 The last step is to enter you access token:
 
@@ -113,7 +113,7 @@ The last step is to enter you access token:
 3. Paste in the **Access Token** (12).
 4. Send your request with the **Send** (13) button.
 
-![GET request using Postman - 2](/assets/2023-04-10_16-06.png)
+![GET request using Postman - 2](/images/postman/get-request-using-postman-2.png)
 
 You should see a response body which is the result of the GET request.
 

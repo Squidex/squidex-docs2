@@ -21,7 +21,7 @@ Before you start ensure you have:
 
 To launch an instance, login to AWS Console and select the desired **region** (1) from the drop down on the right. For this demonstration _us-east-1_ has been used.
 
-![Login to AWS and select a Region](/assets/2023-08-14_12-43.png)
+![Login to AWS and select a Region](/images/squidex/login-to-aws-and-select-a-region.png)
 
 Navigate to the EC2 Dashboard at [the EC2 console](https://us-east-1.console.aws.amazon.com/ec2/home).
 
@@ -33,19 +33,19 @@ This demonstration uses a lot of the default values and is just a quick way to g
 
 :::
 
-![Launch an instance](/assets/2023-08-14_12-41.png)
+![Launch an instance](/images/squidex/launch-an-instance.png)
 
 Start by giving a name for the **EC2 instance** (3).
 
-![Name the EC2 instance](/assets/2023-08-14_12-46.png)
+![Name the EC2 instance](/images/squidex/name-the-ec2-instance.png)
 
 Next, select **Ubuntu** (4) as the AMI.
 
-![Select an AMI](/assets/2023-08-14_12-47.png)
+![Select an AMI](/images/squidex/select-an-ami.png)
 
 Select an **Instance type** (5). We recommend at least the **m5.large**. But for sandbox/experimental requirements you can choose a lower configuration.
 
-![Select an Instance type](/assets/2023-08-14_12-54.png)
+![Select an Instance type](/images/squidex/select-an-instance-type.png)
 
 Select a **Key pair** (6) to be able to connect to the EC2 instance later.
 
@@ -55,19 +55,19 @@ You must have an AWS Key Pair and select here, otherwise you will not be able to
 
 :::
 
-![Select a Key pair](/assets/2023-08-14_12-55.png)
+![Select a Key pair](/images/squidex/select-a-key-pair.png)
 
 For Network settings ensure **Allow HTTP** and **Allow HTTPS** (7) traffic is checked. For this demonstration we will leave the rest to their defaults.
 
-![Select Network settings](/assets/2023-08-14_12-59.png)
+![Select Network settings](/images/squidex/select-network-settings.png)
 
 Similarly, for this guide we will not make any changes to storage but one can choose a larger disk size based on requirements. Click **Launch instance** (8) when ready.
 
-![Configure Storage and Launch](/assets/2023-08-14_13-01.png)
+![Configure Storage and Launch](/images/squidex/configure-storage-and-launch.png)
 
 This should initiate the launch the EC2 instance.  Click on the instance ID (9) to navigate to the instance details.
 
-![EC2 instance successfully initiated](/assets/2023-08-14_19-09.png)
+![EC2 instance successfully initiated](/images/squidex/ec2-instance-successfully-initiated.png)
 
 ## 2. Configure DNS
 
@@ -75,7 +75,7 @@ Once the instance is ready, copy its **Public IPv4** (1) address and configure t
 
 The mapping is necessary for successful deployment of Squidex and is also used to request SSL certificates.
 
-![Retrieve Public IP](/assets/2023-08-12_19-40.png)
+![Retrieve Public IP](/images/squidex/retrieve-public-ip-2.png)
 
 ## 3. Connect and Install Docker
 

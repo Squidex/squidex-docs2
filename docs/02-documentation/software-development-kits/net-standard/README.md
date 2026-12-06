@@ -50,11 +50,11 @@ You can get the initialization code directly from the Management UI. To do so, f
 * Go to **Clients** (2).
 * Click the **Connect** (3) button next to the client.
 
-![Client settings for the App](/assets/2023-04-25_18-46.png)
+![Client settings for the App](/images/squidex/client-settings-for-the-app.png)
 
 Next, click on the third link titled **Connect to your App with SDK** (4) to view instructions.
 
-![The connect wizard for the App client](/assets/2023-04-25_18-48.png)
+![The connect wizard for the App client](/images/squidex/the-connect-wizard-for-the-app-client.png)
 
 On the next screen, **copy** (5) and paste the sample code applicable for your version to the source file.
 
@@ -64,7 +64,7 @@ As of this writing, SDK version 15 has not been deployed to Squidex Cloud. So Sq
 
 :::
 
-![The sample code for the client manager](/assets/2023-04-26_23-18.png)
+![The sample code for the client manager](/images/squidex/the-sample-code-for-the-client-manager.png)
 
 ## How to Work with Content Items?
 

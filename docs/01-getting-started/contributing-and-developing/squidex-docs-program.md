@@ -18,13 +18,17 @@ Thank you for contributing to Squidex. We look forward to reading your articles!
 * Articles submitted to Squidex are not exclusive to Squidex Docs. You can republish your article elsewhere after submission.
 * After payment, the content becomes the property of Squidex. We may reuse the content as needed or rewrite it to improve readability.
 * Do not mention other providers that offer similar services to Squidex, except for feature comparisons.
+* Samples for a client integration should be avoided.
+* Samples must be in typescript, if really needed.
+* Samples should not contain specific technology, such as SqlLite or databases in general, because it is too specific.
 
 ### Payments and Rates
 
 * We base payments on the amount of original writing, **excluding code blocks**.
 * We may edit articles for clarity and the length may change significantly during the editing process.
 * We review your account for payment eligibility.
-* We pay using bank transfer.
+* We pay using paypal for payments.
+* We pay using bank transfer for payments above **$400** if requested.
 * These payment rates are guidelines; we evaluate each article individually.
 * If you want the highest payment for your article, we recommend these resources:
 
@@ -33,8 +37,8 @@ Thank you for contributing to Squidex. We look forward to reading your articles!
 New articles that are ready to publish **without editing by Squidex** are eligible for the highest payments.
 
 * New articles greater than 1,500 words are eligible for up to **$400**.
-* New articles between 750 and 1,500 words are eligible for up to **$200**.
-* New articles less than 750 words are eligible for up to **$100**.
+* New articles between 750 and 1,500 words are eligible for up to **$50**.
+* New articles less than 750 words are eligible for up to **$20**.
 
 ### Article Updates
 
@@ -65,3 +69,15 @@ There are six steps to the article submission process. Please save a local copy 
 4. We perform an initial screening for spelling, formatting, grammar, plagiarism and topic suitability. This review may take several days. We will contact you through Github and ask for changes, if necessary.
 5. We perform a full technical review of articles that pass the initial screening. We test all the steps exactly as written. For the article to be accepted, it must pass this test without errors. Depending on the number of pending submissions, the process may take a few weeks.
 6. If we approve the article, we will send you a payment proposal.
+
+:::info Screenshots
+
+If your article needs screenshots, do not capture them by hand. The documentation uses a scripted,
+reproducible screenshot harness so images stay consistent and their annotations never drift.
+
+Always generate screenshots against a local Squidex running the **latest Docker version** — use the
+`docker-compose.yml` bundled in the `screenshots/` folder — and **never against Squidex Cloud**, which
+can run an older version and would give you outdated screenshots. See
+[Creating Screenshots](creating-screenshots.md) for the full workflow.
+
+:::

@@ -203,6 +203,11 @@ const sidebars = {
             },
             {
               "type": "doc",
+              "id": "01-getting-started/contributing-and-developing/creating-screenshots",
+              "label": "Creating Screenshots"
+            },
+            {
+              "type": "doc",
               "id": "01-getting-started/contributing-and-developing/squidex-docs-program",
               "label": "Squidex Docs Program"
             }
@@ -299,6 +304,11 @@ const sidebars = {
                   "type": "doc",
                   "id": "02-documentation/concepts/content/scheduled-publishing",
                   "label": "Scheduled Publishing"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/concepts/content/export",
+                  "label": "Exporting Content"
                 }
               ]
             },
@@ -322,6 +332,11 @@ const sidebars = {
               "type": "doc",
               "id": "02-documentation/concepts/localization",
               "label": "Localization"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/ai",
+              "label": "AI Features"
             },
             {
               "type": "doc",

@@ -81,6 +81,95 @@ Squidex provides the following health checks:
 * `/background-healthz` (e.g. [the background-process health endpoint](https://cloud.squidex.io/background-healthz)): An endpoint to check the status of background processes. It is not recommended to use this endpoint for liveness, startup and readiness probes, because a restart of a node would not help in most cases, but it is useful for monitoring.
 * `/readiness` (e.g. [the readiness endpoint](https://cloud.squidex.io/readiness)): Special endpoint for readiness and startup probes. Usually it is not needed to use this endpoint.
 
+## Database and storage
+
+Squidex stores three kinds of data, each configured independently:
+
+* **`store`** - the read/content store (apps, schemas, content items, asset metadata).
+* **`eventStore`** - the event log. Squidex is event-sourced, so every change is written here first.
+* **`assetStore`** - the binary asset files (images, documents, ...).
+
+### Database (`store` and `eventStore`)
+
+By default Squidex uses **MongoDB**. Since **v7.18** it also runs on relational databases, and **v7.21**
+added more MongoDB-compatible options.
+
+| Setting              | Values                                            |
+| -------------------- | ------------------------------------------------- |
+| `STORE__TYPE`        | `MongoDb` (default) or `Sql`                      |
+| `EVENTSTORE__TYPE`   | `MongoDb` (default) or `Sql`                      |
+
+:::warning
+
+Set **both** `STORE__TYPE` and `EVENTSTORE__TYPE` - and their connection settings - to the same
+database. Leaving one unset (so it falls back to MongoDB while the other points elsewhere) is the most
+common cause of a failed start.
+
+:::
+
+**MongoDB and MongoDB-compatible databases**
+
+```
+STORE__TYPE=MongoDb
+STORE__MONGODB__CONFIGURATION=mongodb://localhost
+STORE__MONGODB__DATABASE=Squidex
+STORE__MONGODB__CONTENTDATABASE=SquidexContent
+EVENTSTORE__TYPE=MongoDb
+EVENTSTORE__MONGODB__CONFIGURATION=mongodb://localhost
+EVENTSTORE__MONGODB__DATABASE=Squidex
+```
+
+To run against a MongoDB-compatible service, set the *derivate* so Squidex avoids unsupported
+operations. Allowed values are `MongoDB` (default), `FerretDb`, `DocumentDb` (AWS) and `CosmosDb`
+(Azure):
+
+```
+STORE__MONGODB__DERIVATE=FerretDb
+EVENTSTORE__MONGODB__DERIVATE=FerretDb
+```
+
+**Relational databases (Postgres, MySQL, SQL Server)**
+
+Set the type to `Sql` and choose the provider. The `eventStore` reuses the `store:sql` connection, so
+you only configure it once:
+
+```
+STORE__TYPE=Sql
+STORE__SQL__PROVIDER=Postgres
+STORE__SQL__CONNECTIONSTRING=Host=localhost;Database=squidex;Username=postgres;Password=secret
+STORE__SQL__RUNMIGRATION=true
+EVENTSTORE__TYPE=Sql
+```
+
+The supported providers are `Postgres`, `MySql` and `SqlServer`.
+
+:::info MySQL
+
+For MySQL also set `STORE__SQL__VERSION` to your server version (for example `9.2.0-mysql`) and make
+sure the server allows the operations Squidex needs:
+
+* start the server with `--log-bin-trust-function-creators=1`,
+* start it with `--local-infile=1` (needed for bulk inserts),
+* add `AllowLoadLocalInfile=true` to the connection string.
+
+:::
+
+### Asset storage (`assetStore`)
+
+Asset files are stored separately from the database. Set `ASSETSTORE__TYPE` to one of `Folder`
+(default, a local folder), `MongoDb` (GridFS), `AzureBlob`, `AmazonS3`, `GoogleCloud` or `FTP`. For
+example, to use an S3-compatible bucket:
+
+```
+ASSETSTORE__TYPE=AmazonS3
+ASSETSTORE__AMAZONS3__BUCKET=my-bucket
+ASSETSTORE__AMAZONS3__REGIONNAME=eu-central-1
+ASSETSTORE__AMAZONS3__ACCESSKEY=...
+ASSETSTORE__AMAZONS3__SECRETKEY=...
+```
+
+Read the comments in `appsettings.json` for the full set of options for each provider.
+
 ## Troubleshooting
 
 Please check the logs to see detailed error messages.
