@@ -12,7 +12,7 @@ This article provides you with instructions on how to quickly deploy an Angular 
 * Account at [app.netlify.com](https://app.netlify.com).
 * Account at [github.com](https://github.com/).
 * For local deployment / development:
-  * Node.js 16 or above.
+  * Node.js 20 (LTS) or above.
   * NPM 8 or above.
 
 ## Creating the Squidex App

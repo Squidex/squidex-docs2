@@ -12,7 +12,7 @@ This article provides you with instructions on how to quickly deploy a Vue.js bl
 * Account at [app.netlify.com](https://app.netlify.com).
 * Account at [github.com](https://github.com/).
 * For local deployment / development:
-  * nodejs 16 or above.
+  * Node.js 20 (LTS) or above.
   * npm 8 or above.
 
 ## Creating the Squidex App
