@@ -56,7 +56,7 @@ Create a folder for your Squidex installation and extract the archive to this fo
 
     If the default identity of the App pool (**Process Model** > **Identity**) is changed from `ApplicationPoolIdentity` to another identity, verify that the new identity has the required permissions to access the App's folder, database, and other required resources. For example, the App pool requires read and write access to folders where the app reads and writes files.
 
-![IIS Site configuration](/assets/site.png)
+![IIS Site configuration](/images/iis/iis-site-configuration.png)
 
 ### 2.3 Configure the Application Pool
 
@@ -64,7 +64,7 @@ Create a folder for your Squidex installation and extract the archive to this fo
 2. Right-click the site's App pool and select **Basic Settings** from the contextual menu.
 3. In the **Edit Application Pool** window, set the **.NET CLR version** to **No Managed Code**:
 
-![IIS Application pool](/assets/pool.png)
+![IIS Application pool](/images/iis/iis-application-pool.png)
 
 ### 2.4. Configure Squidex
 

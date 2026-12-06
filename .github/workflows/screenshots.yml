@@ -1,0 +1,53 @@
+# Regenerates the documentation screenshots and opens a pull request with the visual diff.
+#
+# Manual only (workflow_dispatch): it needs a reachable Squidex instance and login secrets, and a
+# human should always review the visual changes before they ship. It never runs on push.
+name: Regenerate screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Squidex instance to capture against
+        required: true
+        default: https://cloud.squidex.io
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: screenshots
+        run: npm install
+
+      - name: Install Playwright browsers
+        working-directory: screenshots
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture screenshots
+        working-directory: screenshots
+        env:
+          BASE__URL: ${{ github.event.inputs.base_url }}
+          E2E_USER: ${{ secrets.SCREENSHOTS_USER }}
+          E2E_PASSWORD: ${{ secrets.SCREENSHOTS_PASSWORD }}
+          CI: 'true'
+        run: npm run capture
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/regenerate-screenshots
+          title: Regenerate documentation screenshots
+          commit-message: Regenerate documentation screenshots
+          body: |
+            Automated screenshot regeneration against `${{ github.event.inputs.base_url }}`.
+
+            Please review the visual diff before merging.
+          add-paths: |
+            static/images/**

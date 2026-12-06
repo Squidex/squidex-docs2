@@ -22,11 +22,11 @@ For this quick-start, you can create an App with pre-populated schemas directly 
 1. Navigate to [Squidex Cloud](https://cloud.squidex.io/) and login. (If you do not yet have an account, create one).
 2.  Click **Starter Sample Blog** (1), give it a unique **name** (2) such as `vuejs-blog-with-squidex-[your_initials]` and click **Create** (3). \
 
-    ![Creating the Starter Sample Blog App on Squidex](/assets/2022-12-31_21-09.png)
+    ![Creating the Starter Sample Blog App on Squidex](/images/frontend-tutorials/creating-the-starter-sample-blog-app-on-squidex.png)
 
 3.  Click on the newly created App to navigate into it. You should also make a note of the _App Name_, as it will be required later in the instructions. \
 
-    ![Accessing the Squidex App](/assets/2023-01-01_12-36.png)
+    ![Accessing the Squidex App](/images/frontend-tutorials/accessing-the-squidex-app.png)
 
 ## Creating a Client in the Squidex App
 
@@ -35,11 +35,11 @@ When an App is created, there is a default client already present. However, it h
 
 1.  Navigate to **Settings** (4) > **Clients** (5) in the App. Next enter a **Name** for the client (6) and click **Add Client** (7).\
 
-    ![Create a client for Vue.js](/assets/2022-12-31_21-30.png)
+    ![Create a client for Vue.js](/images/frontend-tutorials/create-a-client-for-vue-js.png)
 
 2.  This creates a new client with the role of _Editor_. **Copy** (8) the _Client Id_ and _Client Secret_, as they will also be required along with the _App Name_ later in the instructions.\
 
-    ![Copy the Client Id & Client Secret](/assets/2022-12-31_21-36.png)
+    ![Copy the Client Id & Client Secret](/images/frontend-tutorials/copy-the-client-id-and-client-secret.png)
 
 You are now ready to use this App with the code.
 
@@ -60,7 +60,7 @@ When you click the **Deploy to Netlify** button below, the following steps will 
 3.  Finally, you will be prompted to enter a name for the repository and the environment variables for the Squidex App. Enter the values noted down from before. \
     **Your values will be different than the values in the screenshot.**
 
-    ![Configuring the Netlify site](/assets/2023-01-03_00-45_1.png)
+    ![Configuring the Netlify site](/images/frontend-tutorials/configuring-the-netlify-site-3.png)
 4. Next, _Netlify_ will deploy the App and provide a URL to access the App. (_Netlify_ runs the App in a starter plan, which is free).
 
 Click [![Deploy to Netlify Button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sangramrath/squidex-vuejs-blog-starter) to get started.
@@ -76,14 +76,14 @@ Click [![Deploy to Netlify Button](https://www.netlify.com/img/deploy/button.svg
     \
     The final file may look something like this:
 
-    ![Environment file example](/assets/2023-01-01_12-07.png)
+    ![Environment file example](/images/frontend-tutorials/environment-file-example.png)
 3. Run `npm install` to install the node modules and setup the project.
 4.  Run `npm run serve` to compile and run it in development mode. This will serve the App at `http://localhost:8080/`. (sample screenshot below):\
 
-    ![Successfully running Vue.js App](/assets/2023-01-01_12-17.png)
+    ![Successfully running Vue.js App](/images/frontend-tutorials/successfully-running-vue-js-app.png)
 
     \
     The development mode supports hot-reload for any live changes.
 5.  Access your App locally, it should display your content fetched from Squidex. The _Starter Sample Blog_ App at Squidex has only one post.\
 
-    ![Blog running locally](/assets/2023-01-01_12-22.png)
+    ![Blog running locally](/images/frontend-tutorials/blog-running-locally.png)

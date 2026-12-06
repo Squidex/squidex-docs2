@@ -47,7 +47,7 @@ The main data source in Squidex is a list of events. Most other states are deriv
    `{ "Events.Type": "AppDeletedEvent" }`(2).
 3. Delete this document (3).
 
-![Deleting an AppDeletedEvent document from database](/assets/2023-04-28_14-54.png)
+![Deleting an AppDeletedEvent document from database](/images/squidex/deleting-an-appdeletedevent-document-from-database.png)
 
 ### Step 2: Update the App Document
 
@@ -64,7 +64,7 @@ To update the document for the App in the database, follow the procedure below:
 3. Decrement the `version` (4) & `Version` (5) fields. There are two entries, ensure that you update both of them.
 4. **Save** the document.
 
-![Updating the App document from database](/assets/2023-04-28_14-35.png)
+![Updating the App document from database](/images/squidex/updating-the-app-document-from-database.png)
 
 #### Variation 2
 

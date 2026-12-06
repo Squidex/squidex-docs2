@@ -20,15 +20,15 @@ The following tag types are supported as of this writing:
 
 The following example shows how to search based on a tag `type/png`.
 
-![Selecting a search tag](/assets/2022-12-24_00-25.png)
+![Selecting a search tag](/images/squidex/selecting-a-search-tag.png)
 
-![Tag selection screenshot](/assets/2022-12-24_00-26.png)
+![Tag selection screenshot](/images/squidex/tag-selection-screenshot.png)
 
 Additionally, you can also save the query and decide whether or not to share it with others. To save the query, simply click on the star button next to the search fields.
 
-![Saving the query - I](/assets/2022-12-24_00-30.png)
+![Saving the query - I](/images/squidex/saving-the-query-i.png)
 
 On the pop-up window, enter a name under **Name your query** (1) and click **Create** (2).
 
-![Saving the query - II](/assets/2022-12-24_00-32.png)
+![Saving the query - II](/images/squidex/saving-the-query-ii.png)
 

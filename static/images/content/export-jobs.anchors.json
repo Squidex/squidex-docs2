@@ -1,0 +1,22 @@
+{
+  "status": {
+    "xPct": 35.11,
+    "yPct": 26.11,
+    "wPct": 3.5,
+    "hPct": 2.63,
+    "badge": {
+      "xPct": 38.03,
+      "yPct": 22.92
+    }
+  },
+  "download": {
+    "xPct": 79.84,
+    "yPct": 25.72,
+    "wPct": 3.28,
+    "hPct": 4.75,
+    "badge": {
+      "xPct": 82.66,
+      "yPct": 21.47
+    }
+  }
+}

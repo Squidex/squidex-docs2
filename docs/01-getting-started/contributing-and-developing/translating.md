@@ -8,7 +8,7 @@ description: How to Provide a Translation for the Squidex API and Management UI.
 
 There are several translation files in the repository but the files used by the API or the Management UI are automated using the translation tool. To use it, you only have to update the files under `backend/i18n/source`.
 
-![The file structure for source translation files](/assets/2023-04-21_12-58.png)
+![The file structure for source translation files](/images/squidex/the-file-structure-for-source-translation-files.png)
 
 There are separate files for frontend and backend, one for each language.
 
@@ -88,9 +88,9 @@ The translator tool will also create the final files. It will take all translati
 
 The frontend files are also generated as JSON files under `backend/i18n`:
 
-![Final frontend files](/assets/2023-04-21_13-02.png)
+![Final frontend files](/images/squidex/final-frontend-files.png)
 
 The backend translations are generated as RESX files under `backend/src/Squidex.Shared/`:
 
-![Final backend files](/assets/2023-04-21_13-12.png)
+![Final backend files](/images/squidex/final-backend-files.png)
 

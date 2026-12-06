@@ -70,12 +70,12 @@ On the Custom deployment page complete the following steps to submit the deploym
 5. If you wish to provide your own Domain/Sub-domain (e.g. example.com or squidex.example.com) enter it in the **Squidex Domain** field, otherwise leave it blank.
 6. Click **Review + create**.
 
-![Deploy ARM Template](/images/started/azure/squidex-arm-01.png)
+![Deploy ARM Template](/images/azure/deploy-arm-template.png)
 
 1. Ensure that the _validation_ is successful.
 2. Click **Create** to submit the deployment.
 
-![Review ARM Template](/images/started/azure/squidex-arm-02.png)
+![Review ARM Template](/images/azure/review-arm-template.png)
 
 The deployment process will take a few minutes. (Preferably do not navigate away from this page)
 
@@ -84,7 +84,7 @@ The deployment process will take a few minutes. (Preferably do not navigate away
 1. Once the deployment is complete, Click **Outputs** in the deployment page to retrieve the URL.
 2. Copy the URL.
 
-![Deployment Complete](/images/started/azure/squidex-arm-03.png)
+![Deployment Complete](/images/azure/deployment-complete-2.png)
 
 Alternatively, you can also retrieve the FQDN anytime from the Azure Container Instances blade.
 
@@ -94,14 +94,14 @@ This is only for deployments where a custom domain is NOT provided.
 
 :::
 
-![ACI FQDN](/images/started/azure/squidex-aci-fqdn-01.png)
+![ACI FQDN](/images/azure/aci-fqdn.png)
 
 ## 4. Update DNS Record (For Own Domain Deployments Only)
 
 1. Navigate to Azure Container Instances page, click on the Container instance (i.e. squidex) to access the details.
 2. Under Overview, to the right you should find the **IP Address (Public)** value, copy it.
 
-![ACI PublicIP](/images/started/azure/squidex-aci-pip-01.png)
+![ACI PublicIP](/images/azure/aci-publicip.png)
 
 1. Now access your domain control panel, and create an **A Record** pointing your domain to this IP address.
 2. Continue with the next steps once the DNS propagation is done, this will depend on your domain provider.
@@ -141,7 +141,7 @@ Use _Redeploy_ to resubmit the deployment again (after fixing errors). This cont
 
 * Restart the Azure Container Instance
 
-![Deployment Complete](/images/started/azure/squidex-aci-restart-01.png)
+![Deployment Complete](/images/azure/deployment-complete.png)
 
 ## Squidex Issues
 
@@ -159,7 +159,7 @@ It is very likely a configuration problem and not related to Azure. Please visit
 6. Ensure _/bin/bash_ is selected
 7. Click **Connect** again
 
-![Connect to MongoDB ACI](/images/started/azure/squidex-mongodb-connect-aci-01.png)
+![Connect to MongoDB ACI](/images/azure/connect-to-mongodb-aci.png)
 
 This will drop you into the Container Shell. Type `mongosh` to connect to MongoDB shell.
 
@@ -167,9 +167,9 @@ This will drop you into the Container Shell. Type `mongosh` to connect to MongoD
 
 1. After clicking _Deploy to Azure_ button, click **Edit template**.
 
-![Edit Template](/images/started/azure/squidex-edit-arm-template-01.png)
+![Edit Template](/images/azure/edit-template.png)
 
 1. Click **Variables** on left and this should show the variables section on the right.
 2. You can now change any of the variables such as `mongoDBCPUCores` or `mongoDBMemory` etc.
 
-![Modifying ARM Variables](/images/started/azure/squidex-modify-arm-variables-01.png)
+![Modifying ARM Variables](/images/azure/modifying-arm-variables.png)

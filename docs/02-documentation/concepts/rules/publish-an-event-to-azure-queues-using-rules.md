@@ -35,17 +35,17 @@ In order to create this rule you will need the following:
 
 For the purposes of this example, we will quickly create a Storage Account without getting into the details of configuring all the properties. Select an Azure **Subscription** (1), create or select a **Resource group** (2), provide a unique **Storage account name** (3), choose a **Region** (4) and finally click on **Review** (5).
 
-![Create Storage Account - 1](/assets/2023-07-01_19-49.png)
+![Create Storage Account - 1](/images/azure/create-storage-account-1.png)
 
 Click **Create** (6) to submit the form.
 
-![Create Storage Account - 2](/assets/2023-07-01_20-30.png)
+![Create Storage Account - 2](/images/azure/create-storage-account-2.png)
 
 ### Create a Queue
 
 To create an _Azure Storage Queue_, select the **Azure Storage account** created earlier (1) and then choose **Queues** (2) from the list. Click **+ Queue** (3), provide a **Queue name** (4) and click **OK** (5) to create the Queue.
 
-![Create the Azure Storage Queue](/assets/2023-07-03_21-31.png)
+![Create the Azure Storage Queue](/images/azure/create-the-azure-storage-queue.png)
 
 Make a note of this _Queue_ name as it will be required later.
 
@@ -55,7 +55,7 @@ We will need the connection string of the Azure Storage Account as well, so Squi
 
 To gather the connection string, within the **Storage Account** (1) select **Access keys** (2). There are two keys provided for each Storage Account. Click **Show** (3) next to any one of them and then use the **copy button** (4) to copy the connection string. Make a note of it for use in the next steps.
 
-![Copy connection string](/assets/2023-07-03_21-42.png)
+![Copy connection string](/images/azure/copy-connection-string.png)
 
 ## Create the Rule
 
@@ -63,11 +63,11 @@ To demonstrate this example consider a scenario where you have a dashboard that 
 
 Navigate to **Rules** (1) in the Squidex App and select **+ New Rule** (2).
 
-![Create new Rule](/assets/2023-05-16_18-19.png)
+![Create new Rule](/images/azure/create-new-rule.png)
 
 Select **Asset changed** (3) as the trigger for this event. This will load additional settings for the trigger that can be configured such as _Conditions_.
 
-![Select the Rule trigger event](/assets/2023-07-04_20-31.png)
+![Select the Rule trigger event](/images/azure/select-the-rule-trigger-event.png)
 
 Add the following custom **condition** (4):
 
@@ -75,15 +75,15 @@ Add the following custom **condition** (4):
 event.type == 'Created' || event.type == 'Deleted'
 ```
 
-![Type Rule condition](/assets/2023-07-04_20-34.png)
+![Type Rule condition](/images/azure/type-rule-condition.png)
 
 Next, select **Azure Queue** (5) as the action.
 
-![Select Rule action](/assets/2023-07-04_20-39.png)
+![Select Rule action](/images/azure/select-rule-action.png)
 
 In the following step, enter the **Connection String** (6) and the **Queue name** (7) noted down from earlier. Click **Save** (8) to save the rule.
 
-![Configure the Rule action](/assets/2023-07-07_11-13.png)
+![Configure the Rule action](/images/azure/configure-the-rule-action.png)
 
 ### Simulate the Rule
 
@@ -99,7 +99,7 @@ You may not see any successful event if there are no relevant operations that me
 
 :::
 
-![Simulate a Rule](/assets/2023-09-07_11-58.png)
+![Simulate a Rule](/images/azure/simulate-a-rule.png)
 
 ## Test the Rule
 
@@ -107,7 +107,7 @@ To test the rule perform an asset create or asset delete operation. For this exa
 
 On successful trigger, you will see a status message similar to the screenshot below.
 
-![Rule status](/assets/2023-07-08_16-29.png)
+![Rule status](/images/azure/rule-status.png)
 
 ## Verify Messages in the Queue
 
@@ -115,11 +115,11 @@ In a real world there will be applications that will consume the messages publis
 
 To do so, navigate to the **Azure Storage Account** (1), click **Queues** (2) and then select the **Queue** (3) i.e. _squidexqueue_ in this example, from the list.
 
-![Navigate to Azure Queue](/assets/2023-07-08_16-37.png)
+![Navigate to Azure Queue](/images/azure/navigate-to-azure-queue.png)
 
 You should now see the messages on the screen. The below screenshot is an example of an _AssetCreated_ event and the message (without any customizations) that gets published to the Queue.
 
-![Event Message in Azure Queue](/assets/2023-07-08_16-40.png)
+![Event Message in Azure Queue](/images/azure/event-message-in-azure-queue.png)
 
 ## Customizing the Payload
 
@@ -131,9 +131,9 @@ Refer to the formatting documentation in the link below:
 
 [rule-formatting](../../developer-guides/rule-formatting/)
 
-![Custom Payload](/assets/2023-08-18_00-35.png)
+![Custom Payload](/images/azure/custom-payload.png)
 
 Below is an example of the custom payload message in Azure Queue.
 
-![Custom Payload](/assets/2023-08-18_00-48.png)
+![Custom Payload](/images/azure/custom-payload-2.png)
 

@@ -23,15 +23,15 @@ Make sure that you fill in the **App name** (1) field with something unique, and
 
 You can ignore _MONGO\_USERNAME_ and _MONGO\_PASSWORD_ for now.
 
-![Fill Details](/assets/heroku-2.png)
+![Fill Details](/images/squidex/fill-details.png)
 
 When you are done, click **Deploy App**.
 
 ## 3. Wait for the Deployment to Complete
 
-![Deployment Started](/assets/heroku-3-1.png)
+![Deployment Started](/images/squidex/deployment-started.png)
 
-![Deployment Finished](/assets/heroku-3-2.png)
+![Deployment Finished](/images/squidex/deployment-finished.png)
 
 When it's finished, click **Manage app** (1).
 
@@ -39,25 +39,25 @@ When it's finished, click **Manage app** (1).
 
 On the Dashboard, click **ObjectRocket for MongoDB** (1)**.**
 
-![Open ObjectRocket Dashboard](/assets/heroku-4-1.png)
+![Open ObjectRocket Dashboard](/images/squidex/open-objectrocket-dashboard.png)
 
 On the ObjectRocket Dashboard, click **DATABASES** (1) and then **Add Database** (2).
 
-![Open Databases](/assets/heroku-4-2.png)
+![Open Databases](/images/squidex/open-databases.png)
 
 Enter the **database name** (1) (must be `squidex`), the **Username** and the **Password** (2). Keep note of those, as you will need them for the next step.
 
-![Create Database](/assets/heroku-4-3.png)
+![Create Database](/images/squidex/create-database.png)
 
 ## 5. Fill In the Database Credentials
 
 Back at the Heroku Dashboard, click **Settings** (1), then click **Reveal Config Vars** (2).
 
-![Settings](/assets/heroku-5-1.png)
+![Settings](/images/squidex/settings.png)
 
 Fill the fields `MONGO_PASSWORD` (1) and `MONGO_USERNAME` (2) with the same credentials you provided in the previous step.
 
-![Config Vars](/assets/heroku-5-2.png)
+![Config Vars](/images/squidex/config-vars.png)
 
 You should then be ready to go!
 
@@ -65,7 +65,7 @@ You should then be ready to go!
 
 Please check the logs by clicking **More**, and then **View logs.**
 
-![Logs](/assets/heroku-troubleshooting.png)
+![Logs](/images/squidex/logs.png)
 
 ### Restart Dynos
 

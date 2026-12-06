@@ -1,0 +1,5 @@
+node_modules/
+playwright/.auth/
+playwright/.temp/
+playwright-report/
+test-results/

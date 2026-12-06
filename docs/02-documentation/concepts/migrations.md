@@ -21,7 +21,7 @@ The document has two relevant fields:
 1. **Version:** The actual version of the database. This number has nothing to do with the production version. For example Squidex 6.6.0 has the database version 26.
 2. **IsLocked**: This field indicates if a migration is already in process. This is useful when you have more than one Squidex server to synchronize the work between the servers.
 
-![The migration document](/assets/image-76-1.png)
+![The migration document](/images/squidex/the-migration-document.png)
 
 When a Squidex server starts up, the following steps are executed:
 
@@ -48,7 +48,7 @@ When a change is not backwards compatible anymore and when it is very likely tha
 
 So, you will see collections that contain a number, for example **States\_Assets2** (1).
 
-![New collections](/assets/image-75-1.png)
+![New collections](/images/squidex/new-collections.png)
 
 ## How to Plan a Migration
 

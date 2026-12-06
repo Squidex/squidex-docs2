@@ -68,9 +68,9 @@ You need to provide the following information:
 | (4) Description | A short description about the action                                                     |
 | (5) ReadMore    | An optional link to additional information, e.g. the website of the integrated solution. |
 
-![The metadata in the rule overview](/assets/2023-04-21_12-04.png)
+![The metadata in the rule overview](/images/squidex/the-metadata-in-the-rule-overview.png)
 
-![The metadata when selecting an action.](/assets/2023-04-21_12-10.png)
+![The metadata when selecting an action.](/images/squidex/the-metadata-when-selecting-an-action.png)
 
 ### Configuration Values and Editors
 
@@ -110,7 +110,7 @@ A hint that the property is required. This will add validation to the API and th
 [Required]
 ```
 
-![The formatting options in the UI](/assets/2023-04-21_12-21.png)
+![The formatting options in the UI](/images/squidex/the-formatting-options-in-the-ui.png)
 
 #### Data Type
 

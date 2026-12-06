@@ -14,15 +14,15 @@ Fill the **Service Group Name** (1) and then fill the **DOMAIN** (2) variable wi
 
 You can leave the **Branch** field at the default **master**.
 
-![Fill Details](/assets/render-2.png)
+![Fill Details](/images/squidex/fill-details-2.png)
 
 When you are done, click **Apply** (3).
 
 ## 3. Wait For the Deployment to complete
 
-![Deployment Started](/assets/render-3-1.png)
+![Deployment Started](/images/squidex/deployment-started-2.png)
 
-![Deployment Finished](/assets/render-3-2.png)
+![Deployment Finished](/images/squidex/deployment-finished-2.png)
 
 When it's finished, click **managed resources** (1).
 
@@ -30,11 +30,11 @@ When it's finished, click **managed resources** (1).
 
 Click **squidex\_squidex** (1).
 
-![Open squidex\_squidex](/assets/render-4-1.png)
+![Open squidex\_squidex](/images/squidex/open-squidex-squidex.png)
 
 Your **URL** (1) will be just below the service name.
 
-![Get URL](/assets/render-4-2.png)
+![Get URL](/images/squidex/get-url.png)
 
 You should then be ready to go!
 
@@ -42,7 +42,7 @@ You should then be ready to go!
 
 Please check the logs by clicking **Logs** (1) in the service page.
 
-![Logs](/assets/render-troubleshooting.png)
+![Logs](/images/squidex/logs-2.png)
 
 ### More issues?
 

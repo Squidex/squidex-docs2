@@ -12,7 +12,7 @@ To gain an understanding of the rule system, read the following page:
 
 ## Introduction
 
-Rule formatting is used to format your custom payloads in rule actions, for example, when you use email actions and you want to use certain values from the event that's inside the email subject or body.
+Rule formatting is used to format your custom payloads in the steps of a rule's flow, for example, when you use an email step and you want to use certain values from the event inside the email subject or body.
 
 To gain an understanding of what can be done with the rule system let's have a look at an event.
 
@@ -69,7 +69,7 @@ The syntax is selected based on the value of the rule property.
 
 In newer versions of Squidex, the user interface has been improved and custom input fields have been introduced which allows you to select the syntax and automatically add the necessary prefix.
 
-![Formatting Options](/assets/image-68.png)
+![Formatting Options](/images/squidex/formatting-options.png)
 
 :::info
 
