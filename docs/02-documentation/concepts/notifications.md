@@ -22,7 +22,7 @@ Squidex provides a notification service that is power by _Notifo_. [_Notifo_](ht
 
 :::info
 
-This notification service only works in Squidex Cloud (i.e. cloud.squidex.io) by default. To use this service in a self-hosted installation, you must separately install and run the Notifo service. Click here for installation instructions (coming soon).
+This notification service only works in Squidex Cloud (i.e. cloud.squidex.io) by default. To use this service in a self-hosted installation, you must separately install and run the Notifo service. See the [Notifo documentation](https://notifo.io) and the [Notifo repository](https://github.com/Notifo-io/notifo) for installation instructions.
 
 :::
 
