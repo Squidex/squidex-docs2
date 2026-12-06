@@ -1,5 +1,5 @@
 ---
-description: Lets get started with Squidex.
+description: Let's get started with Squidex.
 slug: /
 ---
 
@@ -24,16 +24,16 @@ In contrast to a traditional CMS, Squidex is headless and does not provide the f
 
 Read our guide for new users and learn how to publish your first content with Squidex.
 
-[introduction-and-use-case.md](02-documentation/introduction-and-use-case.md)
+[Introduction and first steps](02-documentation/introduction-and-use-case.md)
 
 ### I want to install Squidex on my own (virtual) machines
 
 Follow our installation instructions to install Squidex on your own hardware.
 
-[installation](01-getting-started/installation/)
+[Installation instructions](01-getting-started/installation/)
 
 ### I want to contribute as a developer or understand the architecture
 
 Check out our contributor guide with instructions how to build, run and extend Squidex.
 
-[contributing-and-developing](01-getting-started/contributing-and-developing/)
+[Contributing and developing](01-getting-started/contributing-and-developing/)
