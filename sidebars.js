@@ -495,6 +495,16 @@ const sidebars = {
               "items": [
                 {
                   "type": "doc",
+                  "id": "02-documentation/developer-guides/scripting/execution-and-variables",
+                  "label": "Execution and Variables"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/developer-guides/scripting/use-cases",
+                  "label": "Use Cases"
+                },
+                {
+                  "type": "doc",
                   "id": "02-documentation/developer-guides/scripting/scripting-helper-methods",
                   "label": "Scripting Helper Methods"
                 }
