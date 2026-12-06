@@ -4,6 +4,15 @@ description: Install on Heroku
 
 # Install on Heroku
 
+:::caution
+
+Heroku discontinued its free product tiers in November 2022, so a deployment now
+requires a paid plan (for example an Eco dyno plus a paid MongoDB add-on). If you are
+looking for a low-cost option, consider [Render](install-on-render.md),
+[VULTR](install-on-vultr.md) or [Docker](install-on-docker.md) instead.
+
+:::
+
 ## 1. Use the 1-Click Deploy Button
 
 [![Deploy to Heroku](https://img.shields.io/badge/-Deploy%20to%20Heroku-430098?style=for-the-badge\&logo=heroku\&logoColor=ffffff)](https://heroku.com/deploy?template=https://github.com/Squidex/squidex)
