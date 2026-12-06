@@ -47,9 +47,59 @@ For example, this this is the Content API for the App that serves the content fo
 
 ### Content GraphQL API
 
-The [GraphQL ](https://graphql.org)endpoint is also generated per client. The documentation is provided by GraphQL, an integrated, interactive GraphQL query editor. This endpoint can only be used to query content items and assets. Mutations have not yet been implemented due to several restrictions with the underlying GraphQL framework. The GraphQL endpoint is also cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before you see your changes.
+The [GraphQL](https://graphql.org) endpoint is also generated per App. The documentation is provided by GraphiQL, an integrated, interactive query editor. This endpoint can be used to query content items and assets, and to create, update and delete content items with [mutations](#mutations). The generated schema is cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before schema changes are reflected in the GraphQL endpoint.
 
 ![GraphQL](/assets/2023-04-10_09-57.png)
+
+#### Mutations
+
+In addition to queries, the GraphQL endpoint can create, update and delete content items. Like the query fields, the mutation fields are **generated from your schemas**, so the exact field names and input types are always visible in the interactive GraphiQL explorer for your App.
+
+For each schema the following mutations are generated. The example field names below are for a schema named `blog`; `!` marks a required argument.
+
+| Mutation            | Arguments                                                  | Description                                                                       |
+| ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `createBlogContent` | `data!`, `publish`, `status`, `id`                         | Create a content item. Set `publish: true` to publish it immediately.             |
+| `updateBlogContent` | `id`, `data!`, `expectedVersion`                           | Update the data of a content item.                                                |
+| `upsertBlogContent` | `id!`, `data!`, `publish`, `patch`, `status`, `expectedVersion` | Create the content item, or update it if it already exists.                  |
+| `patchBlogContent`  | `id`, `data!`, `expectedVersion`                           | Update individual fields of a content item.                                       |
+| `changeBlogContent` | `id!`, `status!`, `dueTime`, `expectedVersion`             | Change the status of a content item, e.g. to publish it. `dueTime` schedules it.  |
+| `deleteBlogContent` | `id!`, `expectedVersion`                                   | Delete a content item.                                                            |
+
+:::info
+
+`createBlogContent` and the update/patch mutations accept an `id`, which is optional for create and
+update/patch (Squidex generates one when omitted). The `data` argument has the same shape as the
+content JSON, so every field is partitioned by language (`iv` for non-localized fields).
+
+:::
+
+A simple example that creates and immediately publishes a blog post:
+
+```graphql
+mutation {
+  createBlogContent(
+    data: {
+      title: { iv: "Sustainable eating by FoodCo" }
+      text: { iv: "..." }
+    }
+    publish: true
+  ) {
+    id
+    version
+    data {
+      title { iv }
+    }
+  }
+}
+```
+
+:::info Optimistic concurrency
+
+Pass `expectedVersion` with the version you expect the content to have, and the mutation fails if
+the item has been changed in the meantime. Omit it (the default is "any version") to skip the check.
+
+:::
 
 ### General API
 
