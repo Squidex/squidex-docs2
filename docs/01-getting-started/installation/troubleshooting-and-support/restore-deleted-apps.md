@@ -22,7 +22,7 @@ Read more about backups in the following article:
 
 ## Restore Process
 
-Before continuing, you need a way to connect to the MongoDB instance. A graphical management tool, such as [https://studio3t.com/](https://studio3t.com), is recommended. If the database is not accessible from outside, login to the server directly, or use port forwarding.
+Before continuing, you need a way to connect to the MongoDB instance. A graphical management tool, such as [Studio 3T](https://studio3t.com), is recommended. If the database is not accessible from outside, login to the server directly, or use port forwarding.
 
 If MongoDB is running in Kubernetes, use `kubectl port-forward` command to forward the port.
 
@@ -36,7 +36,7 @@ Then the MongoDB server will be accessible under `mongodb://localhost:27018`.
 
 Before continuing, backup the database. If you don't have an existing process in place, create a backup using **studio3t**:
 
-[https://studio3t.com/knowledge-base/articles/mongodb-export-csv-json-sql-bson/#export-mongodb-to-bson-or-mongodump](https://studio3t.com/knowledge-base/articles/mongodb-export-csv-json-sql-bson/#export-mongodb-to-bson-or-mongodump)
+[the Studio 3T export guide](https://studio3t.com/knowledge-base/articles/mongodb-export-csv-json-sql-bson/#export-mongodb-to-bson-or-mongodump)
 
 ### Step 1: Delete the `Deletion` Event
 
@@ -71,7 +71,7 @@ To update the document for the App in the database, follow the procedure below:
 In the second variation you can use the rebuild process. This part of Squidex runs before startup and uses the events to rebuild all documents of a given type, for example, all Apps or all assets.
 
 1. Stop your Squidex instance.
-2. Turn on the rebuild process: [https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L553](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L553), for example set `REBUILDER__APPS=true` as environment variable (**IMPORTANT**: this it is a double underscore).
+2. Turn on the rebuild process: [appsettings.json](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L553), for example set `REBUILDER__APPS=true` as environment variable (**IMPORTANT**: this it is a double underscore).
 3. Start your Squidex instance and wait until the rebuild is over and your Squidex instance is available again. If you use multiple instances, set the instance count to 1 to ensure that the rebuild is not running multiple times or in parallel.
 4. Stop the instance.
 5. Turn off the rebuild process, for example, by removing the environment variable or by setting the value to `false`.

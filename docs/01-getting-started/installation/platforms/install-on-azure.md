@@ -42,25 +42,25 @@ You must have a storage account before continuing. The steps do not cover the pr
 
 1.  Click **Containers** (1) under _Data Storage_ and then click **+ Container** (2) to load the _New container blade_.\
 
-    ![](/assets/2022-10-17_19-45.png)
+    ![Setup your Storage Account](/assets/2022-10-17_19-45.png)
 2.  Create a container named `etc-squidex-assets`(3). Do not make any other modifications, click **Create** (4).\
 
-    ![](/assets/2022-10-17_19-55.png)
+    ![Setup your Storage Account (screenshot 2)](/assets/2022-10-17_19-55.png)
 
 3.  Similarly, select **File shares** (5), click **+ File share** (6) and create a file share named `etc-squidex-mongodb` (7). Click **Create** (8).\
 
-    ![](/assets/2022-10-17_20-03.png)
+    ![Setup your Storage Account (screenshot 3)](/assets/2022-10-17_20-03.png)
 4.  Next, note down the storage account _Connection String_ and one of the _Access Keys_ for use in the subsequent steps.\
     \
     To do so, go to **Access Keys** (9) and click **Show** (10) next to _Key_ in key1. Copy this Access Key safely somewhere. Similarly click **Show** (11) next to _Connection string_ and copy it.\
 
-    ![](/assets/2022-10-17_20-15.png)
+    ![Setup your Storage Account (screenshot 4)](/assets/2022-10-17_20-15.png)
 
 ## 2. Create the MongoDB Instance
 
 To create the MongoDB Azure Container Instance we will use the Azure CLI. Using the browser based Azure Shell is the easiest and quickest way to run the command.
 
-![](/assets/2022-10-22_12-34.png)
+![Create the MongoDB Instance](/assets/2022-10-22_12-34.png)
 
 You can also execute them through an installation of Azure CLI on your developer machine. If you are using your own installation of Azure CLI, on the command prompt run `az login` first to login to Azure (this step is not required if you are using Azure Shell).
 
@@ -92,7 +92,7 @@ Connect to your MongoDB container console from Azure:
 2. Click **Containers** (3) and then select the **Connect** tab (4).
 3. Select **/bin/bash** and click **Connect** (5) button.
 
-![](/assets/2022-10-18_17-06-1.png)
+![Create an Admin User](/assets/2022-10-18_17-06-1.png)
 
 Execute the following steps inside the container to create a MongoDB user.
 
@@ -115,7 +115,7 @@ db.createUser({ "user": "root", "pwd": "1q2w3e$R", "roles": ["root"] })
 
 Now that the user is created, you can optionally connect to it from a tool like [MongoDB Compass](https://www.mongodb.com/try/download/compass2) and verify connectivity. To connect, you will need the Public IP address of the MongoDB instance. To do so, go to **Container instances** (1), select your **container** (2) and from **Overview** (3) copy the **Public IP address** (4). Make a note of it as it will be needed again in future steps.
 
-![](/assets/2022-10-18_17-29.png)
+![Create an Admin User (screenshot 2)](/assets/2022-10-18_17-29.png)
 
 To connect to it from MongoDB Compass, create a connection string that contains the username and password similar to the example below.
 
@@ -142,9 +142,9 @@ To connect to it from MongoDB Compass, create a connection string that contains 
     6. The default _Sku and size_ selected is ideal for production environments and costs more. If this is a sandbox, trial or a non-production environment it is best to change this to a lower Sku. Click **Change size** (6) to do so and change it to _F1_ or _B1_.
     7. Click **Next: Docker** to continue with the next steps.\
 
-    ![](/assets/2022-10-22_09-32.png)
+    ![Create Web App](/assets/2022-10-22_09-32.png)
 
-    ![](/assets/2022-10-22_09-58.png)
+    ![Create Web App (screenshot 2)](/assets/2022-10-22_09-58.png)
 2.  In the _Docker_ settings tab, configure as following:
 
     1. Set _Options_ as **Single Container** (8)
@@ -153,11 +153,11 @@ To connect to it from MongoDB Compass, create a connection string that contains 
     4. Enter _Image and tag value_ as `squidex/squidex:latest`
     5. Click **Review + create** (12).
 
-    ![](/assets/2022-10-22_10-03.png)
+    ![Create Web App (screenshot 3)](/assets/2022-10-22_10-03.png)
 3. In the Review page, click **Create**.
 4.  Once deployment is complete, click **Go to resource** (14) and continue with the next section on configuring the environment variables.
 
-    ![](/assets/2022-10-22_11-02.png)
+    ![Create Web App (screenshot 4)](/assets/2022-10-22_11-02.png)
 
 ### 3.2 Configure Web App
 
@@ -173,7 +173,7 @@ During this step, we will add the configuration values to the Web App and restar
 
 1.  From the previous step you should already be in the Web App page. Click **Configuration** (1) and then **Advanced edit** (2).
 
-    ![](/assets/2022-10-22_11-23.png)
+    ![Configure Web App](/assets/2022-10-22_11-23.png)
 
 2.  Copy and paste the following JSON into the code window (**DO NOT click OK.**)
 
@@ -269,20 +269,20 @@ During this step, we will add the configuration values to the Web App and restar
 3.  Replace all placeholders with your values (without additional quotes). It should look similar to the screenshot below. Click **OK** (3) when done.\
     Configuration values for external authentication providers are empty to turn them off.
 
-    ![](/assets/2022-10-22_11-35.png)
+    ![Configure Web App (screenshot 2)](/assets/2022-10-22_11-35.png)
 
 4.  Click **Save** (4).
 
-    ![](/assets/2022-10-22_11-37.png)
+    ![Configure Web App (screenshot 3)](/assets/2022-10-22_11-37.png)
 
 5.  Click **Overview** (5) and then click **Restart** (6). Click **Yes** (7) when prompted.\
 
-    ![](/assets/2022-10-22_11-46.png)
+    ![Configure Web App (screenshot 4)](/assets/2022-10-22_11-46.png)
 6. You can now access Squidex at the App Service URL and continue with setting up Squidex.
 
 :::info
 
-**IMPORTANT:** It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.
+It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.
 
 If the restart in Step 5 above does not work, stop and start the Web App.
 
@@ -300,7 +300,7 @@ You can then use the _Log stream_ to view all log entries
 
 1.  Next from the left menu scroll down (or search) and click on **App Service logs** (1). Enable Application logging by clicking on **File System** (2) and click **Save** (3).\
 
-    ![](/assets/2022-10-22_12-15.png)
+    ![Turn on Logging](/assets/2022-10-22_12-15.png)
 
 ## More issues?
 

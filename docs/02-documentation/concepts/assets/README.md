@@ -14,9 +14,9 @@ An example for our _FoodCrunch_ user case could be the **Logo** for the startups
 
 Assets can be uploaded to the root or in folders. For example, assets of type images could be uploaded to a folder called _images_.
 
-To create a folder click![](/assets/2022-11-06_01-05.png)icon (2), enter a **Folder Name** (3) e.g. _images_ and click **Create** (4).
+To create a folder click![Assets](/assets/2022-11-06_01-05.png)icon (2), enter a **Folder Name** (3) e.g. _images_ and click **Create** (4).
 
-![](/assets/2022-11-06_01-03.png)
+![Assets (screenshot 2)](/assets/2022-11-06_01-03.png)
 
 ## Asset Properties
 
@@ -30,4 +30,4 @@ All assets uploaded are public by default.
 
 :::
 
-![](/assets/2022-11-08_15-48.png)
+![Asset Properties](/assets/2022-11-08_15-48.png)

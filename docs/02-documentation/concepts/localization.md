@@ -47,7 +47,7 @@ To modify or apply these settings, click on the **Gear** icon next to the respec
 
     ![Set multiple fallback languages](/assets/2022-11-12_11-34-1.png)
 
-    You can reorder these to set your priority. To reorder, use the ![](/assets/screenshot-2022-11-12-at-11.41.37-am.png)  icon and drag it up or down.
+    You can reorder these to set your priority. To reorder, use the ![Language Settings](/assets/screenshot-2022-11-12-at-11.41.37-am.png)  icon and drag it up or down.
 
 :::info
 

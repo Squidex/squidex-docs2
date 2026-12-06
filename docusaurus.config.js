@@ -29,9 +29,10 @@ const config = {
   projectName: 'squidex-docs2',
   trailingSlash: false,
 
-  // Surface broken internal links loudly so the migration can be verified.
-  onBrokenLinks: 'warn',
-  onBrokenAnchors: 'warn',
+  // The migration is verified and the build is clean, so fail the build on any
+  // broken internal link or anchor to prevent regressions.
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   markdown: {
     // .md -> CommonMark (tolerant of stray `<`/`{` from the GitBook source),
@@ -65,6 +66,10 @@ const config = {
           // Keep the "01-", "02-", "04-" folder prefixes in doc ids and URLs so the
           // former GitBook paths (and the redirects below) stay valid.
           numberPrefixParser: false,
+          // Show git-based "Last updated" info. The deploy workflow checks out with
+          // fetch-depth: 0, so the full history is available for accurate timestamps.
+          showLastUpdateTime: true,
+          showLastUpdateAuthor: true,
         },
         blog: false,
         theme: {

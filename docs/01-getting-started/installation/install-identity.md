@@ -8,11 +8,11 @@ description: Learn How to Install Squidex Identity
 
 The Squidex Identity server is based on the Squidex Headless CMS. It implements the OpenID Connect and OAuth 2.0 protocols to act as a central, single sign-on server.
 
-> [https://github.com/Squidex/squidex-identity](https://github.com/Squidex/squidex-identity)
+> [Squidex Identity on GitHub](https://github.com/Squidex/squidex-identity)
 
-:::info
+:::warning
 
-WARNING: Squidex Identity is no longer maintained.
+Squidex Identity is no longer maintained.
 
 :::
 
@@ -66,8 +66,8 @@ Most settings are optional but you must setup credentials to an SMTP server.
 
 Email Delivery Service:
 
-* [https://www.mailjet.com/](https://www.mailjet.com)
-* [https://www.sendgrid.com/](https://www.sendgrid.com)
+* [Mailjet](https://www.mailjet.com)
+* [SendGrid](https://www.sendgrid.com)
 
 ## 3. External Authentication Providers
 
@@ -85,7 +85,7 @@ The redirect URLs for other authentication providers are:
 
 ## 4. External Clients
 
-When you want to connect an external application to Squidex identity, you have to configure a client. This is a little bit complicated, but you can find all settings here: [http://docs.identityserver.io/en/latest/reference/client.html](http://docs.identityserver.io/en/latest/reference/client.html)
+When you want to connect an external application to Squidex identity, you have to configure a client. This is a little bit complicated, but you can find all settings here: [the IdentityServer client reference](http://docs.identityserver.io/en/latest/reference/client.html)
 
 ### Squidex as an External Client
 

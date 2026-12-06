@@ -126,7 +126,7 @@ As mentioned above, Squidex has no control over your website, therefore, you hav
 
 ### Add the Embed SDK script
 
-This script is a little helper that provides this functionality. You have to add a `script` tag that points to [https://cloud.squidex.io/scripts/embed-sdk.js](https://cloud.squidex.io/scripts/embed-sdk.js). If you have installed Squidex on your own servers, in general, the URL: `https://YOUR_DOMAIN/scripts/embed-sdk.js`.
+This script is a little helper that provides this functionality. You have to add a `script` tag that points to [embed-sdk.js](https://cloud.squidex.io/scripts/embed-sdk.js). If you have installed Squidex on your own servers, in general, the URL: `https://YOUR_DOMAIN/scripts/embed-sdk.js`.
 
 Just add the script tag at the end of your `body` tag. This ensures that more important assets are loaded first and your website is as fast as possible.
 

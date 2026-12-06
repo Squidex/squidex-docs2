@@ -70,7 +70,7 @@ ISquidexClientManager clientManager =
 
 ## Creating Classes with Dependency Injection
 
-If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0) (especially in ASP.NET Core) you can use the following package:
+If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) (especially in ASP.NET Core) you can use the following package:
 
 ```bash
 dotnet add package Squidex.ClientLibrary.ServiceExtensions
@@ -91,7 +91,7 @@ services
 
 You can inject `ISquidexClientManager` to your other classes.
 
-This configuration uses the [Options Pattern](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options?view=aspnetcore-7.0), so it can also be configured the following way:
+This configuration uses the [Options Pattern](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options), so it can also be configured the following way:
 
 ```csharp
 services.AddSquidexClient()

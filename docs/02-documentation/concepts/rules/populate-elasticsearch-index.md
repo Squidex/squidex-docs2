@@ -18,10 +18,10 @@ The steps provided here are applicable to both self-hosted installations and Squ
 
 In order to create this rule you will need a working installation of Elasticsearch. Elasticsearch can be installed either as a Docker container, or in Kubernetes. Refer to the following links for installation instructions:
 
-* Docker installation: [https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
-* Kubernetes Installation: [https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-installing-eck.html](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-installing-eck.html)
+* Docker installation: [Elasticsearch with Docker](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
+* Kubernetes Installation: [Elastic Cloud on Kubernetes (ECK)](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-installing-eck.html)
 
-In this example, we are using the cloud version of ElasticSearch at [https://elastic.co](https://elastic.co). You can subscribe to a 14 day trial of the Elasticsearch cloud [here](https://www.elastic.co/cloud/elasticsearch-service/signup).
+In this example, we are using the cloud version of ElasticSearch at [elastic.co](https://elastic.co). You can subscribe to a 14 day trial of the Elasticsearch cloud [here](https://www.elastic.co/cloud/elasticsearch-service/signup).
 
 :::info
 
@@ -134,4 +134,4 @@ FULLTEXT__ELASTIC__CONFIGURATION=[CONNECTION_STRING]
 FULLTEXT__ELASTIC__INDEXNAME=[NAME_OF_THE_INDEX]
 ```
 
-For more details and other full text parameters, refer to the `appsettings.json` file at: [https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L30](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L30)
+For more details and other full text parameters, refer to the `appsettings.json` file at: [appsettings.json](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L30)

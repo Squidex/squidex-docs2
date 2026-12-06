@@ -21,7 +21,7 @@ Digital Ocean [Droplets](https://www.digitalocean.com/products/droplets) are not
 
 We provide a Docker Compose configuration:
 
-> [https://github.com/Squidex/squidex-hosting/tree/master/docker-compose](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)
+> [the docker-compose hosting repo](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)
 
 There are 3 alternatives:
 

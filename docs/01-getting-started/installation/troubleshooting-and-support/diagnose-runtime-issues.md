@@ -10,7 +10,7 @@ Squidex is built on .NET Core, which provides a tool to create dumps.
 
 > A dump is a file that contains a snapshot of the process at the time it was created and can be useful for examining the state of your application. Dumps can be used to debug your .NET application when it is difficult to attach a debugger to it such as production or CI environments. Using dumps allows you to capture the state of the problematic process and examine it without having to stop the application.
 >
-> From: [https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dumps](https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dumps)
+> From: [collecting dumps](https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dumps)
 
 Dumps can be analyzed with tools such as:
 
@@ -113,7 +113,7 @@ kubectl exec -it <pod_name> -- /bin/bash
 
 Usually the .NET SDK is not installed on your server and only the runtime is installed. This is also true for the official Docker image. You can find detailed installation instructions for your environment from the official documentation here:
 
-[https://docs.microsoft.com/en-us/dotnet/core/install](https://docs.microsoft.com/en-us/dotnet/core/install)
+[install .NET](https://docs.microsoft.com/en-us/dotnet/core/install)
 How to install .NET SDK
 
 If you use the official Docker image, you can execute the following steps:
@@ -135,7 +135,7 @@ chmod 777 sdk_install.sh
 
 There are a wide range of tools that are helpful:
 
-[https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters](https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters)
+[dotnet-counters](https://docs.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters)
 .NET tools
 
 We focus on the following tools:

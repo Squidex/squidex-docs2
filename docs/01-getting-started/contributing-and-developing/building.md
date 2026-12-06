@@ -6,7 +6,7 @@ description: How to Build Squidex Using Docker or Manually
 
 ## 1. Build for docker
 
-You can view provided Docker images on Docker hub: [https://hub.docker.com/r/squidex/squidex/](https://hub.docker.com/r/squidex/squidex/)
+You can view provided Docker images on Docker hub: [Docker Hub: squidex/squidex](https://hub.docker.com/r/squidex/squidex/)
 
 * `squidex/squidex:latest` (the latest stable version).
 * `squidex/squidex:vX.XX` (a specific stable version).
@@ -23,7 +23,7 @@ docker build . -t my/squidex
 
 When you want to deploy to IIS or NGINX you may prefer to build manually. Note that we also provide prebuilt binaries on GitHub, link below:
 
-[https://github.com/Squidex/squidex/releases](https://github.com/Squidex/squidex/releases)
+[Squidex releases on GitHub](https://github.com/Squidex/squidex/releases)
 
 You will find the built files under `$SQUIDEX/publish`.
 

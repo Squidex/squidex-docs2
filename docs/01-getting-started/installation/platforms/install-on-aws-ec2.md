@@ -23,7 +23,7 @@ To launch an instance, login to AWS Console and select the desired **region** (1
 
 ![Login to AWS and select a Region](/assets/2023-08-14_12-43.png)
 
-Navigate to the EC2 Dashboard at [https://us-east-1.console.aws.amazon.com/ec2/home](https://us-east-1.console.aws.amazon.com/ec2/home).
+Navigate to the EC2 Dashboard at [the EC2 console](https://us-east-1.console.aws.amazon.com/ec2/home).
 
 Click **Launch instance** (2) to begin.
 
@@ -118,7 +118,7 @@ docker --version
 
 Once Docker is installed, the instructions to run Squidex using Docker containers is the same as [install-on-docker.md](install-on-docker.md "mention").
 
-We provide multiple Docker Compose files to quickly get started with Squidex. They can be downloaded from [https://github.com/Squidex/squidex-hosting/tree/master/docker-compose](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose).
+We provide multiple Docker Compose files to quickly get started with Squidex. They can be downloaded from [the docker-compose hosting repo](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose).
 
 In the demonstration below we will run Squidex with NGINX and MongoDB using the `docker-compose-nginx.yml` file. Start by downloading the required files.
 

@@ -95,7 +95,7 @@ This feature gives the content authors a lot more flexibility and simplifies the
 
 ### Examples
 
-A sample for this feature is available in GitHub: [https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels](https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels).
+A sample for this feature is available in GitHub: [the React sample-hotels app](https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels).
 
 :::info
 
@@ -103,4 +103,4 @@ This sample does not use the _FoodCrunch_ use case but can be used as a referenc
 
 :::
 
-The template for the schemas and sample content is also available under: [https://github.com/Squidex/templates/tree/main/sample-hotels](https://github.com/Squidex/templates/tree/main/sample-hotels)
+The template for the schemas and sample content is also available under: [the sample-hotels template](https://github.com/Squidex/templates/tree/main/sample-hotels)

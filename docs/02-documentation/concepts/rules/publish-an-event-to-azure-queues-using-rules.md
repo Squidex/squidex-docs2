@@ -16,7 +16,7 @@ Azure Storage Queues, part of the Azure Storage offering, is a service that prov
 
 To read more about Azure Storage Account and its services including Queues refer to the link below:
 
-[https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction](https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction)
+[Azure Storage](https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction)
 Azure Storage Documentation
 
 ## Prerequisites

@@ -7,7 +7,7 @@ description: >-
 
 # Developing
 
-You can find the source code on GitHub: [https://github.com/squidex/squidex](https://github.com/squidex/squidex)
+You can find the source code on GitHub: [Squidex on GitHub](https://github.com/squidex/squidex)
 
 ## Required Tools
 
@@ -38,7 +38,7 @@ Note, we weren't able to run newer versions of Docker on Windows 10 Home. If you
 
 #### Setup
 
-You'll find ready to use Docker configurations for development at [https://github.com/squidex/squidex-docker](https://github.com/squidex/squidex-docker).
+You'll find ready to use Docker configurations for development at [squidex-docker on GitHub](https://github.com/squidex/squidex-docker).
 
 Execute the following commands to get a MongoDB installation for development.
 

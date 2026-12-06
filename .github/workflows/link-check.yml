@@ -1,0 +1,41 @@
+name: Check external links
+
+# Validates links in the docs. Runs on a weekly schedule (and on demand) rather
+# than on every push, so flaky third-party sites never block a deploy.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run lychee
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200,206,429
+            --max-concurrency 8
+            --exclude-path 05-integrated
+            "docs/**/*.md"
+            "docs/**/*.mdx"
+          # Report results but do not fail the scheduled run on broken links;
+          # the issue created below is the signal to act on.
+          fail: false
+
+      - name: Open or update an issue on failure
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links found in the docs
+          content-filepath: ./lychee/out.md
+          labels: documentation, broken-links

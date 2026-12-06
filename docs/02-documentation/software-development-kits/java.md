@@ -6,7 +6,7 @@ description: Easy installation and setup of the Java SDK.
 
 ## Introduction
 
-The SDK is mostly generated from the OpenAPI specification. You can read the API documentation here:[ https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs).
+The SDK is mostly generated from the OpenAPI specification. You can read the [API documentation](https://cloud.squidex.io/api/docs) online.
 
 This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.
 
@@ -14,9 +14,9 @@ Use this SDK in your Java application to integrate with Squidex CMS.
 
 ## Install the SDK
 
-The SDK is available on [Maven](https://mvnrepository.com/artifact/io.squidex/squidex). The installation depends on your build system.
+The SDK is available on [Maven Central](https://mvnrepository.com/artifact/io.squidex/squidex). The installation depends on your build system. Replace the version below with the latest release shown on Maven Central.
 
-### Maven
+### Gradle
 
 Add the dependency in your `build.gradle`:
 
@@ -28,14 +28,14 @@ dependencies {
 
 ### Maven
 
-Add the dependency in your `pom.xml:`
+Add the dependency in your `pom.xml`:
 
 ```xml
 <dependency>
     <groupId>io.squidex</groupId>
     <artifactId>squidex</artifactId>
     <version>1.0.0</version>
-</dependency>// Some code
+</dependency>
 ```
 
 ## Instantiate the SDK
@@ -44,7 +44,7 @@ The `SquidexClient` is the main entry point for the SDK. It provides the propert
 
 You can instantiate the client using the following code snippet:
 
-```php
+```java
 SquidexClient squidex = SquidexClient.builder()
     .appName("my-app")
     .clientId("your-app:default")
@@ -63,7 +63,7 @@ In this article, we will cover some of the important configuration values only. 
 
 Configure a timeout in seconds to cancel unresponsive requests.
 
-```php
+```java
 OkHttpClient client = new OkHttpClient.Builder()
     .connectTimeout(10, TimeUnit.SECONDS)
     .writeTimeout(10, TimeUnit.SECONDS)
@@ -78,7 +78,7 @@ SquidexClient squidex = SquidexClient.builder()
 
 The default timeout is 30 seconds.
 
-Read more: [https://square.github.io/okhttp/recipes/#timeouts-kt-java](https://square.github.io/okhttp/recipes/#timeouts-kt-java)
+Read more: [the OkHttp timeouts recipe](https://square.github.io/okhttp/recipes/#timeouts-kt-java)
 
 #### Token Store
 
@@ -127,7 +127,7 @@ SchemaDto createdSchema = client.schemas().postSchema(request);
 
 In order to work with contents, use the `contents` property.
 
-```php
+```java
 Map<String, Map<String, Object>> dataItem = new HashMap<>();
 Map<String, Object> dataField = new HashMap<>();
 dataItem.put("field1", dataField);
@@ -147,7 +147,7 @@ The SDK uses exceptions for error handling.
 
 Refer to the code snippet below for an example:
 
-```php
+```java
 try {
     client.client().apps().postApp(
         CreateAppDto.builder()

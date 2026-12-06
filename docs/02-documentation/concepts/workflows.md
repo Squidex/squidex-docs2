@@ -42,7 +42,7 @@ Typically, the list of workflows is empty here, which means that _default workfl
 
 #### The Default Workflow
 
-To visualize the default workflow click on the **Gear icon** (1) ![](/assets/2022-11-22_19-23.png) next to the workflow name, then click the **Visualize** (2) tab. You should see the graphical representation of your workflow here.
+To visualize the default workflow click on the **Gear icon** (1) ![The Default Workflow](/assets/2022-11-22_19-23.png) next to the workflow name, then click the **Visualize** (2) tab. You should see the graphical representation of your workflow here.
 
 ![Visualizing the default workflow](/assets/2022-11-23_15-58.png)
 
@@ -80,7 +80,7 @@ You can assign one or more roles to a transition. When a role is assigned, only 
 
 Let's have a look at the following example:
 
-![](/assets/image-31.png)
+![Restricting Transitions with Roles](/assets/image-31.png)
 
 :::info
 
@@ -110,7 +110,7 @@ For example, if you have a schema for different types of editorial content items
 
 In this case, we extend the example from the previous section where we used roles.
 
-![](/assets/image-37.png)
+![Restricting Transitions with Expressions](/assets/image-37.png)
 
 A content item where the type field is set to **News** does not need a review and can be published directly. Articles that need the review process will have previous rules applied.
 
@@ -153,6 +153,6 @@ In both cases, you will receive a warning which should be resolved. You can save
 
 You can prevent updates when a content item has a certain status. In some cases, you can also define an optional expression or role to restrict the updates or for a specific subset of your contributors.
 
-![](/assets/image-38.png)
+![Prevent Updates](/assets/image-38.png)
 
 In the default workflow, this situation is used to turn **Archived** content items into read-only, but you can also use this feature to stop updates during the review process.

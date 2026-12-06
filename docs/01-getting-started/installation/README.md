@@ -1,3 +1,6 @@
+---
+description: Instructions for installing Squidex on your own infrastructure.
+---
 
 # Installation Instructions
 
@@ -31,4 +34,4 @@ For all installations.
 
 To provide user authentication for your end users.
 
-* [How to use Squidex Identity](https://github.com/Squidex/squidex-docs2/tree/8d35c365b74878aa247c2d0b90867aceea77df1b/01-getting-started/identity/use-squidex-identity.md)
+* [How to use Squidex Identity](install-identity.md)

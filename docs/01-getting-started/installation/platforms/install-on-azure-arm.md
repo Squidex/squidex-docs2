@@ -1,5 +1,5 @@
 ---
-Description: >-
+description: >-
   Learn how to quickly deploy Squidex (with MongoDB & Caddy) on Azure using
   Azure Container Instances Group.
 ---
@@ -48,7 +48,7 @@ The ARM template creates the following Azure resources:
 
 :::info
 
-NOTE: If you wish to modify any of the variables such as vCPU, Memory etc., you can do so by editing the ARM template. Click \[here]\(#modifying-arm-variables) for basic instructions.
+If you wish to modify any of the variables such as vCPU, Memory etc., you can do so by editing the ARM template. See [Modifying ARM Variables](#modifying-arm-variables) for basic instructions.
 
 :::
 
@@ -90,7 +90,7 @@ Alternatively, you can also retrieve the FQDN anytime from the Azure Container I
 
 :::info
 
-NOTE: This is only for deployments where custom domain is NOT provided
+This is only for deployments where a custom domain is NOT provided.
 
 :::
 
@@ -108,7 +108,7 @@ NOTE: This is only for deployments where custom domain is NOT provided
 
 :::info
 
-NOTE: The SSL certificates are not generated (by Caddy) until the DNS resolution works
+The SSL certificates are not generated (by Caddy) until the DNS resolution works.
 
 :::
 
@@ -133,7 +133,7 @@ In the Microsoft template deployment window click _Deployment failed. Click here
 
 :::info
 
-NOTE: Use \_Redeploy\_ to resubmit the deployment again (after fixing errors). This continues the operation instead of creating a fresh deployment.
+Use _Redeploy_ to resubmit the deployment again (after fixing errors). This continues the operation instead of creating a fresh deployment.
 
 :::
 

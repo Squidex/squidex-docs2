@@ -39,7 +39,7 @@ If a server crashes before it releases the lock, the database is essentially loc
 
 There is no documentation detailing how migration steps will run, but the following code file gives you some information:
 
-[https://github.com/Squidex/squidex/blob/master/backend/src/Migrations/MigrationPath.cs](https://github.com/Squidex/squidex/blob/master/backend/src/Migrations/MigrationPath.cs)
+[MigrationPath.cs](https://github.com/Squidex/squidex/blob/master/backend/src/Migrations/MigrationPath.cs)
 Migration steps
 
 Usually, the migration will just rebuild a database from scratch. Squidex uses event sourcing, which means that each entity - for example an asset or content item - exists as a sequence of change events and as a snapshot document in the database for complex queries. As long as you do not lose the events, you can just rebuild the snapshot documents from the events. Therefore, events are never deleted or updated.
@@ -68,14 +68,14 @@ If you have a staging environment we recommend that you practice your migration 
 
 If you create a back-up or run a migration, you shouldn't allow updates, because while the migration runs, you will lose changes when these updates are executed. It's better to block updates. Therefore, Squidex provides a setting to switch your deployment to read-only mode:
 
-[https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L4](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L4)
+[appsettings.json](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L4)
 Read-only Mode
 
 Just set the following environment variable: `MODE_READONLY=true` and restart your deployment.
 
 #### Step 2: Create a Backup
 
-Create a backup of your entire database with Mongodump: [https://www.mongodb.com/docs/database-tools/mongodump/](https://www.mongodb.com/docs/database-tools/mongodump/)
+Create a backup of your entire database with Mongodump: [mongodump](https://www.mongodb.com/docs/database-tools/mongodump/)
 
 It's not recommended to use the backup system of Squidex itself, because it is not a complete backup of your database and it's slower to restore.
 

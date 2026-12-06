@@ -6,7 +6,7 @@ description: Software Development Kit for all PHP platforms
 
 ## Introduction
 
-The SDK is mostly generated from the OpenAPI specification. You can read the API documentation here:[ https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs).
+The SDK is mostly generated from the OpenAPI specification. You can read the [API documentation](https://cloud.squidex.io/api/docs) online.
 
 This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.
 
@@ -14,13 +14,11 @@ Use this SDK in your PHP application to integrate with Squidex CMS.
 
 ## Install the SDK
 
-The SDK is available on [packagist (compose)](https://packagist.org/packages/squidex/squidex). You can install it with:
+The SDK is available on [Packagist](https://packagist.org/packages/squidex/squidex). You can install it with [Composer](https://getcomposer.org/):
 
 ```sh
-compose install @squidex/squidex
+composer require squidex/squidex
 ```
-
-Composer is a dependency manager for PHP: [https://getcomposer.org/](https://getcomposer.org/)
 
 ## Instantiate the SDK
 
@@ -49,7 +47,7 @@ The `host` parameter is optional if you are using Squidex Cloud.
 ### Additional Configuration
 
 In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options:\
-[https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php](https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php)
+[Configuration.php](https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php)
 
 #### Timeout
 

@@ -6,7 +6,7 @@ description: Learn how to use the TypeScript SDK for Node and Browsers.
 
 ## Introduction
 
-The SDK is mostly generated from the OpenAPI specification. You can read the API documentation here:[ https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs).
+The SDK is mostly generated from the OpenAPI specification. You can read the [API documentation](https://cloud.squidex.io/api/docs) online.
 
 This means that the API is fully covered, including all endpoints used by the frontend. You can also use the SDK to create and configure Apps, schemas and rules.
 
@@ -49,7 +49,7 @@ The `environment` parameter is optional if you are using Squidex Cloud.
 
 ### Additional Configuration
 
-In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8](https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8)
+In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [SquidexClient.ts](https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8)
 
 #### Timeout
 

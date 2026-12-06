@@ -36,7 +36,7 @@ Therefore we have the following statuses for content:
 
 The following diagram visualizes our workflow:
 
-![](/assets/workflow.png)
+![Our Requirements](/assets/workflow.png)
 
 ## Step 1: Modify the Schema
 

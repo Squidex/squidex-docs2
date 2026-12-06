@@ -12,14 +12,14 @@ This tutorial guides on creating a blog application, setting up its schema and a
 
 Here's what's needed to complete this guide:
 
-* A Squidex account. Create an account here: [https://cloud.squidex.io](https://cloud.squidex.io).
+* A Squidex account. Create an account here: [Squidex Cloud](https://cloud.squidex.io).
 * Node.js installed on a computer. Follow this guide to install [Node.js](https://phoenixnap.com/kb/install-node-js-npm-on-windows) if it is not yet installed.
 
 ## Step 1: Creating the App on Squidex
 
 In Squidex, an application is an isolated data store with schemas that defines how its content is structured along with API end points to query its content. Visit [this page](https://docs.squidex.io/02-documentation/concepts/apps) of the Squidex docs to learn more about Apps in Squidex.
 
-Start by logging into the Squidex account dashboard at [https://cloud.squidex.io/](https://cloud.squidex.io). Click **New App** (1) to create an empty application. Enter a unique **Name** (2) for the App in the space provided and click **Create** (3) to create the App. For the purposes of this guide, the Squidex application name is _squidex-blog_.
+Start by logging into the Squidex account dashboard at [Squidex Cloud](https://cloud.squidex.io). Click **New App** (1) to create an empty application. Enter a unique **Name** (2) for the App in the space provided and click **Create** (3) to create the App. For the purposes of this guide, the Squidex application name is _squidex-blog_.
 
 :::info
 
@@ -99,7 +99,7 @@ To transfer existing content to Squidex, just paste it here. It's also possible 
 
 Click the back icon to go back to the list of content for the posts' schema, click **+New** again and repeat the steps for as many posts as desired.
 
-![](/assets/2023-01-05_17-47.png)
+![Step 2: Creating the Posts schema on the CMS](/assets/2023-01-05_17-47.png)
 
 ## Step 3: Setting Up the Next.js Workspace
 

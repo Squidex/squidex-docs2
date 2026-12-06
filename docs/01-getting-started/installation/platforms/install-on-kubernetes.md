@@ -33,7 +33,7 @@ The helm chart creates the following resources / objects:
 
 The Github link below contains all the details:
 
-> [https://github.com/Squidex/squidex/tree/master/helm](https://github.com/Squidex/squidex/tree/master/helm)
+> [the Helm charts](https://github.com/Squidex/squidex/tree/master/helm)
 
 ### 1. Connect to the Kubernetes Cluster
 

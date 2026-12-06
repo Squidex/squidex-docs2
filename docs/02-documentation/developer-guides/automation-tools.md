@@ -15,7 +15,7 @@ The CLI has two main advantages:
 
 ## Installation
 
-The CLI can be installed by downloading the binaries from the GitHub release page here: [https://github.com/Squidex/squidex-samples/releases](https://github.com/Squidex/squidex-samples/releases)
+The CLI can be installed by downloading the binaries from the GitHub release page here: [the CLI releases on GitHub](https://github.com/Squidex/squidex-samples/releases)
 
 If you are a .NET developer you can also install the CLI from [Nuget](https://www.nuget.org/packages/Squidex.CLI):
 
@@ -126,7 +126,7 @@ The CLI creates a set of sample configuration files that begin with \_\_ (see sc
 
 The screenshot below shows a typical folder structure with sample configuration files:
 
-![](/assets/2023-03-02_20-00.png)
+![Use Case - Create Sample Configuration files](/assets/2023-03-02_20-00.png)
 
 The CLI also generates JSON schema files that are referenced by the configuration files and provide basic intelligence features in editors such as [Visual Studio Code](https://code.visualstudio.com). You will see error messages when you do not follow the JSON schema. Do also look out for additional errors that might occur when synchronizing your configuration.
 
@@ -272,7 +272,7 @@ The CSV column is optional and can be skipped. If no column name is specified, t
 
 To get a good understanding of paths, it is helpful to have a look to the API documentation of your schemas, e.g.
 
-[https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
+[the Testimonials API reference](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
 
 Some sample paths
 
@@ -320,7 +320,7 @@ The CSV column is optional and can be skipped. If no column name is specified, t
 
 To get a good understanding of the paths, it is helpful to have a look to the API documentation of your schemas, e.g.
 
-[https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
+[the Testimonials API reference](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
 
 Some sample paths:
 
