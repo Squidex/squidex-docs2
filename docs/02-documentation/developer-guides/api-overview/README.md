@@ -6,7 +6,15 @@ description: An Overview of the Different APIs
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and use case](../../introduction-and-use-case.md)
+
+:::info Base URL
+
+The examples throughout the documentation use the Squidex Cloud base URL
+`https://cloud.squidex.io`. If you run a self-hosted installation, replace it with
+your own domain (for example `https://squidex.my-company.com`) in every URL.
+
+:::
 
 ## Introduction
 
@@ -127,18 +135,16 @@ If you want to jump into the details of how to use the API, the following articl
 
 ### How to Get Started with Postman
 
-[postman.md](postman.md)
+[Getting started with Postman](postman.md)
 
 ### How to Retrieve an Access Token
 
-[authentication.md](authentication.md)
+[Authentication](authentication.md)
 
 ### How to Use the Query System to Filter Content
 
-[api.md](api.mdx)
+[Querying and filtering content](api.mdx)
 
 ### How to Download and Resize Assets
 
-[assets-api.md](assets-api.md)
-
-##
+[Assets API](assets-api.md)
