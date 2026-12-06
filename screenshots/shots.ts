@@ -58,6 +58,23 @@ export const shots: Shot[] = [
         },
     },
     {
+        // The Rich Text field editor (sqx-rich-editor), with some sample content typed in so the
+        // formatting toolbar and a filled document are both visible.
+        name: 'schemas/rich-text-editor',
+        url: 'content/docs-schema/new',
+        prepare: async page => {
+            const editor = page.locator('sqx-rich-editor .ProseMirror').first();
+            await editor.waitFor({ state: 'visible' });
+            await editor.click();
+            await page.keyboard.type('Sustainable eating by FoodCo');
+            await page.keyboard.press('Enter');
+            await page.keyboard.type('FoodCo helps restaurants cut food waste and serve fresher meals.');
+            await page.waitForTimeout(300);
+        },
+        clip: 'sqx-rich-editor',
+        pad: 8,
+    },
+    {
         name: 'schemas/add-field-dialog',
         url: 'schemas/docs-schema',
         prepare: async page => {

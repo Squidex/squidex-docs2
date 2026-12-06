@@ -330,6 +330,11 @@ const sidebars = {
             },
             {
               "type": "doc",
+              "id": "02-documentation/concepts/ai",
+              "label": "AI Features"
+            },
+            {
+              "type": "doc",
               "id": "02-documentation/concepts/migrations",
               "label": "Migrations"
             },

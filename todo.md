@@ -37,17 +37,18 @@ Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented 
 
 ## 🟠 Major features with no documentation
 
-6. **AI features (OpenAI / DALL·E).** Nothing in the docs covers this. Document: article generation
-   with embedded images (v7.14.0), standalone image generation with DALL·E, AI schema generation
-   (v7.21.0), the AI chat dialog + conversation history (v7.19.0), and required OpenAI configuration.
+6. ✅ **AI features (OpenAI / DALL·E).** Documented in `concepts/ai.md`: the chat assistant with
+   conversation history (v7.19.0), text/article generation with `<IMG>` image placeholders (v7.14.0),
+   DALL·E image generation, AI schema generation (v7.21.0), and the `CHATBOT__OPENAI__*` configuration.
 
-7. **Rich Text field.** v7.10.0 added a JSON‑based rich‑text field with on‑demand HTML/Markdown
-   formatting over GraphQL; v7.24.0 added a `plainHtml` node type. Add it to the field‑type list in
-   `concepts/schemas/README.md` and to the String‑editor list (which omits Rich Text today).
+7. ✅ **Rich Text field.** Added a Rich Text field-type section to `concepts/schemas/README.md`
+   (JSON document, GraphQL `html`/`markdown`/`text` rendering, embedded assets/content and the
+   `plainHtml` node), and added the Rich Text option to the String-editor list.
 
-8. **Database / storage backends.** Installation docs assume MongoDB. v7.18.0 added Postgres, MySQL and
-   SQL Server; v7.21.0 added FerretDB (and CosmosDB/DocumentDB). Document supported stores and config in
-   `installation/configuration.md`.
+8. ✅ **Database / storage backends.** Added a "Database and storage" section to
+   `installation/configuration.md` covering `STORE__TYPE` / `EVENTSTORE__TYPE`, the SQL providers
+   (Postgres, MySQL, SQL Server) with the MySQL caveats, the MongoDB derivates (FerretDB, DocumentDB,
+   CosmosDB) and the `assetStore` options.
 
 9. ✅ **Content export to CSV/JSON.** v7.24.0 added background export jobs
    (`POST apps/{app}/schemas/{schema}/contents/export`) and an export dialog. Document it in the content

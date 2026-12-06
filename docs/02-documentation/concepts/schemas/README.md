@@ -81,6 +81,7 @@ A string is the most used field type and can be used for any type of text, such 
 3. **Simple Text**: With an input control for texts in one line.
 4. **Multiline Text**: With a TextArea control.
 5. **Selection of Predefined Values**: With a dropdown control or radio boxes.
+6. **Rich Text**: A WYSIWYG editor that stores the formatted content as HTML inside the string. For new schemas, consider the dedicated [Rich Text](#rich-text) field type below instead, which stores structured JSON and can render HTML, Markdown or plain text on demand.
 
 #### API Representation
 
@@ -91,6 +92,73 @@ A string is the most used field type and can be used for any type of text, such 
 // OR
 "title": {
     "iv": null
+}
+```
+
+### Rich Text
+
+A rich-text field stores formatted text - headings, lists, links, embedded images and even
+references to other content items - as a structured **JSON document** rather than as an HTML string.
+Because the value is structured, the API can render it to different output formats on demand, so you
+are not locked into HTML.
+
+Use it for article bodies, product descriptions and any long-form content where editors need
+formatting. It is the structured successor to the String field's *Rich Text* and *HTML* editors.
+
+![The Rich Text editor, with a formatting toolbar for headings, text styles, lists, links, embedded images and content](/images/schemas/rich-text-editor.png)
+
+The toolbar offers headings, text styles (bold, italic, underline), block and inline code,
+block quotes, horizontal rules, ordered and unordered lists, links, and buttons to embed assets
+and references to other content items.
+
+#### API Representation
+
+The stored value is a node tree. The top node is a `doc`, whose `content` is a list of block nodes
+(paragraphs, headings, lists, ...), each with its own inline `content` and optional `marks` (bold,
+italic, links, ...):
+
+```javascript
+"body": {
+    "iv": {
+        "type": "doc",
+        "content": [
+            {
+                "type": "paragraph",
+                "content": [
+                    { "type": "text", "text": "Sustainable eating by " },
+                    { "type": "text", "marks": [{ "type": "bold" }], "text": "FoodCo" }
+                ]
+            }
+        ]
+    }
+},
+// OR
+"body": {
+    "iv": null
+}
+```
+
+In addition to text, the document can embed **assets** and **references** to other content items
+(restrict the allowed schemas with the field's *Schemas* validation), and a `plainHtml` node to embed
+raw HTML directly.
+
+#### Rendering over GraphQL
+
+Over the [GraphQL API](../../developer-guides/api-overview/README.md#content-graphql-api) a rich-text field exposes the raw JSON plus
+ready-to-use formats, so you can let Squidex do the conversion instead of parsing the tree yourself:
+
+```graphql
+{
+  queryStartupsContents {
+    flatData {
+      body {
+        value            # the raw JSON document
+        html             # rendered as HTML
+        markdown         # rendered as Markdown
+        text             # plain text, no formatting
+      }
+    }
+  }
 }
 ```
 
