@@ -1,55 +1,37 @@
-# Diagnose a failed webhook in Squidex Cloud
+# Diagnose a failed Webhook step in Squidex
 
-A rule can show **Success** in **Simulator** while its webhook shows **Retry** in **Logs**. Use Simulator to check which content event matches and what request Squidex prepares. Use Logs to see what happened when Squidex sent it. The steps below produce a failed delivery on purpose, then test a different destination with a fresh event.
+An editor publishes new museum opening hours, but the receiving application still shows yesterday’s hours. In Squidex, a successful simulation can tell you the publication matched the rule. To find out whether the destination acknowledged the POST, open the actual flow and inspect its **Webhook** step.
 
-## 1. Configure a repeatable test
+This walkthrough uses the Flow editor in self-hosted Squidex **7.24.0**. You need access to **Rules**, **Logs** and **Simulator**, a disposable app, and a receiver where you can test a failing and a successful response.
 
-1. In a test app, create and publish a schema named `webhook-probe` with one string field named `title`.
-2. Open **Rules → New Rule** and choose **Content changed** for **If**. Leave **Trigger on all content events** unchecked. Under **Schemas**, click **+**, select `webhook-probe`, and enter `event.type == 'Created'` in the condition beside it. Saving an existing item generates a different event, so use a new item for each test.
-3. Under **then**, select **Webhook**. The action appears as **Send webhook**. Set the method to **POST** and the URL to `https://httpbin.org/status/503`. Set **Payload** to `{"probe":"squidex-docs-demo"}` and **Payload Type** to `application/json`. Leave custom headers and the secret empty. Save the rule. On the **Rules** card, use the pencil beside **Unnamed Rule** to name it **Content delivery probe** and check that the switch is on.
+## 1. Set up two publications
 
-HTTPBin is a public test service. The request body contains only the test value. Squidex can still add HTTP headers. You can use a receiver you control for a private test. Configure one URL to return 503 and another to return 204.
+In your test app, publish a schema called `visitor-notices` with one string field, `hours`. Create two draft items before enabling the rule. Give the first one the value `09:00` and the second `10:00`. Keep the second in draft until the last step.
 
-![The enabled Content delivery probe card connects Content changed to Send webhook and offers Logs and Simulator.](/assets/diagnose-a-failed-webhook/01-rule.jpg)
+In **Rules**, create a rule called **Publish museum hours**. Set **when** to **Content changed** and select **Trigger on all content events**. Under **then**, add a **Webhook** step. Use **POST**, set the URL to your failing test destination, and enter `{"testCase":"museum-hours"}` as the payload. Save the enabled rule. With this setting, creating or editing other content can also produce runs. Using two existing drafts makes the two publications easier to find.
 
-*The rule card provides both views of this one webhook.*
+![Flow editor showing the Content changed trigger, the Webhook step, and the rule controls.](/assets/diagnose-a-failed-webhook/01-rule.jpg)
 
-## 2. Read the failed delivery
+## 2. Read the failed attempt
 
-Create an item in `webhook-probe` with the title `replay-check-503` and click **Save**. Leave it in **Draft**. Creating it already triggers the rule.
+Publish the first draft. On the rule card, open **Logs**, refresh **Events**, and expand the `VisitorNoticesPublished` row for that publication. Expand **Webhook** and select **Attempt #1**. If the step shows zero attempts, refresh after the scheduled run.
 
-On the rule card, open **Logs**. In **Events**, click **Refresh** if needed, then click the gear on the `WebhookProbeCreated` row. In this run the row showed **Retry**. Under **Last Invocation**, it showed **Failed**, **Attempts: 1** and **Next: in 4 minutes**. The response contained `HTTP/1.1 503 ServiceUnavailable`. The last POST received a 503, and Squidex had scheduled another attempt. The countdown depends on when you open the row.
+In the example below, the flow was **Pending** with a time under **Next**. The **Webhook** row showed **Cancelled** for the step, while the flow still had a retry scheduled. **Error** reported HTTP **402**, and **Output** contained the HTTP request and response. The URL ended in `/503`. The actual response line recorded `402 PaymentRequired`. When diagnosing an incident, use the response the receiver returned. The time under **Next** tells you when another attempt is scheduled.
 
-![Expanded Events row showing Retry, a Failed last invocation, one attempt, the next attempt in four minutes, and Cancel and Enqueue.](/assets/diagnose-a-failed-webhook/02-attempt.jpg)
+![The pending flow has a scheduled retry, and its first Webhook attempt reports HTTP 402.](/assets/diagnose-a-failed-webhook/02-attempt.jpg)
 
-*Last Invocation describes the completed attempt. Next tells you whether another one is scheduled.*
+## 3. Use Simulator to inspect the match
 
-Click **Cancel**, then **Yes** to stop the scheduled retry. The row changes to **Cancelled**. Cancelling prevents a future attempt. The original 503 remains part of what happened.
+From the same rule card, open **Simulator** and select **Simulate**. Expand the `VisitorNoticesPublished` result, its **Webhook** step and **Attempt #1**. Check the destination and test payload in **Output**. The line `Skipped: Running in simulation mode` explains why this step can succeed even when the receiver is unavailable. It prepares the HTTP request and skips the network call. Return to **Logs** for the delivery result.
 
-### If the result looks different
+![The matching publication in Simulator shows the Webhook output and the skipped network call.](/assets/diagnose-a-failed-webhook/03-simulator.jpg)
 
-- **No matching row.** Both **Rules** and **Events** have a **Refresh** button. Refresh **Events**. Check that the rule is on, the correct schema is selected, and you created an item. When two rows share an event name, use the creation time and the destination URL in **Description** to distinguish them.
+## 4. Verify the fix with a fresh publication
 
-- **Unexpected status.** Read the **Response** status line under **Last Invocation**. During setup, an endpoint with `503` in its path returned 402. Switch to a reachable endpoint you control and create a fresh item. If a production request times out, check the receiver’s records for its replay ID before you enqueue it again.
+Change the Webhook URL to your working test destination and save the rule. Publish the second draft. In **Logs**, open the newer `VisitorNoticesPublished` row and inspect **Webhook → Attempt #1**.
 
-## 3. Check the trigger in Simulator
+In this run the flow and the step both showed **Completed**. **Output** showed the corrected destination and `HTTP/1.1 204 NoContent`. There was no next run scheduled. That confirms the receiver acknowledged this particular POST. For a production incident, also check the updated hours in the receiving application.
 
-Open **Simulator** on the same rule card and click **Simulate**. In the test, `WebhookProbeCreated` showed **Success**, while `RuleUpdated` showed **Skipped** with `WrongEventForTrigger`. Open the matching row with its gear. **Event** shows the stored event, **Enriched Event** shows the data available to the condition, and **Action Data** shows the prepared webhook settings. Check the URL and the fixed body here before generating more traffic.
+![Two excerpts from the successful attempt show Completed and the HTTP 204 response from the corrected destination.](/assets/diagnose-a-failed-webhook/04-success.jpg)
 
-![Simulator lists a successful WebhookProbeCreated match above RuleUpdated and RuleCreated rows skipped with WrongEventForTrigger.](/assets/diagnose-a-failed-webhook/03-simulator.jpg)
-
-*Simulator evaluates recent events against the current rule. It does not send the POST.*
-
-## 4. Test the new URL with a new event
-
-Edit **Send webhook**, change only the URL to `https://httpbin.org/status/204`, and save the rule. Create a second item named `replay-check-204` and click **Save**. Open **Logs** again and inspect the newer `WebhookProbeCreated` row. Both rows share the event name and the fixed body. Use their creation times and the request URLs to tell them apart.
-
-In the second run, **Last Invocation** showed **Success**, **Attempts: 1**, and a blank **Next**. The request showed the new URL and the same JSON body. The response read `HTTP/1.1 204 NoContent`. That confirms the test service acknowledged this POST.
-
-![Two excerpts from the same event: Success on one attempt and HTTP/1.1 204 NoContent.](/assets/diagnose-a-failed-webhook/04-success.jpg)
-
-*Two excerpts from the same event: Success on one attempt and HTTP/1.1 204 NoContent.*
-
-**Enqueue** schedules the existing job again, using the URL and body Squidex stored for that event. Use it when the original destination has recovered and you want to deliver that same request. After changing a URL or payload, create a new matching event to exercise the new settings. [How Squidex stores and executes rule jobs](https://docs.squidex.io/02-documentation/concepts/rules#workflow)
-
-For production receivers, assume a request can arrive twice. A receiver might save a change and then time out while replying. Give each intended change an identifier that stays the same across retries. Record the identifier and apply the change in one transaction. If the identifier is already recorded, acknowledge the repeat without applying it again. A content ID alone would also match later edits to the same item. The constant body used here deliberately omits identifiers, so it is suitable only for testing delivery.
+The earlier failure still had a retry scheduled after the new publication succeeded. In this disposable app we cancelled that earlier event and verified its **Next** cleared. For a real publication, check whether the receiver still needs the original change before cancelling or replaying it.
