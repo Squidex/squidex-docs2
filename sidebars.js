@@ -574,6 +574,11 @@ const sidebars = {
                   "type": "doc",
                   "id": "02-documentation/developer-guides/tutorials/building-a-nextjs-blog-with-squidex",
                   "label": "Building a Blog with Squidex and Next.js"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/developer-guides/tutorials/diagnose-a-failed-webhook-step",
+                  "label": "Diagnose a failed Webhook step in Squidex"
                 }
               ]
             }
