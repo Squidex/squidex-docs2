@@ -16,11 +16,16 @@ Content can only be added on a published schema.
 
 :::
 
-Content could be in one of these 3 stages:
+Every content item has a **status**. The available statuses, and the transitions allowed between them,
+come from the schema's **workflow**, so they are fully configurable rather than a fixed set. Out of the
+box a schema uses the default workflow with three statuses:
 
-1. **Draft** - when you add content and click **Save**, the content is in draft mode.
-2. **Published** - when you add content and click **Save and Publish**, the content is published.
-3. **Archived** - when content is archived.
+1. **Draft** - a new or unpublished item; it is not served by the content API. Clicking **Save** keeps an item in draft.
+2. **Published** - the item is live and returned by the content API. Clicking **Save and Publish** moves it here.
+3. **Archived** - the item is retired and hidden from the normal content list.
+
+Because status is workflow-driven, you can add your own statuses, restrict who may perform a transition,
+and gate transitions on conditions. See the [Workflows](../workflows.md) concept for details.
 
 To add content to your schema click on the **Schema** (1) i.e `startups` (in this example) and then click **+ New** (2).
 

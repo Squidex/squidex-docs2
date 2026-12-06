@@ -111,7 +111,7 @@ For Squidex Cloud, the generated documentation can be found at:
 
 ![General API](/images/squidex/general-api.png)
 
-## Cloud CDN (BETA)
+## Cloud CDN
 
 The Cloud version provides CDN endpoints for professional and business plans.
 

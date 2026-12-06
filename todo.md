@@ -9,29 +9,29 @@ Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented 
 
 ## 🔴 Factually wrong or misleading right now
 
-1. **Rewrite the Rules docs for the new Flows system.**
+1. ✅ **Rewrite the Rules docs for the new Flows system.**
    `docs/02-documentation/concepts/rules.md` (and the whole `rule-formatting/` section) describes the
    old *Trigger → Action* model. v7.19.0 replaced it with a **flows** system ("Rules: New workflow
    (flows) system"). The page is now structurally wrong: it should explain flows, flow steps, and how
    existing rules map onto them. Highest‑impact item on this list.
 
-2. **Fix the false GraphQL‑mutations statement.**
+2. ✅ **Fix the false GraphQL‑mutations statement.**
    `api-overview/README.md` says *"Mutations have not yet been implemented…"*. GraphQL mutations exist
    (v7.14.0 fixed JSON variables in mutations, implying they shipped earlier). Remove the claim and add
    a short mutations section with an example.
 
-3. **Correct the content‑status / "Archived" description.**
+3. ✅ **Correct the content‑status / "Archived" description.**
    `concepts/content/README.md` lists only Draft / Published / Archived and barely mentions workflows.
    Status is workflow‑driven and configurable; rewrite to reference the Workflows concept rather than a
    fixed 3‑state model.
 
-4. **Fix the DateTime API example typo.**
+4. ✅ **Fix the DateTime API example typo.**
    In `concepts/schemas/README.md` the DateTime sample is `"iv": 2021-01-10T00:00:00z"` — missing the
    opening quote and lowercase `z`. Should be a valid quoted ISO‑8601 string.
 
-5. **Audit the Cloud CDN section.**
-   `api-overview/README.md` marks the CDN as **BETA** and names Fastly. Confirm it's still beta, the
-   `contents.squidex.io` endpoints are current, and the "costs reduced by 50%" claim still holds.
+5. ✅ **Audit the Cloud CDN section.**
+   *Done:* `api-overview/README.md` no longer marks the CDN as BETA. It is implemented via Fastly, the
+   `contents.squidex.io` endpoints are current, and the "costs reduced by 50%" claim still holds and was kept.
 
 ---
 

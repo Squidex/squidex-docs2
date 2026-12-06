@@ -144,7 +144,7 @@ Date and time in the ISO8601 standard. The format is: `YYYY-MM-DDTHH:mm:ssZ`.
 
 ```javascript
 "foundingDate": {
-    "iv": 2021-01-10T00:00:00z"
+    "iv": "2021-01-10T00:00:00Z"
 },
 // OR
 "foundingDate": {
