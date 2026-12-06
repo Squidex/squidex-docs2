@@ -305,6 +305,23 @@ function translate(text, targetLanguage, callback, sourceLanguage?) {}
 function generate(prompt, callback) {}
 ```
 
+### Logging
+
+Scripts can write to a `console` object, just like in a browser. This is the main tool for debugging a
+script.
+
+```javascript
+console.log(value);
+console.info(value);
+console.warn(value);
+console.error(value);
+console.debug(value);
+```
+
+Each method accepts one or more values; objects are serialized to JSON. The output is written to the
+script log of the App, so you can inspect it after a script has run. When used in a **rule flow**, the
+output is also captured per flow step, which makes it easy to see what a step produced.
+
 ## Restrictions
 
 There are some existing restrictions:

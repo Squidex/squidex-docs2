@@ -44,3 +44,42 @@ When complete, click **Save** (3) if you don't want to publish immediately or, c
 * Clone
 * Delete
 * [Export to CSV or JSON](export.mdx)
+
+## Versions and History
+
+Every change to a content item creates a new **version**. The version is a steadily increasing number
+that is also returned as an `ETag` by the API, so you can use it for [optimistic concurrency](../../developer-guides/api-overview/README.md)
+(pass `expectedVersion` to make a write fail if the item has changed in the meantime).
+
+In the content editor you can open the **History** of an item to:
+
+* **View** an earlier version — the editor shows a banner such as _Viewing version 5_.
+* **Compare** a version with the current one to see what changed.
+* **Restore** a version, which copies its data into a new version so nothing is lost.
+
+You can also fetch a specific version through the API:
+
+`GET /api/content/{app}/{schema}/{id}/{version}`
+
+## Drafts
+
+A published content item is live: every change you save is immediately served by the content API. When
+you need to prepare a larger change without affecting the live version, create a **New Draft**.
+
+While a draft exists, the item has two versions: the **published** version that the API keeps serving,
+and the new draft version you edit. When the draft is ready, publish it to replace the live version; or
+discard it to keep the published version unchanged.
+
+:::info
+
+By default the content API returns the published version. Add the `X-Unpublished` header (or query the
+item by its draft version) to retrieve the draft instead.
+
+:::
+
+## Editing Multiple Items
+
+To change many items at once, select them in the content list with the checkboxes and apply an action —
+for example publish, unpublish or delete the whole selection. For larger, scripted changes (importing
+data, patching a field across all items, changing status by query) use the
+[bulk endpoint](../../developer-guides/api-overview/README.md#bulk-operations) of the API.

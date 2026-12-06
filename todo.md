@@ -83,28 +83,33 @@ Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented 
 
 ## 🟡 Thin, empty, or stale pages
 
-16. **Empty landing pages.** `concepts/README.md` and `software-development-kits/README.md` contain only a
-    heading. Add real overviews/indexes.
+16. ✅ **Empty landing pages.** Filled `concepts/README.md` with a grouped index of all concept pages,
+    and `software-development-kits/README.md` with an overview table of the four SDKs.
 
-17. **Reconcile the SDK list.** The SDK page description says only ".NET Standard and TypeScript", but
-    Java and PHP pages exist. Confirm the full set (incl. JS), add a JS/Node entry if applicable, and note
-    current package versions.
+17. ✅ **Reconcile the SDK list.** Updated the SDK landing page description and added a table listing
+    .NET (`Squidex.ClientLibrary`), TypeScript/JavaScript (`@squidex/squidex`), Java (`io.squidex:squidex`)
+    and PHP (`squidex/squidex`) with their registries, plus a note that the TypeScript SDK is the JS/Node
+    one (no separate JS package).
 
-18. **Flesh out the Content concept page.** Add content versioning, drafts vs. published versions,
-    comparing/restoring a version (v7.2.0 fetch‑by‑version endpoint), and bulk editing — the page is
-    currently ~40 lines and mostly a happy‑path screenshot walk‑through.
+18. ✅ **Flesh out the Content concept page.** Added "Versions and History" (version/ETag, view/compare/
+    restore, the `GET .../{id}/{version}` endpoint), "Drafts" (New Draft, published vs. draft, `X-Unpublished`)
+    and "Editing Multiple Items" (list multi-select + the bulk API) sections to `concepts/content/README.md`.
 
-19. **Team‑level identity / custom OIDC.** v7.14.0 added custom OIDC servers for teams and an OIDC
-    `prompt` parameter. Add to `installation/external-identity-providers/` and the Teams concept page.
+19. ✅ **Team‑level identity / custom OIDC.** Added a "Single Sign-On with a Custom OIDC Server" section to
+    `concepts/teams.md` (domain, display name, authority, client, DNS verification, auth API), an "Additional
+    OIDC Options" table incl. the `oidcPrompt` parameter to `installation/install-identity.md`, and
+    cross-links from `external-identity-providers/README.md`.
 
 20. **Refresh stale references, screenshots and scripting reference.**
-    - Verify Subscriptions pricing / the API cost table (`subscriptions.md`, `api-overview`) against
-      current plans.
-    - Confirm the Roadmap Trello board link (`roadmap.md`) is still the canonical source.
-    - Many screenshots are dated 2022–2023 and predate the v7.24.0 **dark theme** and UI changes — audit
-      and reshoot the most outdated ones.
-    - Add the new scripting `console.log/info/warn/error/debug` helpers (v7.24.0) to the scripting
-      reference.
+    - ✅ Verified Subscriptions pricing / API limits in `subscriptions.md` against the live pricing page
+      (Free 20k, Basic 100k/300k, Pro 500k/1.5M, Business 1.5M/4.5M, 0.2€ / 1000 overage) — still current.
+    - ✅ Confirmed the Roadmap Trello board link in `roadmap.md` still resolves to the public "Squidex
+      Roadmap" board — still canonical.
+    - ✅ Added the scripting `console.log/info/warn/error/debug` helpers to
+      `developer-guides/scripting/execution-and-variables.md`.
+    - ⬜ **Remaining:** audit/reshoot the dated 2022–2023 `static/images/squidex/*.png` screenshots (dark
+      theme / current UI). This is a large, self-contained migration (define a shot in `screenshots/shots.ts`
+      per image, capture against a configured instance, repoint each doc) — best done as its own effort.
 
 ---
 

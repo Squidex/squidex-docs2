@@ -113,3 +113,26 @@ In the second step you have to update the Squidex configuration at `Squidex/apps
 Then you can register at Squidex identity.
 
 ![Self-Hosted](/images/identity/self-hosted-3.png)
+
+### Additional OIDC Options
+
+The custom OIDC provider can be fine-tuned with further settings under `identity`:
+
+| Setting                      | Description                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `oidcPrompt`                 | The OIDC `prompt` parameter sent to the provider, for example `login` (force re-authentication), `consent` or `select_account`. Leave `null` to omit it. |
+| `oidcScopes`                 | The scopes to request. Defaults to `email`.                                                                   |
+| `oidcResponseType`           | `id_token` (default) or `code`.                                                                               |
+| `oidcMetadataAddress`        | An explicit metadata (discovery) URL, if it differs from the authority.                                       |
+| `oidcGetClaimsFromUserInfoEndpoint` | Set to `true` to load claims from the user-info endpoint instead of the token.                        |
+| `oidcRequireVerifiedEmail`   | Require the `email_verified` claim; only users with a verified email can create or claim an account.          |
+| `oidcOnSignoutRedirectUrl`   | Where to redirect the user after signing out.                                                                 |
+
+These are set with environment variables as well, for example `IDENTITY__OIDCPROMPT=login`.
+
+:::info
+
+On Squidex Cloud, teams can configure their own OIDC provider without touching the server
+configuration. See [Teams](../../02-documentation/concepts/teams.md#single-sign-on-with-a-custom-oidc-server).
+
+:::

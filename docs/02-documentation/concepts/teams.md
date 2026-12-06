@@ -71,6 +71,39 @@ Every team has a dashboard similar to an App and displays the same statistics, i
 
 ![Team Dashboard](/images/squidex/team-dashboard.png)
 
+### Single Sign-On with a Custom OIDC Server
+
+A team can connect its own **OpenID Connect (OIDC)** identity provider, so members sign in to Squidex
+with their normal business accounts (single sign-on). This is configured under **Settings → Authentication**
+on the team and applies to everyone whose email address uses the team's domain.
+
+Enable **Custom OIDC Server** and fill in:
+
+* **Domain** — the email domain of your users (for example `my-company.com`). When a user enters an email address with this domain, they are redirected to your authentication server.
+* **Display Name** — the text shown on the sign-in button.
+* **Authority** — the URL of your OIDC authority (identity server).
+* **Client ID** and **Client Secret** — the credentials of the application you registered with your provider.
+* **Signout Redirect URL** — optional URL to return to after signing out.
+
+Allow the **Redirect URL** shown in the dialog in your provider's configuration.
+
+:::info Domain verification
+
+Users can only sign in through your server after you have proven that you own the domain. The UI shows a
+**DNS TXT record** (a record name and value) to add to your domain; once it is in place, click **Verify**.
+
+:::
+
+This can also be managed through the API: read or set the scheme with `GET` / `POST /api/teams/{team}/auth`,
+and trigger domain verification with `POST /api/teams/{team}/auth/verify`.
+
+:::info
+
+A single, installation-wide custom OIDC provider can also be configured by the operator of a self-hosted
+Squidex. See [External Identity Providers](../../01-getting-started/installation/external-identity-providers/README.md).
+
+:::
+
 ### Deleting a Team
 
 At the moment a team cannot be deleted.
