@@ -77,3 +77,51 @@ them.
 
 Output: regenerated `*.png` and `*.anchors.json` under `static/images/...`. Review the visual diff,
 then commit.
+
+## Capturing a webhook delivery retry
+
+These two screenshots use two live attempts on one rule event. The catalogue includes them only
+when `WEBHOOK_EXAMPLE_RULE` names the fixture rule. A fresh, private test app and probe ensure there
+is one matching event. Never run this setup against a shared instance or a production endpoint.
+
+1. Under `screenshots/`, add a local Compose override for the example in this repository. The
+   probe listens only on the private Compose network; the existing Squidex port serves the browser.
+
+   ```yaml
+   services:
+     squidex:
+       environment:
+         SSRF__WHITELISTEDHOSTS__0: probe
+     probe:
+       image: node:24-alpine
+       networks: [sqx]
+       environment:
+         HOST: 0.0.0.0
+       volumes:
+         - ../static/assets/webhook-probe.ts:/app/webhook-probe.ts:ro
+       command: ["node", "/app/webhook-probe.ts"]
+   ```
+
+2. Start the stack and run the standard login and docs setup. In `docs-screens`, create a published
+   schema named `webhook-delivery-test` with one invariant string field named `title`. Create an
+   enabled rule named **Webhook delivery receipt**. Select **Content changed** on that schema,
+   condition `event.type == 'Published'`, and a single **Webhook** step. Set its method to POST,
+   URL to `http://probe:8081/after`, payload type to `application/json`, and payload to
+   `{"operation":"demo-001","units":1}`. Publish exactly one new content item. Keep the probe running.
+
+3. When the probe emits its first log entry (one applied unit, no response), capture attempt 1:
+
+   ```sh
+   export WEBHOOK_EXAMPLE_RULE='Webhook delivery receipt'
+   npm run capture -- --project=capture --no-deps --grep=webhook-delivery-first-attempt
+   ```
+
+4. Leave the event to retry on its own. When `docker compose logs probe` shows a second entry for the
+   same operation, **duplicate skipped**, status 204 and one unit, run:
+
+   ```sh
+   npm run capture -- --project=capture --no-deps --grep=webhook-delivery-retry
+   ```
+
+   Both commands inspect the real rule log. They neither retry the request nor edit a screenshot.
+   To capture the initial state again, use fresh isolated app data and a fresh probe, then repeat.

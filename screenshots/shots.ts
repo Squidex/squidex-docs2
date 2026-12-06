@@ -27,7 +27,34 @@ export type Shot = {
     mask?: (page: Page) => ReturnType<Page['locator']>[];
 };
 
+// These two images need a real delivery log. Seed the private HTTP example once,
+// then capture the first attempt while pending and the second after automatic retry.
+const webhookExample = process.env.WEBHOOK_EXAMPLE_RULE;
+const deliveryShots: Shot[] = webhookExample ? [1, 2].map(attempt => ({
+    name: attempt === 1 ? 'squidex/webhook-delivery-first-attempt' : 'squidex/webhook-delivery-retry',
+    url: 'rules',
+    prepare: async (page: Page) => {
+        const rule = page.locator('sqx-rule').filter({ hasText: webhookExample });
+        await rule.getByRole('link', { name: 'Logs', exact: true }).click();
+        const status = attempt === 1 ? 'Pending' : 'Completed';
+        const event = page.locator('table tbody').filter({
+            has: page.locator('td.cell-label2').getByText(status, { exact: true }),
+        });
+        await event.locator('.cell-actions button.btn-expand').click();
+        const step = event.locator('sqx-state-step').filter({ hasText: 'Webhook' });
+        await step.locator('button.btn-expand').click();
+        await step.getByRole('button', { name: attempt === 1 ? /Attempt\s*#1/ : /^#2$/ }).click();
+        await step.getByText(attempt === 1 ? 'An error occurred while sending the request.' : /204(?:\s+|:\s*|$)/, { exact: attempt === 1 }).first().waitFor();
+    },
+    clip: 'sqx-state-step sqx-history-step > .step > .col > .details',
+    anchors: {
+        selectedAttempt: 'sqx-state-step .nav-link.active',
+        result: 'sqx-state-attempt label.mt-3',
+    },
+})) : [];
+
 export const shots: Shot[] = [
+    ...deliveryShots,
     // --- Schemas -----------------------------------------------------------------------------
     {
         name: 'schemas/schema-list',
