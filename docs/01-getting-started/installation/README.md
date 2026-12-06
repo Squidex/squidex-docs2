@@ -19,6 +19,7 @@ If you want to install Squidex in the Cloud.
 * [Install on Heroku](platforms/install-on-heroku.md)
 * [Install on Render](platforms/install-on-render.md)
 * [Install on VULTR](platforms/install-on-vultr.md)
+* [Install on Weeny Cloud](platforms/install-on-weeny-cloud.md)
 
 ## How to Configure Squidex
 
