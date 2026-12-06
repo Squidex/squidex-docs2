@@ -127,7 +127,7 @@ For our _FoodCrunch_ use case, we want to create a Custom Role for blog/magazine
 
 ![Creating a custom role](/assets/2022-11-22_19-16.png)
 
-Next, click on the **Gear** icon (5) ![](/assets/2022-11-22_19-23.png) next to the Custom role to start assigning permissions.
+Next, click on the **Gear** icon (5) ![Custom Roles](/assets/2022-11-22_19-23.png) next to the Custom role to start assigning permissions.
 
 ![Custom role settings](/assets/2022-11-22_19-25.png)
 

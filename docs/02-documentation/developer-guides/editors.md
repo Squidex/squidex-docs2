@@ -209,7 +209,7 @@ The data format is a list of URL like paths for each product category that will 
 
 Citing the _FoodCrunch_ use case again, let's say there's need to use a taxonomy to tag startups based on their operations:
 
-![](/assets/2023-01-05_11-47.png)
+![Product Taxonomy](/assets/2023-01-05_11-47.png)
 
 ### 4. JSON Tree
 

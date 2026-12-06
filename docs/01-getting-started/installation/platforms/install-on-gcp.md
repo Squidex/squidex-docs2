@@ -99,7 +99,7 @@ This completes creating the free MongoDB Atlas cluster.
 
 The following steps require Google cloud CLI, which can be installed on your development machine or you can use the Cloud Shell. The later is preferred for convenience. To launch Cloud Shell click  on the google cloud web console next to the search bar.
 
-![](/images/started/gcp/2022-10-20_18-24.png)
+![Upload Squidex image to Artifact Registry](/images/started/gcp/2022-10-20_18-24.png)
 
 Run the following commands in sequence to create an Artifact Registry, download the latest Squidex from dockerhub and push it to Artifact Registry.
 

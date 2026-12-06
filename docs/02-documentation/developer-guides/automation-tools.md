@@ -126,7 +126,7 @@ The CLI creates a set of sample configuration files that begin with \_\_ (see sc
 
 The screenshot below shows a typical folder structure with sample configuration files:
 
-![](/assets/2023-03-02_20-00.png)
+![Use Case - Create Sample Configuration files](/assets/2023-03-02_20-00.png)
 
 The CLI also generates JSON schema files that are referenced by the configuration files and provide basic intelligence features in editors such as [Visual Studio Code](https://code.visualstudio.com). You will see error messages when you do not follow the JSON schema. Do also look out for additional errors that might occur when synchronizing your configuration.
 

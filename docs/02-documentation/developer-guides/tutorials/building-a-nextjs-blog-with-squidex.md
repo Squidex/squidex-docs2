@@ -99,7 +99,7 @@ To transfer existing content to Squidex, just paste it here. It's also possible 
 
 Click the back icon to go back to the list of content for the posts' schema, click **+New** again and repeat the steps for as many posts as desired.
 
-![](/assets/2023-01-05_17-47.png)
+![Step 2: Creating the Posts schema on the CMS](/assets/2023-01-05_17-47.png)
 
 ## Step 3: Setting Up the Next.js Workspace
 

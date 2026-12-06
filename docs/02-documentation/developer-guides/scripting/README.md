@@ -64,7 +64,7 @@ Asset scripts can be defined in the settings:
 3. Select the **Asset Scripts** (3) menu item.
 4. Select the script type (4) you want to edit.
 
-![](/assets/image-3-2-1.png)
+![Scripting for Assets](/assets/image-3-2-1.png)
 
 In the editor you can define scripts for the following actions:
 

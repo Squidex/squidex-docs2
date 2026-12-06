@@ -24,15 +24,15 @@ In the following example, we will use the starter sample blog to quickly create 
 
 1.  Click **Starter Sample Blog** (1) to get started.
 
-    ![](/assets/2023-01-04_13-36.png)
+    ![Using Squidex Cloud](/assets/2023-01-04_13-36.png)
 
 2.  Enter a unique **Name** (2) (in Squidex Cloud if an App name is already taken it will ask you to enter a different name) and click **Create** (3).
 
-    ![](/assets/2023-01-04_13-34.png)
+    ![Using Squidex Cloud (screenshot 2)](/assets/2023-01-04_13-34.png)
 
 3.  Click on the newly create App (4) to access it.
 
-    ![](/assets/2023-01-04_14-45.png)
+    ![Using Squidex Cloud (screenshot 3)](/assets/2023-01-04_14-45.png)
 4. You can now explore the pre-populated schemas and content and make modifications / additions to them. For a better understanding we highly recommend looking at the [documentation](../02-documentation/concepts/).
 5. At this point the App is ready to be used with a frontend of your choice. We have a few quick start guides that work with the blog sample which you can explore here:
    * [Vue.js blog with Squidex CMS](quick-start-guides/vue.js-blog-with-squidex.md)
