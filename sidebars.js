@@ -577,8 +577,8 @@ const sidebars = {
                 },
                 {
                   "type": "doc",
-                  "id": "02-documentation/developer-guides/tutorials/diagnose-a-failed-webhook-in-squidex-cloud",
-                  "label": "Diagnose a failed webhook in Squidex Cloud"
+                  "id": "02-documentation/developer-guides/tutorials/diagnose-a-failed-webhook-step",
+                  "label": "Diagnose a failed Webhook step in Squidex"
                 }
               ]
             }
