@@ -73,10 +73,10 @@ Many systems support health checks to determinate the health of a service. For e
 
 Squidex provides the following health checks:
 
-* `/healthz` (e.g. [https://cloud.squidex.io/healthz](https://cloud.squidex.io/healthz)): An endpoint to check if Squidex can serve HTTP requests and has not consumed too much memory. This is a recommended health check for liveness, startup and readiness probes.
-* `/cluster-healthz`(e.g. [https://cloud.squidex.io/cluster-healthz](https://cloud.squidex.io/cluster-healthz)): An endpoint to check the status of the cluster and if a node can connect to the cluster. It is not recommended to use this endpoint for liveness, startup and readiness probes, because the clustering system has its own health system.
-* `/background-healthz` (e.g. [https://cloud.squidex.io/background-healthz](https://cloud.squidex.io/background-healthz)): An endpoint to check the status of background processes. It is not recommended to use this endpoint for liveness, startup and readiness probes, because a restart of a node would not help in most cases, but it is useful for monitoring.
-* `/readiness` (e.g. [https://cloud.squidex.io/readiness](https://cloud.squidex.io/readiness)): Special endpoint for readiness and startup probes. Usually it is not needed to use this endpoint.
+* `/healthz` (e.g. [the health endpoint](https://cloud.squidex.io/healthz)): An endpoint to check if Squidex can serve HTTP requests and has not consumed too much memory. This is a recommended health check for liveness, startup and readiness probes.
+* `/cluster-healthz`(e.g. [the cluster health endpoint](https://cloud.squidex.io/cluster-healthz)): An endpoint to check the status of the cluster and if a node can connect to the cluster. It is not recommended to use this endpoint for liveness, startup and readiness probes, because the clustering system has its own health system.
+* `/background-healthz` (e.g. [the background-process health endpoint](https://cloud.squidex.io/background-healthz)): An endpoint to check the status of background processes. It is not recommended to use this endpoint for liveness, startup and readiness probes, because a restart of a node would not help in most cases, but it is useful for monitoring.
+* `/readiness` (e.g. [the readiness endpoint](https://cloud.squidex.io/readiness)): Special endpoint for readiness and startup probes. Usually it is not needed to use this endpoint.
 
 ## Troubleshooting
 

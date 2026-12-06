@@ -14,7 +14,7 @@ This is a short tutorial detailing how to create first requests using Postman.
 
 Postman is a free collaboration platform for API development and a good way to get started.
 
-[https://www.postman.com/downloads/](https://www.postman.com/downloads/)
+[the Postman download page](https://www.postman.com/downloads/)
 
 ## Let's Get Started
 

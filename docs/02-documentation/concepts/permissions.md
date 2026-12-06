@@ -24,7 +24,7 @@ Squidex uses a fine-grained permission system. Permissions are defined with a do
 
 `{app}` and `{schema}` are placeholders that will be replaced with your current App name or schema name.
 
-The full list of permissions can be found here: [https://github.com/Squidex/squidex/blob/master/backend/src/Squidex.Shared/PermissionIds.cs](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex.Shared/PermissionIds.cs)
+The full list of permissions can be found here: [PermissionIds.cs](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex.Shared/PermissionIds.cs)
 
 The system is expressed as a hierarchy. Visualizing it as a tree, its structure is as follows:
 

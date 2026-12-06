@@ -152,10 +152,10 @@ You can use `apiUrl`, `access_token` and `token_type` to retrieve additional inf
 
 Squidex contains a few example editors that can help you to understand the flow, for example:
 
-* [https://cloud.squidex.io/scripts/editor-context.html](https://cloud.squidex.io/scripts/editor-context.html): Demonstrates the structure of the context object by displaying the JSON representation in a text field.
-* [https://cloud.squidex.io/scripts/editor-combined.html](https://cloud.squidex.io/scripts/editor-combined.html): Demonstrates how to use the values of the other fields to calculate the value of the current field.
-* [https://cloud.squidex.io/scripts/editor-log.html](https://cloud.squidex.io/scripts/editor-log.html): Demonstrates the different callbacks by logging them in the browser console.
-* [https://cloud.squidex.io/scripts/editor-simple.html](https://cloud.squidex.io/scripts/editor-simple.html): Demonstrates how to integrate the CKE editor into Squidex.
+* [editor-context.html](https://cloud.squidex.io/scripts/editor-context.html): Demonstrates the structure of the context object by displaying the JSON representation in a text field.
+* [editor-combined.html](https://cloud.squidex.io/scripts/editor-combined.html): Demonstrates how to use the values of the other fields to calculate the value of the current field.
+* [editor-log.html](https://cloud.squidex.io/scripts/editor-log.html): Demonstrates the different callbacks by logging them in the browser console.
+* [editor-simple.html](https://cloud.squidex.io/scripts/editor-simple.html): Demonstrates how to integrate the CKE editor into Squidex.
 
 ## All Examples
 
@@ -165,7 +165,7 @@ There are more example that you can use on your Apps:
 
 Required Field Type: `string`
 
-Reference: [https://squidex.github.io/squidex-samples/editors/cke-simple.html](https://squidex.github.io/squidex-samples/editors/cke-simple.html)
+Reference: [the CKEditor sample](https://squidex.github.io/squidex-samples/editors/cke-simple.html)
 
 ![Example of a field using the simple CKE editor](/assets/2023-01-04_22-48.png)
 
@@ -175,7 +175,7 @@ Clone the sample and configure the CKE editor as you need it.
 
 Required Field Type: `string`
 
-Reference: [https://squidex.github.io/squidex-samples/editors/country-selector.html](https://squidex.github.io/squidex-samples/editors/country-selector.html)
+Reference: [the country selector sample](https://squidex.github.io/squidex-samples/editors/country-selector.html)
 
 Let's assume in the _FoodCrunch_ use case, that a field needs to be added with the information about the country the startup is from. This can be achieved using the country selector editor:
 
@@ -185,7 +185,7 @@ Let's assume in the _FoodCrunch_ use case, that a field needs to be added with t
 
 Required Field Type: json
 
-Reference: [https://squidex.github.io/squidex-samples/editors/startups-category.html](https://squidex.github.io/squidex-samples/editors/tags-category.html)
+Reference: [the tags category editor sample](https://squidex.github.io/squidex-samples/editors/tags-category.html)
 
 The data format is a list of URL like paths for each product category that will be converted to a tree structure. An example for food startups category is listed below:
 
@@ -215,7 +215,7 @@ Citing the _FoodCrunch_ use case again, let's say there's need to use a taxonomy
 
 Required Field Type: `json`
 
-Reference: [https://squidex.github.io/squidex-samples/editors/jstree-editor.html](https://squidex.github.io/squidex-samples/editors/jstree-editor.html)
+Reference: [the jsTree editor sample](https://squidex.github.io/squidex-samples/editors/jstree-editor.html)
 
 Create a visual tree for a JSON object. For example, one of the food startups wants to show a visual tree of the locations they operate in around the world:
 
@@ -225,11 +225,11 @@ Create a visual tree for a JSON object. For example, one of the food startups wa
 
 Required Field Type: `string`
 
-Reference: [https://squidex.github.io/squidex-samples/editors/react-jsonschema.html](https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json)
+Reference: [the react-jsonschema editor sample](https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json)
 
 This editor downloads the JSON schema from the URL that is defined via the URL fragment (everything after #):
 
-[https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json](https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json)
+[the react-jsonschema editor sample (with schema)](https://squidex.github.io/squidex-samples/editors/react-jsonschema.html#https://gist.githubusercontent.com/SebastianStehle/4bb9ef57258dd95e98a19d738fdc9c2b/raw/52112bc67905f27b6f6d7754bf2e40dc40646087/schema.json)
 
 ![JSON Schema from external URL](/assets/2023-01-05_12-50.png)
 

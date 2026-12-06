@@ -18,7 +18,7 @@ Hence, a small microservice was built to offload this task to another service. T
 
 This microservice is available as a docker image and is easy to install.
 
-It does not have any dependencies or database requirements and hence can be simply installed on any server, Kubernetes cluster, or one can also use a managed services like Google Cloud Run ([https://cloud.google.com/run](https://cloud.google.com/run)) for infinite scalability.
+It does not have any dependencies or database requirements and hence can be simply installed on any server, Kubernetes cluster, or one can also use a managed services like Google Cloud Run ([Google Cloud Run](https://cloud.google.com/run)) for infinite scalability.
 
 ### Authentication
 
@@ -30,7 +30,7 @@ Hence it is recommended to host it in the same network, preferably keeping it pr
 
 ### Docker Image
 
-The Docker image is available at [https://hub.docker.com/repository/docker/squidex/resizer](https://hub.docker.com/repository/docker/squidex/resizer).
+The Docker image is available at [Docker Hub: squidex/resizer](https://hub.docker.com/repository/docker/squidex/resizer).
 
 Running the docker image is as simple as running the following command:
 
@@ -50,7 +50,7 @@ docker run -d -p 8001:80 squidex/resizer
 
 The following YAML file can be used in Kubernetes deployments:
 
-[https://github.com/Squidex/squidex-hosting/blob/master/kubernetes/resizer/resizer.yml](https://github.com/Squidex/squidex-hosting/blob/master/kubernetes/resizer/resizer.yml).
+[resizer.yml](https://github.com/Squidex/squidex-hosting/blob/master/kubernetes/resizer/resizer.yml).
 
 To deploy the resizer in Kubernetes, download/copy the `resizer.yml` from the link above and simply run the following command:
 

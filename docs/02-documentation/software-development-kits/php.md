@@ -20,7 +20,7 @@ The SDK is available on [packagist (compose)](https://packagist.org/packages/squ
 compose install @squidex/squidex
 ```
 
-Composer is a dependency manager for PHP: [https://getcomposer.org/](https://getcomposer.org/)
+Composer is a dependency manager for PHP: [Composer](https://getcomposer.org/)
 
 ## Instantiate the SDK
 
@@ -49,7 +49,7 @@ The `host` parameter is optional if you are using Squidex Cloud.
 ### Additional Configuration
 
 In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options:\
-[https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php](https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php)
+[Configuration.php](https://github.com/Squidex/sdk-php/blob/main/lib/Configuration.php)
 
 #### Timeout
 

@@ -78,7 +78,7 @@ SquidexClient squidex = SquidexClient.builder()
 
 The default timeout is 30 seconds.
 
-Read more: [https://square.github.io/okhttp/recipes/#timeouts-kt-java](https://square.github.io/okhttp/recipes/#timeouts-kt-java)
+Read more: [the OkHttp timeouts recipe](https://square.github.io/okhttp/recipes/#timeouts-kt-java)
 
 #### Token Store
 

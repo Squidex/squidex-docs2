@@ -35,7 +35,7 @@ You can find the link to your Content API in the API section of the Management U
 
 For example, this this is the Content API for the App that serves the content for the Squidex website:
 
-[https://cloud.squidex.io/api/content/squidex-website/docs](https://cloud.squidex.io/api/content/squidex-website/docs)
+[the squidex-website API docs](https://cloud.squidex.io/api/content/squidex-website/docs)
 
 ### Content GraphQL API
 
@@ -49,7 +49,7 @@ The rest of the API is the same for all your Apps. This includes endpoints to qu
 
 For Squidex Cloud, the generated documentation can be found at:
 
-[https://cloud.squidex.io/api/docs](https://cloud.squidex.io/api/docs)
+[the Squidex API documentation](https://cloud.squidex.io/api/docs)
 
 ![General API](/assets/2023-04-10_09-59.png)
 
@@ -57,7 +57,7 @@ For Squidex Cloud, the generated documentation can be found at:
 
 The Cloud version provides CDN endpoints for professional and business plans.
 
-The CDN is implemented using [https://www.fastly.com/](https://www.fastly.com).
+The CDN is implemented using [Fastly](https://www.fastly.com).
 
 ### Endpoints
 

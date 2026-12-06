@@ -15,7 +15,7 @@ The CLI has two main advantages:
 
 ## Installation
 
-The CLI can be installed by downloading the binaries from the GitHub release page here: [https://github.com/Squidex/squidex-samples/releases](https://github.com/Squidex/squidex-samples/releases)
+The CLI can be installed by downloading the binaries from the GitHub release page here: [the CLI releases on GitHub](https://github.com/Squidex/squidex-samples/releases)
 
 If you are a .NET developer you can also install the CLI from [Nuget](https://www.nuget.org/packages/Squidex.CLI):
 
@@ -272,7 +272,7 @@ The CSV column is optional and can be skipped. If no column name is specified, t
 
 To get a good understanding of paths, it is helpful to have a look to the API documentation of your schemas, e.g.
 
-[https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
+[the Testimonials API reference](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
 
 Some sample paths
 
@@ -320,7 +320,7 @@ The CSV column is optional and can be skipped. If no column name is specified, t
 
 To get a good understanding of the paths, it is helpful to have a look to the API documentation of your schemas, e.g.
 
-[https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
+[the Testimonials API reference](https://cloud.squidex.io/api/content/squidex-website/docs#operation/GetTestimonialsContent)
 
 Some sample paths:
 

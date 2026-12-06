@@ -19,7 +19,7 @@ This articles provides you with instructions on how to quickly deploy a React.js
 
 For this quick-start you can create the App with pre-populated schemas directly in Squidex. To do this follow the steps below:
 
-1. Navigate to [https://cloud.squidex.io](https://cloud.squidex.io) and login. (If you do not have an account, create one).
+1. Navigate to [Squidex Cloud](https://cloud.squidex.io) and login. (If you do not have an account, create one).
 2.  Click **Starter Sample Blog** (1), give it a unique **Name** (2) such as `reactjs-blog-with-squidex-[your_initials]` and click **Create** (3). \
 
     ![Creating the Starter Sample Blog App on Squidex](/assets/2023-01-11_43-09.png)
@@ -55,7 +55,7 @@ _Netlify_ is a platform that helps you quickly build and deploy sites to a globa
 
 When you click the **Deploy to Netlify** button below, the following steps will occur:
 
-1. You will be redirected to _Netlify_ and prompted to sign in. (If you do not have an account visit [https://app.netlify.com/signup](https://app.netlify.com/signup) and create an account first).
+1. You will be redirected to _Netlify_ and prompted to sign in. (If you do not have an account visit [Netlify sign-up](https://app.netlify.com/signup) and create an account first).
 2. Next, you will be asked to connect to your GitHub account. This step is required as the deployment process will clone the code to a repository in your own account.
 3. Finally, you will be prompted to enter a name for the repository and the environment variables for the Squidex App. Enter the values noted down from before. \
    **Your values will be different than the values in the screenshot.**

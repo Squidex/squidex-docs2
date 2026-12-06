@@ -352,4 +352,4 @@ public sealed class BlogPostData
 
 We also use the .NET client for API tests. These tests cover almost all endpoints and especially edge cases and are therefore a good reference if you want to understand this class library.
 
-[https://github.com/Squidex/squidex/tree/master/tools/TestSuite](https://github.com/Squidex/squidex/tree/master/tools/TestSuite)
+[the TestSuite](https://github.com/Squidex/squidex/tree/master/tools/TestSuite)

@@ -40,4 +40,4 @@ Squidex is based on the following frameworks and tools:
 
 Of course there are also dozens of external dependencies (because there's no need to reinvent the wheel!), but it would just be too much information to list them all here.
 
-See slides about the current architecture (June 2019): [https://www.slideshare.net/secret/yUk1EmYlw8pLZF](https://www.slideshare.net/secret/yUk1EmYlw8pLZF)
+See slides about the current architecture (June 2019): [this slide deck](https://www.slideshare.net/secret/yUk1EmYlw8pLZF)

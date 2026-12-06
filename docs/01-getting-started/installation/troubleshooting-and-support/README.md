@@ -10,15 +10,15 @@ It is best to think about whether you want to install Squidex on your own machin
 
 If you are sure that you want to install Squidex on your own machine, there are a few things that are essential:
 
-1. You should understand how to use logging in your environment. Especially if you are running Squidex with multiple instances, it is crucial to aggregate all the logs into one stream that can be searched and analyzed. Many Cloud providers have a very good solution for this. There are also free products like the ELK (Elasticsearch, Logstash, and Kibana) stack ([https://www.elastic.co/log-monitoring](https://www.elastic.co/log-monitoring)).
-2. You must also understand how to monitor your installation. Very often, the logging infrastructure already provides a solution for problems, but you can also use alternatives like Statping ([https://github.com/statping/statping](https://github.com/statping/statping)). This is an awesome tool as a [public status page](https://status.squidex.io), but you should make sure you have internal monitoring solutions.
-3. If you have a very complicated setup, it really is best to have an APM (Application Performance Monitoring) tool in place to analyze performance issues. Squidex provides an integration to Datadog APM ([https://www.datadoghq.com/product/apm/](https://www.datadoghq.com/product/apm/)) and Azure Application Insights.
+1. You should understand how to use logging in your environment. Especially if you are running Squidex with multiple instances, it is crucial to aggregate all the logs into one stream that can be searched and analyzed. Many Cloud providers have a very good solution for this. There are also free products like the ELK (Elasticsearch, Logstash, and Kibana) stack ([Elastic log monitoring](https://www.elastic.co/log-monitoring)).
+2. You must also understand how to monitor your installation. Very often, the logging infrastructure already provides a solution for problems, but you can also use alternatives like Statping ([Statping](https://github.com/statping/statping)). This is an awesome tool as a [public status page](https://status.squidex.io), but you should make sure you have internal monitoring solutions.
+3. If you have a very complicated setup, it really is best to have an APM (Application Performance Monitoring) tool in place to analyze performance issues. Squidex provides an integration to Datadog APM ([Datadog APM](https://www.datadoghq.com/product/apm/)) and Azure Application Insights.
 
 The previous points are in prioritized order.
 
 ## I Need Help and Support!
 
-If you do not have a paid support contract, the only option is the support forum: [https://support.squidex.io](https://support.squidex.io). In the past, there were other support channels like GitHub, Email and Slack but it took too much time to answer all the support requests. The only option for good, free support, is to ask for help over a single, public channel (which helps others with the same problem to search the forum too). There's no way to support issues via private messages. If you would like to use another channel, you can always purchase a support contract.
+If you do not have a paid support contract, the only option is the support forum: [the support forum](https://support.squidex.io). In the past, there were other support channels like GitHub, Email and Slack but it took too much time to answer all the support requests. The only option for good, free support, is to ask for help over a single, public channel (which helps others with the same problem to search the forum too). There's no way to support issues via private messages. If you would like to use another channel, you can always purchase a support contract.
 
 ### How to Ask for Help
 
@@ -40,20 +40,20 @@ This means that it is very important to gain insight into your installation via 
 
 #### How to Get Logs
 
-Squidex logs everything to the standard output stream (`stdout`). This is a recommended pattern for Cloud-ready applications and is described in the 12-factors--App manifest: [https://12factor.net/logs](https://12factor.net/logs).
+Squidex logs everything to the standard output stream (`stdout`). This is a recommended pattern for Cloud-ready applications and is described in the 12-factors--App manifest: [The Twelve-Factor App: Logs](https://12factor.net/logs).
 
 Most Cloud providers redirect the standard output stream to storage and make the logs available in their Cloud portal. Please read the documentation from your own Cloud provider.
 
 Here are a few hints on how to retrieve logs:
 
-* If you installed Squidex under IIS in Windows you should read the following article from Microsoft: [https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-3.1#log-creation-and-redirection](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-3.1#log-creation-and-redirection).
-* If you used Docker you should read the following article: [https://docs.docker.com/config/containers/logging/](https://docs.docker.com/config/containers/logging/). The document also describes how to setup a log driver that can be used to redirect all logs to a centralized logging service.
+* If you installed Squidex under IIS in Windows you should read the following article from Microsoft: [the ASP.NET Core Module logging docs](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-3.1#log-creation-and-redirection).
+* If you used Docker you should read the following article: [Docker logging](https://docs.docker.com/config/containers/logging/). The document also describes how to setup a log driver that can be used to redirect all logs to a centralized logging service.
 
 #### Search in Logs
 
 Before you upload the logs, search for the `exception` keyword. You might find the solution to your problem in the logs.
 
-Sometimes, the identity systems masks Personally Identifiable Information (PII) in the logs. If you see such a case in your log file and you think that relevant information is missing, you can turn off this behavior with the following setting: [https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L580](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L580)
+Sometimes, the identity systems masks Personally Identifiable Information (PII) in the logs. If you see such a case in your log file and you think that relevant information is missing, you can turn off this behavior with the following setting: [appsettings.json](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L580)
 
 The environment variable for this setting is `IDENTITY__SHOWPII=true`.
 
@@ -89,7 +89,7 @@ Usually, browser logs contain only a handful of useful log lines. Therefore, you
 
 Sometimes, it's useful to have a backup of your database ready. Squidex provides its own backup tool but these backups are not useful for troubleshooting because the final result may differ from the state of your database.
 
-Therefore, use `mongodump` to create a backup: [https://docs.mongodb.com/database-tools/mongodump/#mongodump-options](https://docs.mongodb.com/database-tools/mongodump/#mongodump-options)
+Therefore, use `mongodump` to create a backup: [mongodump options](https://docs.mongodb.com/database-tools/mongodump/#mongodump-options)
 
 1. Ensure that you have access to your Mongo database. It might be necessary to open ports temporarily.
 2. Create a backup of your Mongo databases. Do not use the `archive` flag.
@@ -120,7 +120,7 @@ If it is very obvious that a topic creator has not read this guidelines, the sup
 
 Squidex uses event sourcing (an architectural principle), where everything that happens is recorded as an event. An example for such an event is `ContentCreated` or `ContentDeleted`. Other state or collections are derived from events. Therefore, the events can be recreated if necessary.
 
-You can have a look at the `appSettings.json` file for all the restore options: [https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L683](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L683)
+You can have a look at the `appSettings.json` file for all the restore options: [appsettings.json](https://github.com/Squidex/squidex/blob/master/backend/src/Squidex/appsettings.json#L683)
 
 To start such a rebuild, you have to execute the following steps:
 
@@ -135,7 +135,7 @@ Read more about how to to use the configuration system here:
 
 ### My Migration is Broken
 
-In some cases, Squidex needs to run a migration script to convert the database structure to a new version. These cases are described in the changelog: [https://github.com/Squidex/squidex/blob/master/CHANGELOG.md](https://github.com/Squidex/squidex/blob/master/CHANGELOG.md).
+In some cases, Squidex needs to run a migration script to convert the database structure to a new version. These cases are described in the changelog: [the changelog](https://github.com/Squidex/squidex/blob/master/CHANGELOG.md).
 
 Sometimes a migration fails, for example if the application is restarted before the migration is complete or in the case of a bug. Very often, is is best to run the migration again. The state of the migration is stored in MongoDB. Use a tool of your choice and connect to your MongoDB database. Then, search for the `Migration` (1) collection. There is only one document. Decrement the version (2) and ensure that `IsLocked` is set to `false` (3). Then restart Squidex.
 

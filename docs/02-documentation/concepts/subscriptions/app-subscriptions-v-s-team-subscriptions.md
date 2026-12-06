@@ -36,7 +36,7 @@ Unfortunately, **subscription ownership transfer in Apps is not possible**. You 
 
 ### What happens when the _app subscription_ owner leaves the company?
 
-Create a support request at [https://support.squidex.io/](https://support.squidex.io/) to get it cancelled. **On cancelling the subscription, the App will fall back to the free plan but no data will be lost.** Please remember that you cannot add new members anymore, because the limits of the free plan apply.
+Create a support request at [the support forum](https://support.squidex.io/) to get it cancelled. **On cancelling the subscription, the App will fall back to the free plan but no data will be lost.** Please remember that you cannot add new members anymore, because the limits of the free plan apply.
 
 ### What happens if there is some money left in the _app subscription_?
 

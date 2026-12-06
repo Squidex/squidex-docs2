@@ -49,7 +49,7 @@ The `environment` parameter is optional if you are using Squidex Cloud.
 
 ### Additional Configuration
 
-In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8](https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8)
+In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [SquidexClient.ts](https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8)
 
 #### Timeout
 

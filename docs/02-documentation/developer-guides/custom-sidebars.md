@@ -131,7 +131,7 @@ You can use `apiUrl`, `access_token` and `token_type` to retrieve additional inf
 
 Squidex contains a few sample plugins that can help you to understand the flow, for example:
 
-* [https://cloud.squidex.io/scripts/sidebar-context.html](https://cloud.squidex.io/scripts/editor-context.html): This demonstrates the structure of the context object by displaying the JSON representation in a text field.
+* [sidebar-context.html](https://cloud.squidex.io/scripts/editor-context.html): This demonstrates the structure of the context object by displaying the JSON representation in a text field.
 
 ## More Examples
 
@@ -139,6 +139,6 @@ Here are some more examples that you can use in your Apps.
 
 ### 1. Algolia Search
 
-Reference: [https://cloud.squidex.io/scripts/sidebar-search.html](https://cloud.squidex.io/scripts/sidebar-search.html)
+Reference: [sidebar-search.html](https://cloud.squidex.io/scripts/sidebar-search.html)
 
 This example demonstrates how to build a custom search for your content using Algolia.

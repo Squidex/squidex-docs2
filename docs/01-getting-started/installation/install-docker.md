@@ -18,7 +18,7 @@ Digital Ocean [Droplets](https://www.digitalocean.com/products/droplets) are not
 
 We provide a docker-compose configuration:
 
-> [https://github.com/Squidex/squidex-hosting/blob/master/docker-compose/docker-compose-nginx.yml](https://github.com/Squidex/squidex-hosting/blob/master/docker-compose/docker-compose-nginx.yml)
+> [docker-compose-nginx.yml](https://github.com/Squidex/squidex-hosting/blob/master/docker-compose/docker-compose-nginx.yml)
 
 It will run 4 containers:
 
@@ -29,7 +29,7 @@ It will run 4 containers:
 
 On GitHub you can also find alternative docker-compose configurations to run Squidex without a proxy or on Azure:
 
-> [https://github.com/Squidex/squidex-hosting/tree/master/docker-compose](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)
+> [the docker-compose hosting repo](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)
 
 ### 1. Download the files
 
@@ -46,7 +46,7 @@ Open the `.env` file and set the following variables:
 | :--- | :--- |
 | `SQUIDEX_DOMAIN` | Your domain name, e.g. we use `cloud.squidex.io` |
 | `SQUIDEX_ADMINEMAIL` | The email address of the admin user. |
-| `SQUIDEX_ADMINPASSWORD` | The password of the admin user. Must contain a lowercase and uppercase letter, a number and a special character. Leaked passwords are also forbidden, check [https://haveibeenpwned.com/Passwords](https://haveibeenpwned.com/Passwords) first. |
+| `SQUIDEX_ADMINPASSWORD` | The password of the admin user. Must contain a lowercase and uppercase letter, a number and a special character. Leaked passwords are also forbidden, check [Have I Been Pwned: Passwords](https://haveibeenpwned.com/Passwords) first. |
 | `SQUIDEX_FORCE_HTTPS` | Keep it unchanged. You can set it to false to disable permanent redirects from http to https. |
 | `SQUIDEX_PROTOCOL` | Keep it unchanged. You can set it to http to disable secure connections. |
 

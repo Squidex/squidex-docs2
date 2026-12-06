@@ -32,7 +32,7 @@ Over the course of this installation you will create the following resources:
 
 * A Cloud Storage bucket
 * A Cloud Run instance
-* A free MongoDB Atlas cluster at [https://cloud.mongodb.com/](https://cloud.mongodb.com/)
+* A free MongoDB Atlas cluster at [MongoDB Atlas](https://cloud.mongodb.com/)
 
 **Important Details**
 

@@ -35,7 +35,7 @@ Based on this setup 3 containers are installed:
 
 * Squidex
 * MongoDB for storing your data.
-* Caddy as reverse proxy and for https termination ([https://caddyserver.com/](https://caddyserver.com)).
+* Caddy as reverse proxy and for https termination ([Caddy](https://caddyserver.com)).
 
 To work properly you need a DNS A record entry pointing to your machine, because caddy will issue a certificate using lets-encrypt.
 
@@ -43,7 +43,7 @@ To work properly you need a DNS A record entry pointing to your machine, because
 
 ### Step 1: Go to the Marketplace
 
-Just follow the link: [https://www.vultr.com/marketplace/apps/squidex](https://www.vultr.com/marketplace/apps/squidex)
+Just follow the link: [the Squidex Vultr Marketplace app](https://www.vultr.com/marketplace/apps/squidex)
 
 ### Step 2: Deploy a New Server
 
@@ -80,7 +80,7 @@ Vultr Object Storage provides an option for cost-effective and scalable S3 compa
 
 ### Step 1: Add Object storage
 
-Follow this link [https://my.vultr.com/objectstorage/add/](https://my.vultr.com/objectstorage/add/) and proceed to add object storage to your account.
+Follow this link [Vultr Object Storage](https://my.vultr.com/objectstorage/add/) and proceed to add object storage to your account.
 
 ![Vultr object storage setup](/assets/vultr-object-storage.png)
 

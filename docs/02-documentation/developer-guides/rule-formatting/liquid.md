@@ -18,7 +18,7 @@ In newer versions of Squidex, the user interface has been improved and custom in
 
 ## Basic Syntax
 
-The liquid syntax is documented by Shopify at [https://shopify.github.io/liquid/](https://shopify.github.io/liquid/).
+The liquid syntax is documented by Shopify at [the Liquid documentation](https://shopify.github.io/liquid/).
 
 ## Special Extensions
 

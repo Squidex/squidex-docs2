@@ -8,7 +8,7 @@ description: How to Extend Squidex and the Different Extension Points for Custom
 
 This document describes how to write extensions for Squidex. We assume that you know the basic principles of C# and ASP.NET Core. Otherwise, it might be very hard to write custom extensions.
 
-We use interfaces for all components, which can then be replaced with custom implementations. The default dependency injection system is used to register services. (see [https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)).
+We use interfaces for all components, which can then be replaced with custom implementations. The default dependency injection system is used to register services. (see [ASP.NET Core dependency injection](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)).
 
 Furthermore, you can extend Squidex with custom HTTP endpoints. Due to the static nature of the Management UI (which is built with Typescript and Angular and has a compilation and bundling process), you cannot extend the UI, except in a few cases where its been made possible.
 
@@ -88,7 +88,7 @@ Furthermore, you need to add the path to your plugin to the configuration, for e
 
 ![](/assets/image-28-1.png)
 
-There is also a project on GitHub that demonstrates how to create a plugin for SendGrid with an older version of Squidex: [https://github.com/squidexcontrib/sendgrid](https://github.com/squidexcontrib/sendgrid)
+There is also a project on GitHub that demonstrates how to create a plugin for SendGrid with an older version of Squidex: [squidexcontrib/sendgrid](https://github.com/squidexcontrib/sendgrid)
 
 ## Extension Points
 
@@ -127,11 +127,11 @@ public sealed class PluginController : ApiController
 The `Squidex.Infrastructure.Assets.IAssetStore` interface is used to encapsulate storage solutions for assets. Currently there are the following implementations:
 
 * `AzureBlobAssetStore`: Stores the assets in Azure Blob storage.
-  * Read more: [https://azure.microsoft.com/en-us/services/storage/blobs/](https://azure.microsoft.com/en-us/services/storage/blobs/).
+  * Read more: [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/).
 * `GoogleCloudAssetStore`: Stores the assets in Google Cloud.
-  * Read more: [https://cloud.google.com/storage/](https://cloud.google.com/storage/).
+  * Read more: [Google Cloud Storage](https://cloud.google.com/storage/).
 * `MongoGridFsAssetStore`: Stores the assets in MongoDB using GridFS.
-  * Read more: [https://docs.mongodb.com/manual/core/gridfs/](https://docs.mongodb.com/manual/core/gridfs/).
+  * Read more: [MongoDB GridFS](https://docs.mongodb.com/manual/core/gridfs/).
 * `FolderAssetStore`: Stores the assets in the file system.
 
 Recommended implementations:
@@ -143,9 +143,9 @@ Recommended implementations:
 The `Squidex.Infrastructure.CQRS.Events.IEventStore` is our abstraction for different event store implementations. You can append to events, query them or subscribe to events. Depending on your implementation, you might want to use the pub-sub system for subscriptions. The notification mechanism is provided by the `Squidex.Infrastructure.CQRS.Events.IEventNotifier` interface. Currently, there are these implementations as follows:
 
 * `Squidex.Infrastructure.CQRS.Events.MongoEventStore`: Implementation for MongoDB.
-  * Read more: [https://docs.mongodb.com/ecosystem/drivers/csharp/](https://docs.mongodb.com/ecosystem/drivers/csharp/).
+  * Read more: [MongoDB C# driver](https://docs.mongodb.com/ecosystem/drivers/csharp/).
 * `Squidex.Infrastructure.CQRS.Events.GetEventStore`: Implementation for EventStore.
-  * Read more: [https://geteventstore.com/](https://geteventstore.com).
+  * Read more: [Event Store](https://geteventstore.com).
 
 Recommended implementations:
 
@@ -155,7 +155,7 @@ The `Squidex.Infrastructure.CQRS.Events.IEventConsumerInfoRepository` defines th
 
 #### IAssetThumbnailGenerator
 
-The `Squidex.Infrastructure.Assets.IAssetThumbnailGenerator` interface encapsulates image transformations. We only have an implementation for ImageSharp: [https://github.com/SixLabors/ImageSharp](https://github.com/SixLabors/ImageSharp)
+The `Squidex.Infrastructure.Assets.IAssetThumbnailGenerator` interface encapsulates image transformations. We only have an implementation for ImageSharp: [ImageSharp](https://github.com/SixLabors/ImageSharp)
 
 ### Repositories
 

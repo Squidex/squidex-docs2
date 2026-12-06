@@ -44,7 +44,7 @@ The `more` parameter can be used to add additional text to the URL, to improve y
 https://cloud.squidex.io/api/assets/the-foodcrunch-mag/foodco_logo/grayscale
 ```
 
-The API reference with all parameters is provided here: [https://cloud.squidex.io/api/docs#operation/AssetContent\_GetAssetContent](https://cloud.squidex.io/api/docs#operation/AssetContent\_GetAssetContent)
+The API reference with all parameters is provided here: [the asset content endpoint](https://cloud.squidex.io/api/docs#operation/AssetContent\_GetAssetContent)
 
 ## How to Resize Images?
 

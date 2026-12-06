@@ -36,7 +36,7 @@ An Azure subscription is NOT required for this setup
 
 During this step, you will register an application with Azure AD and gather a few details that will be required to configure Squidex.
 
-1. Start by navigating to [https://portal.azure.com](https://portal.azure.com).
+1. Start by navigating to [the Azure portal](https://portal.azure.com).
 2.  In the top search box, type **Active Directory** (1) and select **Azure Active Directory** (2) from the list.
 
     ![Navigate to Azure Active Directory](/assets/2023-01-11_01-41.png)
@@ -95,7 +95,7 @@ Similarly, if Squidex is running on an Azure App Service, they are added to the 
 
 When running it using Docker Compose (or Docker) they are updated in a `.env` file that is used by the `docker-compose.yml` file or you can update the values directly in the `docker-compose.yml` file itself (not recommended).
 
-The rest of the steps here refer to a Docker based containerized installation that uses the code/resources provided at [https://github.com/Squidex/squidex-hosting/tree/master/docker-compose](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)  and uses a `.env` file.
+The rest of the steps here refer to a Docker based containerized installation that uses the code/resources provided at [the docker-compose hosting repo](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose)  and uses a `.env` file.
 
 1.  In the `.env` file set the values. Note that these variables are only used in the context of Docker, they are referenced by the actual variables in the `docker-compose.yml` file.\
     \
