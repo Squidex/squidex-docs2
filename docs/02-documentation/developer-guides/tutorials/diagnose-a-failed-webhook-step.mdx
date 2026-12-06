@@ -1,0 +1,68 @@
+# Did the webhook write before it failed?
+
+import firstAttempt from '@site/static/images/squidex/webhook-delivery-first-attempt.anchors.json';
+import retryAttempt from '@site/static/images/squidex/webhook-delivery-retry.anchors.json';
+import { Annotated, Callout } from '@site/src/components/Annotated';
+
+Squidex sends a publication to an internal HTTP endpoint. The connection closes before Squidex receives a response. Should you enqueue the job again? If the connection broke before the application committed, the change may still be missing. If it broke just after the commit, a second POST can apply the change twice. You can reproduce both outcomes with the same request and the same client-side error.
+
+## Reproduce the ambiguous response
+
+Download the [TypeScript test endpoint](/assets/webhook-probe.ts) and run `node webhook-probe.ts` with Node.js 24. It listens on loopback, writes one JSON log entry per request and keeps its counters in memory. Leave it running throughout this experiment. Run these requests from a second terminal.
+
+```sh
+for route in before after; do
+  for attempt in 1 2; do
+    curl --retry 0 --silent --show-error --output /dev/null \
+      --write-out 'http=%{http_code}\n' \
+      --header 'Content-Type: application/json' \
+      --data '{"operation":"demo-001","units":1}' \
+      "http://127.0.0.1:8081/$route"
+  done
+done
+```
+
+The two routes represent independent operations. On each route the first request produced curl exit 52, `Empty reply from server`. The displayed `000` means curl received no HTTP status. Both second requests returned 204. The endpoint’s log recorded the effect of each request.
+
+| Endpoint | First request | Same request sent again |
+| --- | --- | --- |
+| `/before` | Dropped before the write. Total 0. | Applied one unit. Total 1. |
+| `/after` | Applied one unit, then dropped the response. Total 1. | Recognized the operation key and skipped the duplicate. Total 1. |
+
+In a separate test with durable storage, we restarted the endpoint between the first POST and its repeat and checked the committed records independently. The route with a unique operation key still had one unit after the repeat. A route without that check had **two units** and returned the same **204**. Reusing the protected key with a different quantity returned **409** and left the total at one. In both experiments curl issued each request explicitly.
+
+## Trace one publication through Squidex
+
+A matching content event starts an execution of the rule. An execution can contain several steps. One Webhook step can make several delivery attempts. These identifiers answer different questions. The content ID identifies the item across edits. Using it alone for deduplication would suppress the next legitimate publication of the same item. Simulator's event ID identifies the source event. The ID on an entry in the rule's **Logs** identifies that execution. The default Webhook body contains the event type, enriched payload and timestamp. The internal execution ID is not automatically sent as an HTTP header.
+
+For a controlled test, start the endpoint with fresh state on a test network your Squidex instance is permitted to reach. A container's loopback address points to itself. In a disposable app, prepare a draft before enabling the rule. Configure **Content changed** to match its publication and add a **Webhook** step that POSTs the example JSON to `/after`. Use that fixed operation key for this one publication only.
+
+Publish the draft once. In the rule's **Logs**, open the matching execution, expand **Webhook** and inspect the numbered attempt. Record its UTC time, request path, response status if present, and any scheduled **Next** time. Compare those with the private endpoint log and its operation key. For the same historical publication, **Simulator** can show the method, destination and payload. It prepares the request and skips the network call. Running it adds no request to the endpoint log.
+
+We repeated this test with the same failure behavior on a private endpoint that persisted its records. In that self-hosted run, Squidex began the Webhook attempt at 19:57:57.940 UTC. The internal service recorded one committed unit at 19:57:57.992 and closed the connection. At 19:57:58.020, Squidex recorded `An error occurred while sending the request.` Its output contained no HTTP response status. The execution stayed **Pending** with **Next** set to 20:02:58 UTC. The service log established that the write had already happened while there was still time to decide what the retry should do.
+
+In the first attempt (1), Squidex shows the transport error (2). The service's record of the commit explains why repeating this POST could have a second effect.
+
+<Annotated src="/images/squidex/webhook-delivery-first-attempt.png" alt="First Webhook attempt with a transport error and no HTTP response status" anchors={firstAttempt}>
+  <Callout n="1" anchor="selectedAttempt">First attempt</Callout>
+  <Callout n="2" anchor="result">Transport error</Callout>
+</Annotated>
+
+We left the rule and the content alone. The same execution began its second attempt at 20:03:07.918 UTC, about ten seconds after the scheduled time. The endpoint logged `duplicate_skipped` for `demo-001` at 20:03:07.922. This time Squidex received HTTP 204. The step and execution both completed, and **Next** cleared. Two requests reached the endpoint and one unit was committed.
+
+Select attempt 2 (1) to see the HTTP acknowledgment in its output (2). The matching operation key in the internal service log explains why the total stayed at one.
+
+<Annotated src="/images/squidex/webhook-delivery-retry.png" alt="Second Webhook attempt returns HTTP 204 after the internal service recognized the repeated operation" anchors={retryAttempt}>
+  <Callout n="1" anchor="selectedAttempt">Second attempt</Callout>
+  <Callout n="2" anchor="result">HTTP acknowledgment</Callout>
+</Annotated>
+
+## Decide whether to retry
+
+Start with the endpoint that actually handled the request. If the service sits behind a gateway, the gateway can return a status before forwarding anything. Search its access logs by method, path and time, then look in the application logs for the operation key and the committed change. A missing application log line may mean the service did not log that field. A 202 can mean the endpoint accepted work into a queue; verify the consumer's result. Keep private headers and payloads out of incident tickets.
+
+Squidex treats a final 2xx response as success. Other final statuses, including both 4xx and 5xx, fail the Webhook attempt. A transport error can leave no status at all. Under the default retry policy, a prepared Webhook step that fails is due again after 5 minutes, then 1 hour, 6 hours and 12 hours after successive failures. The fifth failure exhausts those attempts. Preparation failures terminate the flow, and a step configured to ignore errors can advance. Check the actual execution's **Next** before using **Enqueue**.
+
+If the write is missing and the original endpoint has recovered, allow the pending attempt to retry. If the write already committed and a repeat would duplicate it, consider **Cancel** on the pending execution after accounting for any remaining flow steps. Cancellation clears the pending run. The write remains. To make a repeat safe, record the key and the business change in one transaction. A downstream call outside that transaction needs its own duplicate check. If you change the rule's URL or payload in production, test it with a **new** publication and a **new** operation key. The existing execution retains its original flow definition and the already prepared step. Resolve the old scheduled delivery separately.
+
+[Webhook request and simulation](https://github.com/Squidex/squidex/blob/7.24.0/backend/extensions/Squidex.Extensions/Actions/Webhook/WebhookFlowStep.cs#L77-L119) · [Flow creation](https://github.com/Squidex/squidex/blob/7.24.0/backend/src/Squidex.Domain.Apps.Core.Operations/HandleRules/RuleService.cs#L333-L341) · [Default retry intervals](https://github.com/Squidex/libs/blob/1425a105ab52f4f48f2b3b1bbe758736ffcf3cff/flows/Squidex.Flows/Internal/Execution/DefaultRetryErrorPolicy.cs#L15-L34)
