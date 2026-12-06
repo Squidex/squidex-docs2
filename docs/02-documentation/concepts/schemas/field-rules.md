@@ -25,7 +25,7 @@ Let's see how to implement this:
 
 * Ensure that the **Validation** (2) of the **Stage** (1) field is set to **Required** (3) in the settings. This is necessary to make sure that a value is always selected.
 
-![Setting validation for a field](/assets/2022-11-30_17-58.png)
+![Setting validation for a field](/images/squidex/setting-validation-for-a-field.png)
 
 * To create a Field Rule, go to the **Schema** (1) (i.e. in our case `startups`), select the **More** (2) tab, click **+** (3) under Field Rules and enter the selections for **Action, Field and Condition** (4). Click **Save** (5) when done.\
   \
@@ -34,17 +34,17 @@ Let's see how to implement this:
   2. Field = `funding`
   3. Condition (in Javascript) = `data.stage.iv != 'Pre-Seed'`
 
-![Creating a Field Rule](/assets/2022-11-30_18-06.png)
+![Creating a Field Rule](/images/squidex/creating-a-field-rule.png)
 
 * This can now be validated by trying to add content. Go to **Content** and try adding content. Immediately you will find that the stage and funding fields have a red flag.
 
-![Fields with rules](/assets/2022-11-30_18-28.png)
+![Fields with rules](/images/squidex/fields-with-rules.png)
 
 * If you set **stage** as `Pre-Seed`, the red flag denoting that the **funding** value is required will disappear, which means its optional.\
 
-![Rule validation example 1](/assets/2022-11-30_18-29.png)
+![Rule validation example 1](/images/squidex/rule-validation-example-1.png)
 
 * If you set **stage** as any other value, the red flag remains meaning that a value has to be entered in **funding**.\
 
-![Rule validation example 2](/assets/2022-11-30_18-29_1.png)
+![Rule validation example 2](/images/squidex/rule-validation-example-2.png)
 

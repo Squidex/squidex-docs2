@@ -32,20 +32,20 @@ A rule has two parts:
     A trigger has a type (for example _Content changed_ or _Asset changed_) and an optional
     **condition** — a JavaScript expression that must return `true` for the flow to run.
 
-    ![Triggers in rules](/assets/2022-11-08_23-32.png)
+    ![Triggers in rules](/images/squidex/triggers-in-rules.png)
 2.  A **Flow** that defines what to do. This is otherwise called **Then** in the UI. A flow is
     an ordered sequence of **steps** that run one after another. Each step performs a single
     operation, such as calling a webhook, sending an email or pushing data to a search index.
 
-    ![Steps in a flow](/assets/2022-11-08_23-33.png)
+    ![Steps in a flow](/images/squidex/steps-in-a-flow.png)
 
 To create a rule go to **Rules** (1) and click **+ Add Rule** (2) or **+ New Rule**.
 
-![Creating a rule](/assets/2022-11-08_23-16.png)
+![Creating a rule](/images/squidex/creating-a-rule.png)
 
 The final list of rules would look something similar to the screenshot below:
 
-![A rule that posts an update when content has changed](/images/articles/rules/rule.png)
+![A rule that posts an update when content has changed](/images/squidex/a-rule-that-posts-an-update-when-content-has-changed.png)
 
 ## Triggers
 
@@ -102,7 +102,7 @@ A **flow** is an ordered list of **steps**. When the trigger matches, the steps 
 bottom. To build a flow, open the rule and click **Add Step**, then choose the step type and
 configure it.
 
-![Adding a step to a flow](/assets/2022-11-08_23-33.png)
+![Adding a step to a flow](/images/squidex/steps-in-a-flow.png)
 
 ### Step types
 
@@ -242,7 +242,7 @@ It is important to understand the structure because it is used in the matching s
 
 Let's have a look at a trigger definition first:
 
-![Triggers when a blog post is published or restored](/assets/content-trigger.png)
+![Triggers when a blog post is published or restored](/images/squidex/triggers-when-a-blog-post-is-published-or-restored.png)
 
 In the matching process, it is checked whether the flow should run. There are several conditions:
 

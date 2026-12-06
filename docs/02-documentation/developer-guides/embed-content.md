@@ -30,7 +30,7 @@ By editing the string field, you can decide which schemas can be embedded. Set *
 
 In this example, we only allow embedding of contents from the `startups` schema.
 
-![Enabling embedding on a string field](/assets/2023-05-01_15-48.png)
+![Enabling embedding on a string field](/images/squidex/enabling-embedding-on-a-string-field.png)
 
 ### 2. Add Links to Your String Field
 
@@ -42,21 +42,21 @@ The string field must be set to Markdown editor to see the insert contents butto
 
 :::
 
-![Adding linked contents from another schema](/assets/2023-05-01_15-32.png)
+![Adding linked contents from another schema](/images/squidex/adding-linked-contents-from-another-schema.png)
 
 On the popup window, select the entries you wish to link by **checking the box** (2) next to them and click **Link selected contents** (3). Refer to the example screenshot below, here we are selecting a couple of startups:
 
-![Selecting linked contents from another schema](/assets/2023-05-01_15-35.png)
+![Selecting linked contents from another schema](/images/squidex/selecting-linked-contents-from-another-schema.png)
 
 The result should be two links appearing in the Markdown editor. An example screenshot is provided below for reference:
 
-![Linked content from another schema](/assets/2023-05-01_15-41.png)
+![Linked content from another schema](/images/squidex/linked-content-from-another-schema.png)
 
 ### 3. Use the GraphQL to Fetch References
 
 Use the new GraphQL structure to fetch the text and references. When you allow embedding, the structure of the GraphQL response changes and you can fetch the text and the references with a single request:
 
-![Get the references with GraphQL](/assets/2023-05-01_21-16.png)
+![Get the references with GraphQL](/images/squidex/get-the-references-with-graphql.png)
 
 ### 4. Use the References to Render the Embedded Content
 

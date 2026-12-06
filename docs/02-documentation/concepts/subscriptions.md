@@ -35,7 +35,7 @@ Follow the steps below to subscribe to a paid plan:
 3. Next, select **Subscription** from settings.
 4. Click the **Change** button next to the plan that meets your usage requirements.
 
-![Subscribe to a paid plan for the App](/assets/2023-05-03_20-43.png)
+![Subscribe to a paid plan for the App](/images/squidex/subscribe-to-a-paid-plan-for-the-app.png)
 
 ### How Can I Subscribe to a Paid Plan for a Team?
 
@@ -48,7 +48,7 @@ Follow the steps below to subscribe to a paid plan for a team:
 3. Select **Subscription**.
 4. Click the **Change** button next to the plan that meets your usage requirements.
 
-![Subscribe to a paid plan for a team](/assets/2023-05-03_20-26.png)
+![Subscribe to a paid plan for a team](/images/squidex/subscribe-to-a-paid-plan-for-a-team.png)
 
 ### Can Every Contributor Subscribe to a Paid Plan?
 
@@ -87,9 +87,9 @@ Squidex provides access to a billing portal for this purpose. Using this portal 
 4. View and change payment methods.
 5. View payment history and download invoices.
 
-![Billing portal](/assets/2023-05-04_00-06.png)
+![Billing portal](/images/squidex/billing-portal.png)
 
 To access the Billing Portal, navigate to **Subscription** in **Settings** and click the **Billing Portal** link at the bottom of the page.
 
-![Link to the billing portal](/assets/2023-05-03_20-56.png)
+![Link to the billing portal](/images/squidex/link-to-the-billing-portal.png)
 

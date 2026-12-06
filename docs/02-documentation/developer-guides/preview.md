@@ -90,14 +90,14 @@ You can define preview URL per schema in the following menu item:
 2. Select the **More** tab (3).
 3. Under **Preview URLs** section (4) click **+** (5) to add Preview URLs.
 
-![Navigating to Preview URLs](/assets/2023-01-09_12-44.png)
+![Navigating to Preview URLs](/images/squidex/navigating-to-preview-urls.png)
 
 The following example shows 2 preview URLs:
 
 1. The URL to the normal website.
 2. The URL to an dedicated mobile website (just an example).
 
-![Preview URLs](/assets/image-72-1.png)
+![Preview URLs](/images/squidex/preview-urls.png)
 
 As you can see, a placeholder can be used with the JavaScript interpolation syntax, e.g.
 
@@ -114,13 +114,13 @@ If you use a query string to enable unpublished content items, you should also a
 
 If you open a saved content item, you will see the buttons with the preview URLs:
 
-![Accessing the Preview button](/assets/2023-01-09_13-06.png)
+![Accessing the Preview button](/images/squidex/accessing-the-preview-button.png)
 
 ## **Use Case 3: Link to the Source of a Content Item**
 
 The following screenshot from the Squidex website describes this feature best. The idea is to annotate content items on your website so that you receive links to the Squidex Management UI, where you can edit them.
 
-![How content items are linked in the Squidex website](/assets/image-76-1-1.png)
+![How content items are linked in the Squidex website](/images/squidex/how-content-items-are-linked-in-the-squidex-website.png)
 
 As mentioned above, Squidex has no control over your website, therefore, you have to make a few changes to implement this feature.
 
@@ -165,7 +165,7 @@ To check whether a user is authenticated, it is necessary to make a few changes 
 
 When you query content items from the Squidex API, you also receive an edit token for each item.
 
-![Edit Token from the Squidex API](/assets/image-72.png)
+![Edit Token from the Squidex API](/images/squidex/edit-token-from-the-squidex-api.png)
 
 Just annotate your elements with the edit token, for example, you can display a list of blog posts like this:
 

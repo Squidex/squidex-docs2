@@ -39,7 +39,7 @@ Each App has its own content API. The documentation is generated when you change
 
 You can find the link to your Content API in the API section of the Management UI.
 
-![Content API](/assets/2023-04-10_09-53.png)
+![Content API](/images/squidex/content-api.png)
 
 For example, this this is the Content API for the App that serves the content for the Squidex website:
 
@@ -49,7 +49,7 @@ For example, this this is the Content API for the App that serves the content fo
 
 The [GraphQL](https://graphql.org) endpoint is also generated per App. The documentation is provided by GraphiQL, an integrated, interactive query editor. This endpoint can be used to query content items and assets, and to create, update and delete content items with [mutations](#mutations). The generated schema is cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before schema changes are reflected in the GraphQL endpoint.
 
-![GraphQL](/assets/2023-04-10_09-57.png)
+![GraphQL](/images/squidex/graphql.png)
 
 #### Mutations
 
@@ -109,7 +109,7 @@ For Squidex Cloud, the generated documentation can be found at:
 
 [the Squidex API documentation](https://cloud.squidex.io/api/docs)
 
-![General API](/assets/2023-04-10_09-59.png)
+![General API](/images/squidex/general-api.png)
 
 ## Cloud CDN (BETA)
 

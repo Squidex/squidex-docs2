@@ -28,7 +28,7 @@ Scripts can be defined in the schema editor:
 4. Select the **Scripts** (4) tab
 5. Select the tab (5), depending on when you want the script to run, to work with the editor.
 
-![Creating a script](/assets/image-4.png)
+![Creating a script](/images/squidex/creating-a-script.png)
 
 In the editor, you can define scripts for the following actions:
 
@@ -64,7 +64,7 @@ Asset scripts can be defined in the settings:
 3. Select the **Asset Scripts** (3) menu item.
 4. Select the script type (4) you want to edit.
 
-![Scripting for Assets](/assets/image-3-2-1.png)
+![Scripting for Assets](/images/squidex/scripting-for-assets.png)
 
 In the editor you can define scripts for the following actions:
 

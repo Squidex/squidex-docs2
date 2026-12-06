@@ -36,15 +36,15 @@ Complete the following steps to create a new workflow:
 3. Enter a **Name** (4) for the workflow and click **Add Workflow** (5).\
    Note that this name is only used for this screen and can be changed later.
 
-![Creating a workflow](/assets/2023-05-01_22-04.png)
+![Creating a workflow](/images/squidex/creating-a-workflow.png)
 
 Typically, the list of workflows is empty here, which means that _default workflow_ is applied to all the schemas. The default workflow has the same structure as the new workflow that's just been created. If a schema has no matching workflow, this default workflow will be applied.
 
 #### The Default Workflow
 
-To visualize the default workflow click on the **Gear icon** (1) ![The Default Workflow](/assets/2022-11-22_19-23.png) next to the workflow name, then click the **Visualize** (2) tab. You should see the graphical representation of your workflow here.
+To visualize the default workflow click on the **Gear icon** (1) ![The Default Workflow](/images/squidex/custom-roles.png) next to the workflow name, then click the **Visualize** (2) tab. You should see the graphical representation of your workflow here.
 
-![Visualizing the default workflow](/assets/2022-11-23_15-58.png)
+![Visualizing the default workflow](/images/squidex/visualizing-the-default-workflow.png)
 
 The default workflow has three statuses as follows:
 
@@ -62,17 +62,17 @@ The initial status is indicated with a small **arrow icon** (1). You can change 
 
 In the following screenshot, there are three statuses (this is default in a new workflow) and **Draft** is the initial status, marked with the arrow.
 
-![Initial status](/assets/2023-05-01_22-15.png)
+![Initial status](/images/squidex/initial-status.png)
 
 In the below screenshot, as an example, we are changing the initial status to **Ready**. To do this, we move the mouse over to Ready and click it.
 
-![Changing initial status](/assets/2023-05-02_01-15.png)
+![Changing initial status](/images/squidex/changing-initial-status.png)
 
 ### Changing the Color of a Status
 
 The status colors can be changed. Just click the colored circle next to each step to change to the desired color.
 
-![Change the color of a status](/assets/2023-05-02_01-20.png)
+![Change the color of a status](/images/squidex/change-the-color-of-a-status.png)
 
 ### Restricting Transitions with Roles
 
@@ -80,7 +80,7 @@ You can assign one or more roles to a transition. When a role is assigned, only 
 
 Let's have a look at the following example:
 
-![Restricting Transitions with Roles](/assets/image-31.png)
+![Restricting Transitions with Roles](/images/squidex/restricting-transitions-with-roles.png)
 
 :::info
 
@@ -110,7 +110,7 @@ For example, if you have a schema for different types of editorial content items
 
 In this case, we extend the example from the previous section where we used roles.
 
-![Restricting Transitions with Expressions](/assets/image-37.png)
+![Restricting Transitions with Expressions](/images/squidex/restricting-transitions-with-expressions.png)
 
 A content item where the type field is set to **News** does not need a review and can be published directly. Articles that need the review process will have previous rules applied.
 
@@ -137,15 +137,15 @@ The structure is explained in detail here in this use case documentation:
 
 Workflows can be assigned to schemas. If no schema is assigned, the workflow handles all schemas where no other workflow is assigned. Other schemas that have no assigned workflow, have an implicit default workflow.
 
-![Assigned schemas](/assets/2023-05-02_01-30.png)
+![Assigned schemas](/images/squidex/assigned-schemas.png)
 
 You must pay attention not to assign the same schema to multiple workflows. This can happen when you have multiple workflows that have no assigned schemas
 
-![Multiple workflows with no schemas assigned](/assets/2023-05-02_01-33.png)
+![Multiple workflows with no schemas assigned](/images/squidex/multiple-workflows-with-no-schemas-assigned.png)
 
 Or when multiple workflows have the same schema assigned to them.
 
-![Multiple workflows for the same schema](/assets/2023-05-02_01-33_1.png)
+![Multiple workflows for the same schema](/images/squidex/multiple-workflows-for-the-same-schema.png)
 
 In both cases, you will receive a warning which should be resolved. You can save workflows and create and update content items as normal but the workflow won't be defined when a content item is updated. It can even change over time and behavior is unpredictable.
 
@@ -153,6 +153,6 @@ In both cases, you will receive a warning which should be resolved. You can save
 
 You can prevent updates when a content item has a certain status. In some cases, you can also define an optional expression or role to restrict the updates or for a specific subset of your contributors.
 
-![Prevent Updates](/assets/image-38.png)
+![Prevent Updates](/images/squidex/prevent-updates.png)
 
 In the default workflow, this situation is used to turn **Archived** content items into read-only, but you can also use this feature to stop updates during the review process.

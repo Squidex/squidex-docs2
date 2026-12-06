@@ -1,0 +1,24 @@
+{
+  "name": "squidex-docs-screenshots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripted, reproducible screenshots for the Squidex documentation. Mirrors the approach of squidex/squidex tools/e2e (Playwright + page objects + seeded 'given' app) and additionally emits drift-proof annotation anchors for the <Annotated> MDX component.",
+  "scripts": {
+    "capture": "playwright test",
+    "capture:ui": "playwright test --ui",
+    "setup-browsers": "playwright install chromium",
+    "list": "playwright test --list",
+    "lint": "tsc --noEmit"
+  },
+  "author": "Squidex",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^20.9.3",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "uuid": "^10.0.0"
+  }
+}

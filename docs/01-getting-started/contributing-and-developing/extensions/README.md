@@ -36,7 +36,7 @@ You only need the source code for development. There are other approaches on how
 
 First, you need to create a new .NET class library to the backend solution:
 
-![Create a .NET Core Class Library](/assets/image-19.png)
+![Create a .NET Core Class Library](/images/squidex/create-a-net-core-class-library.png)
 
 Ensure that you target `netcoreapp3.0`.
 
@@ -82,11 +82,11 @@ You can also add multiple implementations to your class library if you have mult
 
 Add a reference to your plugin in the `Squidex` project.
 
-![Reference your plugin](/assets/image-2-1-1.png)
+![Reference your plugin](/images/squidex/reference-your-plugin.png)
 
 Furthermore, you need to add the path to your plugin to the configuration, for example to the `appSettings.json` file. As we reference the plugin, it will be automatically copied to the output folder when the build or packaging is executed.
 
-![Reference your plugin (screenshot 2)](/assets/image-28-1.png)
+![Reference your plugin (screenshot 2)](/images/squidex/reference-your-plugin-2.png)
 
 There is also a project on GitHub that demonstrates how to create a plugin for SendGrid with an older version of Squidex: [squidexcontrib/sendgrid](https://github.com/squidexcontrib/sendgrid)
 

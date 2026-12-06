@@ -13,7 +13,7 @@ To install Squidex yourself click [here](installation/) for installation instruc
 1. Start by navigating to https://cloud.squidex.io.
 2.  Click **Login to Squidex** (1) and then select **Signup** (2). Use one of the Identity providers such as GitHub, Google or Microsoft to signup to Squidex.
 
-    ![Signup to Squidex](/assets/2023-01-04_13-15.png)
+    ![Signup to Squidex](/images/squidex/signup-to-squidex.png)
 3. In the following steps you will be prompted to sign in and authorize Squidex with your identity provider. Upon successful signup, you are logged in to Squidex dashboard (you may have to login again, if required).
 
 ## Using Squidex Cloud
@@ -24,15 +24,15 @@ In the following example, we will use the starter sample blog to quickly create 
 
 1.  Click **Starter Sample Blog** (1) to get started.
 
-    ![Using Squidex Cloud](/assets/2023-01-04_13-36.png)
+    ![Using Squidex Cloud](/images/squidex/using-squidex-cloud.png)
 
 2.  Enter a unique **Name** (2) (in Squidex Cloud if an App name is already taken it will ask you to enter a different name) and click **Create** (3).
 
-    ![Using Squidex Cloud (screenshot 2)](/assets/2023-01-04_13-34.png)
+    ![Using Squidex Cloud (screenshot 2)](/images/squidex/using-squidex-cloud-2.png)
 
 3.  Click on the newly create App (4) to access it.
 
-    ![Using Squidex Cloud (screenshot 3)](/assets/2023-01-04_14-45.png)
+    ![Using Squidex Cloud (screenshot 3)](/images/squidex/using-squidex-cloud-3.png)
 4. You can now explore the pre-populated schemas and content and make modifications / additions to them. For a better understanding we highly recommend looking at the [documentation](../02-documentation/concepts/).
 5. At this point the App is ready to be used with a frontend of your choice. We have a few quick start guides that work with the blog sample which you can explore here:
    * [Vue.js blog with Squidex CMS](quick-start-guides/vue.js-blog-with-squidex.md)

@@ -24,15 +24,15 @@ Content could be in one of these 3 stages:
 
 To add content to your schema click on the **Schema** (1) i.e `startups` (in this example) and then click **+ New** (2).
 
-![Add/view content](/assets/2022-11-09_12-03.png)
+![Add/view content](/images/squidex/add-view-content.png)
 
 Then add content depending on the schema. For our _FoodCrunch_ use case, we will add information about a few emerging food startups.
 
-![Adding Content](/assets/2023-04-17_19-25.png)
+![Adding Content](/images/squidex/adding-content.png)
 
 When complete, click **Save** (3) if you don't want to publish immediately or, click **Save and Publish** if you want to publish immediately.
 
-![Saving the content](/assets/2022-11-09_19-19.png)
+![Saving the content](/images/squidex/saving-the-content.png)
 
 ### Other operations on content
 

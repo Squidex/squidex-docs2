@@ -16,7 +16,7 @@ There can be more than 1 schema in an App.
 
 To create a schema click **+** (1) button under Schemas, give it a **Name** (2) and select the **Type** (3). Click **Create** (4).
 
-![Creating a schema](/assets/2022-11-05_21-51.png)
+![Creating a schema](/images/squidex/creating-a-schema.png)
 
 A schema consists of multiple fields of various data types. Each field in a schema is identified by the following important properties:
 
@@ -36,17 +36,16 @@ To add multiple fields simultaneously, click **Create and add field** or to imme
 
 :::
 
-![Creating a field](/assets/2022-11-06_00-14.png)
+![Creating a field](/images/squidex/creating-a-field.png)
 
 There are additional properties that can be set in the field after it is created.
 
-![An example of a schema with fields of different data types](/assets/2022-11-06_00-25.png)
+![An example of a schema with fields of different data types](/images/squidex/an-example-of-a-schema-with-fields-of-different-data-types.png)
 
 The screenshot above shows the final schema of the `startups` database for _FoodCrunch_.
 
 Furthermore, a schema has a published change. Only published schemas can have content. To publish a schema, click **Published**.
 
-![Publishing a schema](/assets/nov-09-2022-01-17-01.gif)
 
 ## Field States
 
@@ -59,7 +58,7 @@ A field has multiple states:
 
 To change the state, click on the elipsis (three dots) next to the field and select the right option.
 
-![Changing the state of a field](/assets/2022-11-06_00-36.png)
+![Changing the state of a field](/images/squidex/changing-the-state-of-a-field.png)
 
 ## Field Types
 
@@ -73,7 +72,7 @@ If a field is not required it can also be `null` or **omitted**. A field is also
 
 ### String
 
-![String](/assets/string.png)
+![String](/images/squidex/string.png)
 
 A string is the most used field type and can be used for any type of text, such as product names, descriptions and additional information. It is also the most flexible field and the usage depends very much on the editor you are using:
 
@@ -97,7 +96,7 @@ A string is the most used field type and can be used for any type of text, such 
 
 ### Number
 
-![Number](/assets/number.png)
+![Number](/images/squidex/number.png)
 
 A number can either be a point number or an integer. Typical examples of when to use numbers are quantities, IDs and prices.
 
@@ -115,7 +114,7 @@ A number can either be a point number or an integer. Typical examples of when to
 
 ### Boolean
 
-![Boolean](/assets/boolean.png)
+![Boolean](/images/squidex/boolean.png)
 
 Booleans have only 2 states: True or false, yes or no, 1 or 0.
 
@@ -137,7 +136,7 @@ Booleans have only 2 states: True or false, yes or no, 1 or 0.
 
 ### DateTime
 
-![DateTime](/assets/datetime.png)
+![DateTime](/images/squidex/datetime.png)
 
 Date and time in the ISO8601 standard. The format is: `YYYY-MM-DDTHH:mm:ssZ`.
 
@@ -155,7 +154,7 @@ Date and time in the ISO8601 standard. The format is: `YYYY-MM-DDTHH:mm:ssZ`.
 
 ### Assets
 
-![Assets](/assets/assets.png)
+![Assets](/images/squidex/assets-3.png)
 
 Asset fields are used to maintain a list of asset IDs. You can also restrict the number of assets with a minimum and maximum limit, for example, when you want to have a single avatar or preview image for a content. You can use the IDs to load the asset. Read more [here](./). When you delete an asset, a clean-up process will remove the asset id from your content. This process is executed in the background to improve performance and it can take several minutes to complete. Therefore, it is highly recommended to handle cases where a piece of content has an ID added to a deleted asset.
 
@@ -175,7 +174,7 @@ Asset fields are used to maintain a list of asset IDs. You can also restrict the
 
 ### References
 
-![References](/assets/references.png)
+![References](/images/squidex/references.png)
 
 References fields are used to model relationships to other content items. For example, you could have a schema for products and a schema for product categories. A product has a field with references to the categories it belongs to. Both products and categories can be created, updated and managed independently. Please think about the direction of the reference very carefully. For example, a typical product may only be in very few categories, but a product category could have thousand of products. Therefore, it is not recommended to reference the products from the categories. When you delete content, a clean-up process will remove the referenced ID from all content. This process is executed in the background to improve performance and it can take several minutes to complete. This is why it's highly recommended to handle cases where a piece of content has a reference to a deleted content.
 
@@ -195,7 +194,7 @@ References fields are used to model relationships to other content items. For ex
 
 ### Array
 
-![Array](/assets/array.png)
+![Array](/images/squidex/array.png)
 
 Some content items only exist as child content for another content item. For example, a product could consist of variations such as different sizes and prices. These content items can be represented with array fields, where each item in the field has a specified structure, this is called a **Nested Schema**.
 
@@ -219,7 +218,7 @@ Some content items only exist as child content for another content item. For exa
 
 ### Component
 
-![Component](/assets/image-63.png)
+![Component](/images/squidex/component.png)
 
 A component is a content item (defined by another schema) that is embedded into the current content.
 
@@ -241,7 +240,7 @@ A component is a content item (defined by another schema) that is embedded into 
 
 ### Components
 
-![Components](/assets/image-64.png)
+![Components](/images/squidex/components.png)
 
 The components field is used to embed multiple content items (defined by other schemas) into the current item. The order is defined when creating or updating the content item and can be changed in the UI.
 
@@ -272,7 +271,7 @@ The components field is used to embed multiple content items (defined by other s
 
 ### Geolocation
 
-![Geolocation](/assets/geolocation.png)
+![Geolocation](/images/squidex/geolocation.png)
 
 The geolocation field represents a sequence of latitude and longitude and is designed to be used in combination with maps. It does not store additional data about the location, such as names, addresses or other information. You have to add additional fields for this purpose.
 
@@ -293,7 +292,7 @@ The geolocation field represents a sequence of latitude and longitude and is des
 
 ### Tags
 
-![Tags](/assets/tags.png)
+![Tags](/images/squidex/tags.png)
 
 Tags are lists of strings that are use in the combination tag editor in the Management UI. They are especially useful if you enrich your content with external systems. At the moment, the tag editor does not support advanced tag management, such as global lists of tags, renaming and merging of tags.
 
@@ -315,7 +314,7 @@ Tags are lists of strings that are use in the combination tag editor in the Mana
 
 ### Json
 
-![Json](/assets/json.png)
+![Json](/images/squidex/json.png)
 
 A json field is for developers. Whenever you have some structured or unstructured content, that you can't cover with the built-in field types or editors, you should use the json field. You should either write a [custom editor](../../developer-guides/editors.md) when the content editors can edit the field or disable the field when the content for this field comes from an external source. Editing the json manually is delicate and can easily dismantle your processes.
 
@@ -335,6 +334,5 @@ A json field is for developers. Whenever you have some structured or unstructure
 
 ### UI
 
-![UI](/assets/screenshot-2022-10-27-at-6.30.02-pm.png)
 
 Separator for editing UI.

@@ -35,18 +35,18 @@ OpenSearch action has the same logic and works similarly.
 
 1. Select your Elastic deployment from the dashboard.
 
-![Select Elastic cluster](/assets/2023-06-26_19-08.png)
+![Select Elastic cluster](/images/squidex/select-elastic-cluster.png)
 
 2. Copy the **endpoint** value next to Kibana (2). This is the _Server Url_ value which will be required later.
 
-![Copy Kibana endpoint](/assets/2023-06-26_19-22.png)
+![Copy Kibana endpoint](/images/squidex/copy-kibana-endpoint-2.png)
 
 3. The default user is **elastic**. The password is the same that has been set during Elastic cluster deployment. Make a note of them, these will also be required later in the steps.\
    \
    In case there is a need to reset the password, it can be done from security settings of the deployment. \
    Select **Security** from the deployment and then click **Reset password**.
 
-![Reset elastic user password (if needed)](/assets/2023-06-26_19-26.png)
+![Reset elastic user password (if needed)](/images/squidex/reset-elastic-user-password-if-needed.png)
 
 ## Creating the Elasticsearch Rule
 
@@ -54,11 +54,11 @@ OpenSearch action has the same logic and works similarly.
 
 Navigate to **Rules** (1) in the Squidex App and select **+ New Rule** (2).
 
-![Create a new rule](/assets/2023-05-16_18-19-1.png)
+![Create a new rule](/images/squidex/create-a-new-rule.png)
 
 Select **Content changed** (3) as the trigger for this event. This will load additional settings for the trigger that can be configured such as _Conditions_.
 
-![Select when to trigger the rule](/assets/2023-05-16_18-27.png)
+![Select when to trigger the rule](/images/squidex/select-when-to-trigger-the-rule.png)
 
 In this example, we are setting this rule for the `magazine` schema only and triggering it for all events in the schema where the event status is _Published_. Click **+** (4) to add a condition, select the **schema** (5) from the dropdown (i.e. `magazine` in this case) and use the following **condition** (6) in Javascript format:
 
@@ -66,15 +66,15 @@ In this example, we are setting this rule for the `magazine` schema only and tri
 event.status == 'Published'
 ```
 
-![Set the condition for the trigger](/assets/2023-05-16_18-42.png)
+![Set the condition for the trigger](/images/squidex/set-the-condition-for-the-trigger.png)
 
 Next, select **Elasticsearch** (7) as the action.
 
-![Select ElasticSearch as the connector](/assets/2023-05-16_18-45.png)
+![Select ElasticSearch as the connector](/images/squidex/select-elasticsearch-as-the-connector.png)
 
 Provide the ElasticSearch instance values here such as the Server Url, Index Name, Username, Password etc. Click Save when done.
 
-![Configure ElasticSearch in the rule](/assets/2023-05-16_20-08.png)
+![Configure ElasticSearch in the rule](/images/squidex/configure-elasticsearch-in-the-rule.png)
 
 ### Test the Rule
 
@@ -82,7 +82,7 @@ In order to test the rule we can either create a new article or update an existi
 
 On successful trigger, you will see a status message similar to the screenshot below.
 
-![Verify that the rule ran](/assets/2023-05-17_19-00.png)
+![Verify that the rule ran](/images/squidex/verify-that-the-rule-ran.png)
 
 ### Verifying the Indexed Data
 
@@ -90,19 +90,19 @@ On successful _Rule_ execution, one can connect to (or query) the ElasticSearch 
 
 To view the documents, navigate and login to the **Kibana endpoint** (1) (you can find the same in your Elastic Cloud home page).
 
-![Copy Kibana endpoint](/assets/2023-06-19_20-05.png)
+![Copy Kibana endpoint](/images/squidex/copy-kibana-endpoint.png)
 
 Post login, select **Enterprise Search** (2).
 
-![Access Kibana Dashboard](/assets/2023-06-19_20-14.png)
+![Access Kibana Dashboard](/images/squidex/access-kibana-dashboard.png)
 
 Next, click **Indices** (3) and then select the **Index** (4), which in this example is **search-squidex**.
 
-![Select the index](/assets/2023-06-19_20-09.png)
+![Select the index](/images/squidex/select-the-index.png)
 
 Select the **Documents** (5) tab to view the documents created through the Rule.
 
-![Select documents tab to view documents](/assets/2023-06-19_20-11.png)
+![Select documents tab to view documents](/images/squidex/select-documents-tab-to-view-documents.png)
 
 A newly _Published_ article appears as **MagazinePublished** and an _Updated_ article will appear as **MagazineUpdated**.
 
@@ -112,7 +112,7 @@ You can choose to customize the document that is populated in ElasticSearch. We 
 
 Below is an example of custom document that sends only the **Title** of the article. It is written in the Liquid syntax. You must create a valid json string, therefore it is good to use the **escape** formatter.
 
-![Custom Document](/assets/2023-07-10_12-52.png)
+![Custom Document](/images/squidex/custom-document.png)
 
 ## Additional Information
 
@@ -120,7 +120,7 @@ Below is an example of custom document that sends only the **Title** of the arti
 
 The content ID from Squidex is used as the Elasticsearch document ID.
 
-![Screenshot of ElasticSearch showing document ID](/assets/2023-05-23_17-06.png)
+![Screenshot of ElasticSearch showing document ID](/images/squidex/screenshot-of-elasticsearch-showing-document-id.png)
 
 Populating to ElasticSearch is an **asynchronous** operation. Hence, it may take a few seconds before the updated results appear on a search.
 

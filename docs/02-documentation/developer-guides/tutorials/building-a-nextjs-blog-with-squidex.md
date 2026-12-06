@@ -27,7 +27,7 @@ App names in Squidex cloud are global, which is why the name must be unique. Add
 
 :::
 
-![Create an empty app](/assets/2023-01-05_16-32.png)
+![Create an empty app](/images/nextjs-tutorial/create-an-empty-app.png)
 
 ## Step 2: Creating the Posts schema on the CMS
 
@@ -35,11 +35,11 @@ Now that the App is created on Squidex, let's start creating the schema for the 
 
 On the Squidex dashboard, click _squidex-blog_ (or whichever name you've used) to enter the dashboard for the newly created App.
 
-![Select the new app](/assets/2023-01-05_16-40.png)
+![Select the new app](/images/nextjs-tutorial/select-the-new-app.png)
 
 On the left panel, select **Schemas** (5) and click the **Plus(+)** (6) button to start creating the `posts` schema. Enter `posts` in the space provided under **Name** (7), select **Multiple contents** (8) as there will be multiple posts and click **Create** (9) to create the schema.
 
-![Create the 'posts' schema](/assets/2023-01-05_16-47.png)
+![Create the 'posts' schema](/images/nextjs-tutorial/create-the-posts-schema.png)
 
 The posts schema will have 3 fields, i.e. `Title` for the title of posts, `Slug` to define the URL of posts, and `Content` to contain the body of the blog posts.
 
@@ -51,55 +51,55 @@ The posts schema will have 3 fields, i.e. `Title` for the title of posts, `Slug`
 
 Ensure you are in **Posts** (11) schema under **Schemas** (10) and click **+Add Field** (12) to start adding fields.
 
-![Adding fields](/assets/2023-01-05_16-53.png)
+![Adding fields](/images/nextjs-tutorial/adding-fields.png)
 
 In the modal window, select **String** (13) enter `Title` (14) in the field provided and click **Create and edit field** (15) as shown below:
 
-![Create the Title field](/assets/2023-01-05_16-57.png)
+![Create the Title field](/images/nextjs-tutorial/create-the-title-field.png)
 
 Click the **Validation** (16) tab on the new modal window that opens up, then check **Required** (17). This is needed as every post must have a title, which is why it is a required / mandatory field. Click **Save and add field** (18) to save changes.
 
-![Configure validation properties of title field](/assets/2023-01-05_17-08.png)
+![Configure validation properties of title field](/images/nextjs-tutorial/configure-validation-properties-of-title-field.png)
 
 Repeat the steps above to create the remaining two fields i.e, `Slug` and `Content`.
 
 The `Slug` field is configured as shown in the screenshots below:
 
-![Create slug field](/assets/2023-01-05_17-10.png)
+![Create slug field](/images/nextjs-tutorial/create-slug-field.png)
 
 As every post must have a slug (and it has to be unique), complete the _Validation_ tab in the modal that opens as displayed below:
 
-![Configure validation properties of slug field](/assets/2023-01-05_17-12.png)
+![Configure validation properties of slug field](/images/nextjs-tutorial/configure-validation-properties-of-slug-field.png)
 
 Finally, switch to the **Editing** tab and select **Slug** as the editor (as displayed below). The options in this _Editor_ section allow the choosing of a preferred editor to be used to edit a particular field. Click **Save and add field** to save the `Slug` field and proceed to add the `Content` field.
 
-![Configure editing properties of slug field](/assets/2023-01-05_17-13.png)
+![Configure editing properties of slug field](/images/nextjs-tutorial/configure-editing-properties-of-slug-field.png)
 
 The third field, i.e the `Content` field is formatted as [Markdown](https://daringfireball.net/projects/markdown/) text. Configure the `Content` field as displayed below. Click **Create and edit field** to continue:
 
-![Create Content field](/assets/2023-01-05_17-35.png)
+![Create Content field](/images/nextjs-tutorial/create-content-field.png)
 
 Set the `Content` field to use a WYSIWYG editor by configuring the Editor to **Markdown** in the **Editing** tab as displayed below. Click **Save and close** to save the changes to the `Content` field.
 
-![Configure editing properties of content field](/assets/2023-01-05_17-36.png)
+![Configure editing properties of content field](/images/nextjs-tutorial/configure-editing-properties-of-content-field.png)
 
 The `posts` schema and its fields should now be completed. To  add content under the `posts` schema, it must be published. Click **Published** (situated on the top right corner of the page to do so).
 
-![Publishing the schema](/assets/2023-01-05_17-40.png)
+![Publishing the schema](/images/nextjs-tutorial/publishing-the-schema.png)
 
 Now that the schema is published, sample content can be added to it which will be displayed once the blog is built.
 
 To add content, click **Content** (1) on the sidebar and select **posts** (2) if not already selected. Click **+New** (3) to create a new post.
 
-![Create a new post / content](/assets/2023-01-05_18-06.png)
+![Create a new post / content](/images/nextjs-tutorial/create-a-new-post-content.png)
 
 To transfer existing content to Squidex, just paste it here. It's also possible to manually enter some placeholders for the title, slug and content. Next, click **Save and Publish** (4) to publish the created content.
 
-![Create content and publish](/assets/2023-01-05_18-04.png)
+![Create content and publish](/images/nextjs-tutorial/create-content-and-publish.png)
 
 Click the back icon to go back to the list of content for the posts' schema, click **+New** again and repeat the steps for as many posts as desired.
 
-![Step 2: Creating the Posts schema on the CMS](/assets/2023-01-05_17-47.png)
+![Step 2: Creating the Posts schema on the CMS](/images/nextjs-tutorial/step-2-creating-the-posts-schema-on-the-cms.png)
 
 ## Step 3: Setting Up the Next.js Workspace
 

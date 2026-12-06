@@ -1,0 +1,131 @@
+/*
+ * The catalogue of documentation screenshots.
+ *
+ * Each entry declares WHAT to capture (a URL in the seeded app), HOW to frame it, and WHERE it
+ * lands under static/images. The `name` is the output path (without extension) and is chosen to
+ * be descriptive and stable - no more `2022-10-20_07-33.png`.
+ *
+ * `anchors` maps a callout id to a selector. At capture time each selector is measured and written
+ * to `<name>.anchors.json`; the docs reference those ids from <Callout anchor="..."> so the
+ * annotation text lives in Markdown (searchable, translatable) while its position is generated.
+ *
+ * `url`: relative to the seeded app (`/app/<appName>/<url>`), unless it starts with '/'.
+ */
+import { Page } from '@playwright/test';
+
+export type Shot = {
+    name: string;
+    url: string;
+    prepare?: (page: Page) => Promise<void>;
+    anchors?: Record<string, string>;
+    clip?: string;
+    fullPage?: boolean;
+    mask?: (page: Page) => ReturnType<Page['locator']>[];
+};
+
+export const shots: Shot[] = [
+    // --- Schemas -----------------------------------------------------------------------------
+    {
+        name: 'schemas/schema-list',
+        url: 'schemas',
+        anchors: {
+            addSchema: 'button[aria-label="Create Schema"], [aria-label="Create Schema"]',
+        },
+    },
+    {
+        name: 'schemas/create-schema-dialog',
+        url: 'schemas',
+        prepare: async page => {
+            await page.getByLabel('Create Schema').click();
+            await page.getByTestId('dialog').waitFor();
+        },
+        clip: '[data-testid="dialog"]',
+        anchors: {
+            name: '[data-testid="dialog"] input#name, [data-testid="dialog"] input',
+            create: '[data-testid="dialog"] button:has-text("Create")',
+        },
+    },
+    {
+        name: 'schemas/schema-with-fields',
+        url: 'schemas/docs-schema',
+        anchors: {
+            addField: 'button:has-text("Add Field")',
+            options: '[aria-label="Options"]',
+        },
+    },
+    {
+        name: 'schemas/add-field-dialog',
+        url: 'schemas/docs-schema',
+        prepare: async page => {
+            await page.getByRole('button', { name: /Add Field/ }).first().click();
+            await page.getByTestId('dialog').waitFor();
+        },
+        clip: '[data-testid="dialog"]',
+    },
+
+    // --- Fields / editors --------------------------------------------------------------------
+    {
+        name: 'fields/content-editors',
+        url: 'content/docs-editors/new',
+        mask: page => [page.locator('sqx-geolocation-editor')],
+    },
+
+    // --- Content -----------------------------------------------------------------------------
+    {
+        name: 'content/content-list',
+        url: 'content/docs-schema',
+        mask: page => [page.locator('sqx-content-list-field small')],
+        anchors: {
+            newContent: 'button:has-text("New")',
+        },
+    },
+    {
+        name: 'content/new-content',
+        url: 'content/docs-schema/new',
+    },
+
+    // --- Assets ------------------------------------------------------------------------------
+    {
+        name: 'assets/asset-library',
+        url: 'assets',
+    },
+
+    // --- Rules -------------------------------------------------------------------------------
+    {
+        name: 'rules/rule-list',
+        url: 'rules',
+    },
+    {
+        name: 'rules/rule-builder',
+        url: 'rules/new',
+        anchors: {
+            addTrigger: '[aria-label="Add Trigger"]',
+            addStep: '[aria-label="Add Step"]',
+        },
+    },
+
+    // --- Settings ----------------------------------------------------------------------------
+    {
+        name: 'settings/languages',
+        url: 'settings/languages',
+    },
+    {
+        name: 'settings/roles',
+        url: 'settings/roles',
+    },
+    {
+        name: 'settings/workflows',
+        url: 'settings/workflows',
+    },
+    {
+        name: 'settings/clients',
+        url: 'settings/clients',
+        mask: page => [page.locator('sqx-client input')],
+    },
+
+    // --- API ---------------------------------------------------------------------------------
+    {
+        name: 'api/api-overview',
+        url: 'api',
+    },
+];

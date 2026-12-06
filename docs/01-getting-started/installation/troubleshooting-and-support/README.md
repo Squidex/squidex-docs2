@@ -139,7 +139,7 @@ In some cases, Squidex needs to run a migration script to convert the database s
 
 Sometimes a migration fails, for example if the application is restarted before the migration is complete or in the case of a bug. Very often, is is best to run the migration again. The state of the migration is stored in MongoDB. Use a tool of your choice and connect to your MongoDB database. Then, search for the `Migration` (1) collection. There is only one document. Decrement the version (2) and ensure that `IsLocked` is set to `false` (3). Then restart Squidex.
 
-![Modifying the migration status](/assets/2023-04-28_14-10.png)
+![Modifying the migration status](/images/squidex/modifying-the-migration-status.png)
 
 ### My Cluster Won't Start
 
@@ -149,5 +149,5 @@ Until Version 7 Squidex used a clustering technology to scale. With this setup, 
 2. Clear the `Orleans_OrleansMembershipSingle` collection.
 3. Restart your cluster.
 
-![Clearing the Orleans_OrleansMembershipSingle collection](/assets/2023-04-28_14-22.png)
+![Clearing the Orleans_OrleansMembershipSingle collection](/images/squidex/clearing-the-orleans-orleansmembershipsingle-collection.png)
 

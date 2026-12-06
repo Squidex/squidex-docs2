@@ -20,7 +20,7 @@ Localization is set when adding a field and cannot be modified later.
 
 :::
 
-![Setting a field as Localizable](/assets/2022-11-09_19-49.png)
+![Setting a field as Localizable](/images/squidex/setting-a-field-as-localizable.png)
 
 ### Languages
 
@@ -28,7 +28,7 @@ Before you can add localized content, you must add the additional languages you 
 
 To add languages click **Settings** (1) and then select **Languages** (2). **Search** (3) for the desired language, select it and click **Add Language** (4).
 
-![Adding localization/ language support](/assets/2022-11-12_09-07.png)
+![Adding localization/ language support](/images/squidex/adding-localization-language-support.png)
 
 ### Language Settings
 
@@ -36,18 +36,18 @@ There are three configurable parameters for the Languages used for localization.
 
 To modify or apply these settings, click on the **Gear** icon next to the respective language.
 
-![Modify language settings](/assets/2022-11-12_11-28.png)
+![Modify language settings](/images/squidex/modify-language-settings.png)
 
 *   **Fallback** - This setting states that whenever a value for a localizable field is not available, Squidex tries to resolve the value from the master language which is the default fallback language. You can set more than one fallback language.\
     To set a fallback, select a language from the **dropdown** (1) (list only includes enabled languages) and click **Add Language** (2).
 
-    ![Adding a fallback language](/assets/2022-11-12_11-32.png)
+    ![Adding a fallback language](/images/squidex/adding-a-fallback-language.png)
 
     The final screenshot for the Swedish language in our example looks something like below: \
 
-    ![Set multiple fallback languages](/assets/2022-11-12_11-34-1.png)
+    ![Set multiple fallback languages](/images/squidex/set-multiple-fallback-languages.png)
 
-    You can reorder these to set your priority. To reorder, use the ![Language Settings](/assets/screenshot-2022-11-12-at-11.41.37-am.png)  icon and drag it up or down.
+    You can reorder these to set your priority. To reorder, use the reorder icon and drag it up or down.
 
 :::info
 
@@ -77,7 +77,6 @@ For our _FoodCrunch_ use case, we have added the following languages along with 
 
 The final screenshot may look similar to the screenshot below.
 
-![Languages settings for FoodCrunch app.](/assets/screenshot-2022-11-12-at-11.44.25-am.png)
 
 It's easy to understand when you look at a content object from the API:
 
