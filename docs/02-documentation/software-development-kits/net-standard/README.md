@@ -28,7 +28,7 @@ The SDK is available on [nuget.org](https://www.nuget.org/packages/Squidex.Clien
 dotnet add package Squidex.ClientLibrary
 ```
 
-If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0) (especially in ASP.NET Core) you can use the following package:
+If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) (especially in ASP.NET Core) you can use the following package:
 
 ```bash
 dotnet add package Squidex.ClientLibrary.ServiceExtensions

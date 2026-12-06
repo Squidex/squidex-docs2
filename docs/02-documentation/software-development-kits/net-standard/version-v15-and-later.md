@@ -50,7 +50,7 @@ The client no longer supports multiple Apps anymore. Use one client per App.
 
 ## Creation of Classes with Dependency Injection
 
-If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0) (especially in ASP.NET Core) you can use the following package:
+If you use [Dependency Injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) (especially in ASP.NET Core) you can use the following package:
 
 ```bash
 dotnet add package Squidex.ClientLibrary.ServiceExtensions
@@ -71,7 +71,7 @@ services
 
 You can inject `ISquidexClient` to your other classes.
 
-The configuration uses the [Options Pattern](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options?view=aspnetcore-7.0), so it can also be configured in the following way:
+The configuration uses the [Options Pattern](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options), so it can also be configured in the following way:
 
 ```csharp
 services.AddSquidexClient()
