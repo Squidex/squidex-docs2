@@ -44,7 +44,7 @@ const deliveryShots: Shot[] = webhookExample ? [1, 2].map(attempt => ({
         const step = event.locator('sqx-state-step').filter({ hasText: 'Webhook' });
         await step.locator('button.btn-expand').click();
         await step.getByRole('button', { name: attempt === 1 ? /Attempt\s*#1/ : /^#2$/ }).click();
-        await step.getByText(attempt === 1 ? 'An error occurred while sending the request.' : /204(?:\s+|:\s*|$)/, { exact: attempt === 1 }).first().waitFor();
+        await step.getByText(attempt === 1 ? 'An error occurred while sending the request.' : /HTTP\/\d(?:\.\d)?\s+204\b/, { exact: attempt === 1 }).first().waitFor();
     },
     clip: 'sqx-state-step sqx-history-step > .step > .col > .details',
     anchors: {

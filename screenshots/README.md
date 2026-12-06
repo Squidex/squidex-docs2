@@ -102,7 +102,11 @@ is one matching event. Never run this setup against a shared instance or a produ
        command: ["node", "/app/webhook-probe.ts"]
    ```
 
-2. Start the stack and run the standard login and docs setup. In `docs-screens`, create a published
+2. Run the standard login and docs setup against the local instance. For a standalone capture
+   without seeding unrelated UI examples, run `npm run capture -- --project=login`, create the
+   empty app `docs-screens` under that local login, and record the app name used by the capture
+   fixture (`mkdir -p playwright/.temp && printf '%s\n' '{"appName":"docs-screens"}' > playwright/.temp/docs.json`).
+   In that app create a published
    schema named `webhook-delivery-test` with one invariant string field named `title`. Create an
    enabled rule named **Webhook delivery receipt**. Select **Content changed** on that schema,
    condition `event.type == 'Published'`, and a single **Webhook** step. Set its method to POST,
