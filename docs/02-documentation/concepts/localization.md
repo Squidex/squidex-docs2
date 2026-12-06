@@ -216,6 +216,34 @@ X-NoResolveLanguages: 1
 }
 ```
 
+## Automatic Translation
+
+Squidex can translate localizable **string** fields for you, so editors do not have to retype the
+same text for every language.
+
+In the content editor, open the options menu of a localizable string field and choose
+**Autotranslate**. Squidex translates the value from the master language into the current language.
+This works field by field, so editors keep full control and can correct the result.
+
+Automatic translation needs a translation provider configured on the server. Squidex supports two:
+
+| Provider                   | Configuration key                     |
+| -------------------------- | ------------------------------------- |
+| DeepL                      | `TRANSLATIONS__DEEPL__AUTHKEY`        |
+| Google Cloud Translation   | `TRANSLATIONS__GOOGLECLOUD__PROJECTID`|
+
+See [Configuration](../../01-getting-started/installation/configuration.md) for how to set these
+values. On Squidex Cloud a provider is already configured, so autotranslation is available out of
+the box.
+
+:::info
+
+You can also translate text programmatically from a schema script or rule with the `translate`
+helper. See [Execution and Variables](../developer-guides/scripting/execution-and-variables.md) in
+the scripting reference.
+
+:::
+
 ## Why is this Called Partitioning?
 
 This means that the a value is partitioned into multiple subvalues. When we implemented the localization feature we realized that it might be very helpful to extend this feature to other types of keys, for example you can:

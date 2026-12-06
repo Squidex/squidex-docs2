@@ -54,23 +54,30 @@ Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented 
    (`POST apps/{app}/schemas/{schema}/contents/export`) and an export dialog. Document it in the content
    and API sections.
 
-10. **Bulk / update statements (Upsert, Update, Patch).** v7.14.0 added these; v7.24.0's "Create content"
-    flow step supports upsert + patch. Document the bulk/update API — currently absent.
+10. ✅ **Bulk / update statements (Upsert, Update, Patch).** Added a "Bulk operations" section to
+    `api-overview/README.md` documenting `POST /api/content/{app}/{schema}/bulk`, every job type
+    (Upsert, Create, Update, Patch, ChangeStatus, Delete, Validate), the job fields and request
+    options, with an example and a note about the asset bulk endpoint.
 
-11. **Auto‑translation.** Scripting `translate` method (v7.7.0) and the UI translation flow are
-    undocumented. Add to `concepts/localization.md` and the scripting helper reference.
+11. ✅ **Auto‑translation.** Added an "Automatic Translation" section to `concepts/localization.md`
+    covering the **Autotranslate** UI action, the DeepL / Google Cloud provider configuration keys and
+    a pointer to the `translate` scripting helper (already documented in the scripting reference's
+    Execution and Variables page).
 
-12. **Asset scripting.** v7.4.0 added scripting to asset queries. The `scripting/` section only covers
-    content; add an asset‑scripting page and asset script variables.
+12. ✅ **Asset scripting.** Already covered on this branch: the scripting `README.md` documents how to
+    define asset scripts (Annotate/Create/Move/Delete/Update) and `scripting/execution-and-variables.md`
+    documents the asset `ctx` variables and the `command` object. No further change needed.
 
-13. **Cron‑job rule/flow trigger.** v7.19.0 added a cron trigger (min 4h interval). Document it alongside
-    the content/asset triggers in the rules/flows docs.
+13. ✅ **Cron‑job rule/flow trigger.** Already documented in `concepts/rules.md`: the Cron job trigger
+    is listed in the triggers table with the 4‑hour minimum interval note. No further change needed.
 
-14. **Content indexes.** v7.16.0 added APIs and UI to create indexes for contents (plus permanent schema
-    deletion via API). Both are undocumented and relevant to performance/ops.
+14. ✅ **Content indexes.** Added an "Indexes" section (UI tab + `indexes` API endpoints, background
+    job behaviour) and a "Deleting a Schema" section (soft vs. `?permanent=true` deletion) to
+    `concepts/schemas/README.md`.
 
-15. **New schema field capabilities.** v7.22.0 added **Search fields** (string fields added to full‑text
-    search) and **User Info fields** (hold API keys for auth). Add both to the schema docs.
+15. ✅ **New schema field capabilities.** Added a "Search Fields" section (up to 4 contains-match
+    fields alongside the full-text index) and a "User Info" field type (API key + role, `ApiKey`
+    auth header, Default Role) to `concepts/schemas/README.md`.
 
 ---
 

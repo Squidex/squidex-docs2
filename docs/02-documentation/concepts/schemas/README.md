@@ -400,7 +400,103 @@ A json field is for developers. Whenever you have some structured or unstructure
 }
 ```
 
+### User Info
+
+A User Info field holds an **API key** and a **role**. It lets a content item act as an API
+identity: a client can call the API *as that content item*, with exactly the permissions of the
+assigned role. This is useful when each content item represents an external system, device or
+customer that needs scoped access to the API.
+
+The field editor has two inputs: the API key (with a **Generate** button to create a random one) and
+a dropdown to pick one of the App's [roles](../permissions.md). Choose a restrictive role so the identity
+only has the permissions it needs.
+
+To authenticate with the generated key, send one of the following headers. The first part of the
+value is always the App name:
+
+```
+Authorization: ApiKey <app-name>:<api-key>
+```
+
+```
+ApiKey: <app-name>:<api-key>
+```
+
+:::info
+
+Set a **Default Role** in the field's validation settings to have Squidex generate a User Info with a
+random API key automatically whenever a content item is created.
+
+:::
+
+#### API Representation
+
+```javascript
+"apiUser": {
+    "iv": {
+        "apiKey": "a5f0...c91",
+        "role": "Reader"
+    }
+},
+// OR
+"apiUser": {
+    "iv": null
+}
+```
+
 ### UI
 
 
 Separator for editing UI.
+
+## Search Fields
+
+By default, searching content in the Management UI uses the **full-text index** across all data of
+the schema. This is fast and powerful, but it only matches whole words or word stems, so a partial
+term may return no results.
+
+To catch those partial matches you can define up to **four** additional *search fields*. These use a
+simple **contains** match: a content item is returned whenever the entered text appears anywhere
+inside one of those fields. This makes them ideal for fields such as SKUs, slugs or codes where
+editors often search for a fragment.
+
+Configure them when editing the schema, in the **Search Fields** setting. If you need more than four
+extra fields, combine several fields into one with a schema [script](../../developer-guides/scripting/README.md).
+
+## Indexes
+
+Squidex maintains the indexes it needs for its own queries, but for large schemas you may want to add
+**custom indexes** to speed up the specific filters and sort orders your application uses most.
+
+Open the schema and select the **Indexes** tab. Click **Add Index**, then add one or more fields and
+choose a sort order (**Ascending** or **Descending**) for each. The order of the fields matters and
+should match the order used in your queries.
+
+:::info
+
+Creating or removing an index runs as a background job and can take a while, depending on the number
+of existing content items. The Indexes page updates automatically while the job runs.
+
+:::
+
+Indexes can also be managed through the API:
+
+* `GET /api/apps/{app}/schemas/{schema}/indexes` — list the indexes.
+* `POST /api/apps/{app}/schemas/{schema}/indexes` — create an index from a list of `fields`, each with a `name` and an `order`.
+* `DELETE /api/apps/{app}/schemas/{schema}/indexes/{name}` — remove an index.
+
+## Deleting a Schema
+
+Deleting a schema from the Management UI performs a *soft delete*: the schema and its content are
+removed from the App but can still be recovered from the backup/restore tooling.
+
+Through the API you can also delete a schema **permanently**, which irreversibly removes the schema
+together with all of its content:
+
+`DELETE /api/apps/{app}/schemas/{schema}?permanent=true`
+
+:::warning
+
+Permanent deletion cannot be undone. Use it only when you are certain the content is no longer needed.
+
+:::

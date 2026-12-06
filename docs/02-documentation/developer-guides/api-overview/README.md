@@ -140,6 +140,81 @@ The endpoint returns `204 No Content` and queues a background job. Poll the jobs
 `GET /api/apps/{app}/jobs`; each finished export job exposes a `download` link under `_links` that
 serves the generated file.
 
+## Bulk operations
+
+Instead of one request per content item, you can create, change or delete many items in a single
+call. This is the fastest way to import data or to apply the same change to a set of items.
+
+`POST /api/content/{app}/{schema}/bulk`
+
+The body contains a list of `jobs`; each job carries its own update `type`:
+
+| Type             | Description                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `Upsert`         | Create the item, or update it if an item with the given `id` already exists.                 |
+| `Create`         | Create a new item.                                                                           |
+| `Update`         | Replace the data of an existing item.                                                        |
+| `Patch`          | Update only the fields that are present in `data`, leaving the rest untouched.               |
+| `ChangeStatus`   | Move the item to another `status` (for example to publish it), optionally at a `dueTime`.    |
+| `Delete`         | Delete the item. Set `permanent: true` to delete it irreversibly.                            |
+| `Validate`       | Validate the item without changing it.                                                       |
+
+Each job accepts the following fields:
+
+| Field             | Type    | Description                                                                               |
+| ----------------- | ------- | ----------------------------------------------------------------------------------------- |
+| `type`            | string  | One of the update types above.                                                            |
+| `id`              | string  | The ID of the item to change. Optional for `Create`/`Upsert` (Squidex generates one).     |
+| `query`           | object  | An alternative to `id`: a query that selects the items to change (see [Querying](api.mdx)). |
+| `data`            | object  | The content data, partitioned by language, for `Upsert`, `Create`, `Update` and `Patch`.  |
+| `status`          | string  | The target status for `ChangeStatus` and `Upsert`.                                        |
+| `dueTime`         | string  | Optional ISO-8601 time to schedule a status change instead of applying it immediately.    |
+| `permanent`       | boolean | Delete the item permanently instead of soft-deleting it (for `Delete`).                   |
+| `expectedCount`   | number  | The number of items a `query` is expected to match; raise it to change more than one.      |
+| `expectedVersion` | number  | The version the item must have, for optimistic concurrency. Defaults to "any version".    |
+
+The request itself also accepts a few options:
+
+| Field                  | Type    | Description                                                                          |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `doNotScript`          | boolean | Skip schema scripts for faster inserts. Default: `true`.                              |
+| `doNotValidate`        | boolean | Skip validation for faster inserts. Default: `false`.                                 |
+| `enrichRequiredFields` | boolean | Also enrich required fields with their default values. Default: `false`.             |
+
+Example that upserts one item and publishes another:
+
+```bash
+curl -X POST \
+  https://cloud.squidex.io/api/content/{app}/{schema}/bulk \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jobs": [
+      {
+        "type": "Upsert",
+        "id": "1a8f...",
+        "data": { "title": { "iv": "Sustainable eating by FoodCo" } },
+        "status": "Published"
+      },
+      {
+        "type": "ChangeStatus",
+        "id": "2b9e...",
+        "status": "Published"
+      }
+    ]
+  }'
+```
+
+The response is an array with one result per job, each reporting the `contentId` and whether it
+succeeded, so you can map failures back to the job that caused them.
+
+:::info
+
+The same mechanism exists for assets at `POST /api/apps/{app}/assets/bulk`, with jobs for annotating,
+moving and deleting assets.
+
+:::
+
 ## Cloud CDN
 
 The Cloud version provides CDN endpoints for professional and business plans.
