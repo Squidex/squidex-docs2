@@ -1,0 +1,16 @@
+# Localhost and placeholder addresses used in examples.
+^https?://localhost
+^https?://127\.0\.0\.1
+^https?://your[_-]?domain\.com
+^https?://mydomain\.com
+^https?://\$\{.*\}
+
+# App-specific / generated or auth-gated endpoints that a crawler can't reach.
+^https?://cloud\.squidex\.io/api/content/
+^https?://cloud\.squidex\.io/scripts/
+^https?://cloud\.squidex\.io/.*-healthz
+^https?://cloud\.squidex\.io/readiness
+^https?://cloud\.squidex\.io/identity-server/
+
+# Example hosts referenced in configuration snippets.
+^https?://squidex\.my-company\.com
