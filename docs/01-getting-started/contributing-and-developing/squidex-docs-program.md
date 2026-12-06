@@ -18,13 +18,17 @@ Thank you for contributing to Squidex. We look forward to reading your articles!
 * Articles submitted to Squidex are not exclusive to Squidex Docs. You can republish your article elsewhere after submission.
 * After payment, the content becomes the property of Squidex. We may reuse the content as needed or rewrite it to improve readability.
 * Do not mention other providers that offer similar services to Squidex, except for feature comparisons.
+* Samples for a client integration should be avoided.
+* Samples must be in typescript, if really needed.
+* Samples should not contain specific technology, such as SqlLite or databases in general, because it is too specific.
 
 ### Payments and Rates
 
 * We base payments on the amount of original writing, **excluding code blocks**.
 * We may edit articles for clarity and the length may change significantly during the editing process.
 * We review your account for payment eligibility.
-* We pay using bank transfer.
+* We pay using paypal for payments.
+* We pay using bank transfer for payments above **$400** if requested.
 * These payment rates are guidelines; we evaluate each article individually.
 * If you want the highest payment for your article, we recommend these resources:
 
@@ -33,8 +37,8 @@ Thank you for contributing to Squidex. We look forward to reading your articles!
 New articles that are ready to publish **without editing by Squidex** are eligible for the highest payments.
 
 * New articles greater than 1,500 words are eligible for up to **$400**.
-* New articles between 750 and 1,500 words are eligible for up to **$200**.
-* New articles less than 750 words are eligible for up to **$100**.
+* New articles between 750 and 1,500 words are eligible for up to **$50**.
+* New articles less than 750 words are eligible for up to **$20**.
 
 ### Article Updates
 
