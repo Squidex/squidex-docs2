@@ -1,3 +1,6 @@
+---
+description: Instructions for installing Squidex on your own infrastructure.
+---
 
 # Installation Instructions
 

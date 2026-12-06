@@ -1,3 +1,6 @@
+---
+description: How to configure Squidex with appsettings files and environment variables.
+---
 
 # Configuration
 

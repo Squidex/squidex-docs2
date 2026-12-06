@@ -1,3 +1,6 @@
+---
+description: Install Squidex with Docker on Linux, Windows or macOS.
+---
 
 # Install with Docker
 

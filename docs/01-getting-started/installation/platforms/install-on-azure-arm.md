@@ -1,5 +1,5 @@
 ---
-Description: >-
+description: >-
   Learn how to quickly deploy Squidex (with MongoDB & Caddy) on Azure using
   Azure Container Instances Group.
 ---
