@@ -22,7 +22,8 @@ The liquid syntax is documented by Shopify at [the Liquid documentation](https:/
 
 ## Special Extensions
 
-Squidex provides special extensions.
+Squidex provides special extensions. The tags and filters below are Squidex-specific
+additions to the standard Liquid syntax and are not part of Liquid itself.
 
 ### Tags
 
@@ -33,7 +34,7 @@ Resolves a content by ID and saves the content as a variable.
 ```
 // Input
 
-   
+   {% reference 'ref', id %}
    Text: {{ ref.data.field1.iv }} {{ ref.data.field2.iv }} {{ ref.id }}
 
 // Output
