@@ -69,3 +69,15 @@ There are six steps to the article submission process. Please save a local copy 
 4. We perform an initial screening for spelling, formatting, grammar, plagiarism and topic suitability. This review may take several days. We will contact you through Github and ask for changes, if necessary.
 5. We perform a full technical review of articles that pass the initial screening. We test all the steps exactly as written. For the article to be accepted, it must pass this test without errors. Depending on the number of pending submissions, the process may take a few weeks.
 6. If we approve the article, we will send you a payment proposal.
+
+:::info Screenshots
+
+If your article needs screenshots, do not capture them by hand. The documentation uses a scripted,
+reproducible screenshot harness so images stay consistent and their annotations never drift.
+
+Always generate screenshots against a local Squidex running the **latest Docker version** — use the
+`docker-compose.yml` bundled in the `screenshots/` folder — and **never against Squidex Cloud**, which
+can run an older version and would give you outdated screenshots. See
+[Creating Screenshots](creating-screenshots.md) for the full workflow.
+
+:::

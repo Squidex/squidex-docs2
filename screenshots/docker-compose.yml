@@ -18,7 +18,7 @@ services:
       - mongo-data:/data/db
 
   squidex:
-    image: squidex/squidex:7
+    image: squidex/squidex:latest
     depends_on: [db]
     ports:
       - "5000:5000"

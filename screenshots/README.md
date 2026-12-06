@@ -53,21 +53,27 @@ use manual percentage coordinates instead — same component, `at="x% y%"`:
 
 ## Running
 
+> **Always capture against the latest Docker version, never the Cloud.** The Cloud can run a different
+> version with different features enabled, which produces inconsistent, quickly-outdated images. The
+> bundled `docker-compose.yml` pins `squidex/squidex:latest` and serves Squidex at
+> `http://localhost:5000` (the harness default `BASE__URL`).
+
 ```bash
 cd screenshots
+docker compose pull             # get the newest squidex/squidex:latest image
+docker compose up -d            # start Squidex at http://localhost:5000 (wait for /healthz = 200)
+
 npm install
 npm run setup-browsers          # one-time: install the Chromium build Playwright uses
 
-# Point at a Squidex instance and provide a login that already exists there:
-BASE__URL=https://localhost:5001 \
+# Provide a login that exists on your local instance:
 E2E_USER=you@example.com \
 E2E_PASSWORD=... \
 npm run capture
 ```
 
 Credentials are read as Playwright options (`userEmail` / `userPassword`) via env vars; never commit
-them. Against Squidex Cloud, use `BASE__URL=https://cloud.squidex.io` and an account that owns the
-`docs-screens` app.
+them.
 
 Output: regenerated `*.png` and `*.anchors.json` under `static/images/...`. Review the visual diff,
 then commit.

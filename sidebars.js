@@ -203,6 +203,11 @@ const sidebars = {
             },
             {
               "type": "doc",
+              "id": "01-getting-started/contributing-and-developing/creating-screenshots",
+              "label": "Creating Screenshots"
+            },
+            {
+              "type": "doc",
               "id": "01-getting-started/contributing-and-developing/squidex-docs-program",
               "label": "Squidex Docs Program"
             }
