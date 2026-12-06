@@ -1,0 +1,47 @@
+# Local Squidex for generating documentation screenshots.
+#
+# Derived from squidex/squidex -> tools/TestSuite/docker-compose(-base).yml, reduced to a single
+# node against MongoDB and pinned to a published image, so `docker compose up -d` gives you a working
+# instance with no source build. The data volume persists the seeded `docs-screens` app between runs.
+#
+#   docker compose up -d           # start Squidex at http://localhost:5000
+#   # (wait until http://localhost:5000/healthz returns 200)
+#   npm run capture                # the harness defaults to BASE__URL=http://localhost:5000
+#   docker compose down            # stop (add -v to also wipe the seeded data)
+#
+# Admin login (matches the harness defaults): hello@squidex.io / 1q2w3e$R
+services:
+  db:
+    image: mongo:7
+    networks: [sqx]
+    volumes:
+      - mongo-data:/data/db
+
+  squidex:
+    image: squidex/squidex:7
+    depends_on: [db]
+    ports:
+      - "5000:5000"
+    networks: [sqx]
+    environment:
+      - ASPNETCORE_URLS=http://+:5000
+      - URLS__BASEURL=http://localhost:5000
+      - URLS__ENFORCEHTTPS=false
+      # Both the event store and the content store must be configured, otherwise startup fails.
+      - EVENTSTORE__TYPE=MongoDb
+      - EVENTSTORE__MONGODB__CONFIGURATION=mongodb://db
+      - STORE__TYPE=MongoDb
+      - STORE__MONGODB__CONFIGURATION=mongodb://db
+      # Seed a known admin so the harness can log in non-interactively ($$ escapes $ for compose).
+      - IDENTITY__ADMINEMAIL=hello@squidex.io
+      - IDENTITY__ADMINPASSWORD=1q2w3e$$R
+      - CLUSTERING__RANDOMNAME=true
+      # Cleaner screenshots: no onboarding wizard, no news banner.
+      - UI__HIDEONBOARDING=true
+      - UI__HIDENEWS=true
+
+networks:
+  sqx:
+
+volumes:
+  mongo-data:

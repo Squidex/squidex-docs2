@@ -299,6 +299,11 @@ const sidebars = {
                   "type": "doc",
                   "id": "02-documentation/concepts/content/scheduled-publishing",
                   "label": "Scheduled Publishing"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/concepts/content/export",
+                  "label": "Exporting Content"
                 }
               ]
             },

@@ -44,11 +44,12 @@
   z-index: 2;
 }
 
-/* Optional highlight rectangle around the anchored element. */
+/* Optional highlight rectangle around the anchored element. It highlights with a red
+   outline and a soft glow - it must NOT dim the rest of the screenshot. */
 .box {
   position: absolute;
   border: 2px solid #f5402c;
   border-radius: 4px;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 3px rgba(245, 64, 44, 0.2);
   z-index: 1;
 }

@@ -82,11 +82,39 @@ export const shots: Shot[] = [
         mask: page => [page.locator('sqx-content-list-field small')],
         anchors: {
             newContent: 'button:has-text("New")',
+            export: 'button[aria-label="Export contents"]',
         },
     },
     {
         name: 'content/new-content',
         url: 'content/docs-schema/new',
+    },
+
+    // --- Content export (#9) -----------------------------------------------------------------
+    {
+        name: 'content/export-dialog',
+        url: 'content/docs-schema',
+        prepare: async page => {
+            await page.getByRole('button', { name: 'Export contents' }).click();
+            await page.locator('#exportFormatCsv').waitFor({ state: 'visible' });
+        },
+        clip: '.modal-content',
+        // Anchor to the real controls; the capture tool places each badge in the nearest empty space
+        // around them (clear of labels and of each other), so tight anchors are fine.
+        anchors: {
+            format: '#exportFormatCsv',
+            unpublished: '#exportUnpublished',
+            fields: '#exportFields',
+            start: 'sqx-contents-export-dialog button.btn-primary',
+        },
+    },
+    {
+        name: 'content/export-jobs',
+        url: 'settings/jobs',
+        anchors: {
+            status: 'sqx-job sqx-status-icon',
+            download: 'sqx-job a[aria-label="Download"]',
+        },
     },
 
     // --- Assets ------------------------------------------------------------------------------

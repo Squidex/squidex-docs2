@@ -1,0 +1,80 @@
+---
+description: Export content items from a schema to CSV or JSON as a background job.
+---
+
+import { Annotated, Callout } from '@site/src/components/Annotated';
+import contentList from '@site/static/images/content/content-list.anchors.json';
+import exportDialog from '@site/static/images/content/export-dialog.anchors.json';
+import exportJobs from '@site/static/images/content/export-jobs.anchors.json';
+
+# Exporting Content
+
+You can export all content items of a schema to a **CSV** or **JSON** file. The export runs as a
+**background job**, so it does not block the UI and also works for schemas with a large number of
+items. When the job has finished, you download the file from the **Jobs & Backups** page.
+
+:::info
+
+Exporting is available from Squidex 7.24. For programmatic exports, see the
+[Export endpoint](../../developer-guides/api-overview/README.md#exporting-content) in the API docs.
+
+:::
+
+## 1. Open the export dialog
+
+Open the **Content** section and select your schema, then click the **Export** button (1) in the
+toolbar above the content list.
+
+<Annotated src="/images/content/content-list.png" anchors={contentList}>
+  <Callout n="1" anchor="export" box>**Export**</Callout>
+</Annotated>
+
+## 2. Configure the export
+
+The export dialog has the following options:
+
+1. **Format** — export as CSV or JSON.
+2. **Export unpublished versions** — export the latest version of every item instead of only the
+   published one.
+3. **Fields** — choose which columns and fields to export; see [Choosing the fields](#choosing-the-fields)
+   below.
+4. **Start Export** — queue the export job.
+
+<Annotated src="/images/content/export-dialog.png" anchors={exportDialog}>
+  <Callout n="1" anchor="format">**Format**</Callout>
+  <Callout n="2" anchor="unpublished">**Export unpublished versions**</Callout>
+  <Callout n="3" anchor="fields" box>**Fields**</Callout>
+  <Callout n="4" anchor="start" box>**Start Export**</Callout>
+</Annotated>
+
+### Choosing the fields
+
+The **Fields** input accepts a comma-separated list of paths. Leave it empty to export one column per
+field and language.
+
+* Each entry is either a `path` or `Name=path`, where `Name` becomes the column header.
+* Field values use the path `data.<field>.<language>`. Use `iv` for fields that are not localized,
+  for example `data.title.iv`.
+* Nested values append a property or an array index, for example `data.tags.iv.0`.
+* In addition to field data you can export metadata paths such as `id`, `created`, `createdBy`,
+  `lastModified`, `lastModifiedBy`, `status`, `newStatus` and `version`.
+
+For example, `id, Title=data.title.iv, status` produces three columns: the item id, the invariant
+title (under the header *Title*), and the status.
+
+## 3. Download the result
+
+The export is queued as a job. Open **Settings → Jobs & Backups** to watch its progress: the **Status**
+icon (1) turns green when the export has completed, and the **Download** button (2) then saves the file.
+
+<Annotated src="/images/content/export-jobs.png" anchors={exportJobs}>
+  <Callout n="1" anchor="status">**Status**</Callout>
+  <Callout n="2" anchor="download" box>**Download**</Callout>
+</Annotated>
+
+:::tip
+
+Export jobs are kept with the app's other jobs and backups. Delete old exports from the same page to
+remove their files.
+
+:::

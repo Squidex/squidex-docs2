@@ -13,16 +13,20 @@
  *         <Callout n="2" anchor="addStep" box>Add an action</Callout>
  *       </Annotated>
  *
- *     Positions regenerate with the image, so they never drift.
+ *     Positions regenerate with the image, so they never drift. The badge position itself is also
+ *     chosen at capture time (see screenshots/lib/annotate.ts): the capture tool has the live DOM,
+ *     so it places each badge in empty space, clear of the element, the other badges and the page's
+ *     own labels. This component just renders the stored badge point - it does no layout.
  *
  *  2. Manual coordinates (external console screenshots - Azure, GCP, ... - which have no DOM to
- *     measure). Give a percentage position directly:
+ *     measure). Give a percentage position directly; the badge is centred on that point:
  *
  *       <Annotated src="/images/azure/create-web-app.png">
  *         <Callout n="1" at="24% 61%">Choose the Docker option</Callout>
  *       </Annotated>
  *
- * The callout TEXT stays in Markdown either way, so it is searchable and translatable.
+ * Pass `box` to outline the element (handy for inputs). The callout TEXT stays in Markdown either
+ * way, so it is searchable and translatable.
  */
 import React, { createContext, useContext } from 'react';
 import styles from './styles.module.css';
@@ -54,14 +58,24 @@ function resolve(anchors, { anchor, at, x, y }) {
             }
             return null;
         }
-        return { xPct: a.xPct, yPct: a.yPct, wPct: a.wPct, hPct: a.hPct };
+        return {
+            xPct: a.xPct,
+            yPct: a.yPct,
+            wPct: a.wPct,
+            hPct: a.hPct,
+            // The capture tool stores where the badge should sit; fall back to the element centre
+            // for older sidecars that predate badge placement.
+            badge: a.badge || { xPct: a.xPct, yPct: a.yPct },
+        };
     }
     if (at) {
         const [ax, ay] = at.split(/\s+/).map(s => parseFloat(s));
-        return { xPct: ax, yPct: ay };
+        return { xPct: ax, yPct: ay, badge: { xPct: ax, yPct: ay } };
     }
     if (x != null && y != null) {
-        return { xPct: parseFloat(x), yPct: parseFloat(y) };
+        const px = parseFloat(x);
+        const py = parseFloat(y);
+        return { xPct: px, yPct: py, badge: { xPct: px, yPct: py } };
     }
     return null;
 }
@@ -94,7 +108,7 @@ export function Callout({ anchor, at, x, y, n, box = false, children }) {
         <span
             key="badge"
             className={styles.badge}
-            style={{ left: `${pos.xPct}%`, top: `${pos.yPct}%` }}
+            style={{ left: `${pos.badge.xPct}%`, top: `${pos.badge.yPct}%` }}
             title={typeof children === 'string' ? children : undefined}
         >
             {n}

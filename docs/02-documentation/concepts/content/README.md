@@ -43,3 +43,4 @@ When complete, click **Save** (3) if you don't want to publish immediately or, c
 
 * Clone
 * Delete
+* [Export to CSV or JSON](export.mdx)

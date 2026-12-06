@@ -111,6 +111,35 @@ For Squidex Cloud, the generated documentation can be found at:
 
 ![General API](/images/squidex/general-api.png)
 
+## Exporting content
+
+You can export all content items of a schema to a **CSV** or **JSON** file. The export runs as a
+background job; the equivalent UI is described in [Exporting Content](../../concepts/content/export.mdx).
+
+Start an export with:
+
+`POST /api/apps/{app}/schemas/{schema}/contents/export`
+
+| Field         | Type    | Description                                                                      |
+| ------------- | ------- | ------------------------------------------------------------------------------- |
+| `format`      | string  | `Csv` or `Json`.                                                                |
+| `unpublished` | boolean | Export the latest version of each item instead of only the published version.    |
+| `fields`      | string  | Optional, comma-separated list of columns, e.g. `id, Title=data.title.iv`.        |
+
+Example:
+
+```bash
+curl -X POST \
+  https://cloud.squidex.io/api/apps/{app}/schemas/{schema}/contents/export \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json" \
+  -d '{ "format": "Csv", "unpublished": false, "fields": "id, Title=data.title.iv" }'
+```
+
+The endpoint returns `204 No Content` and queues a background job. Poll the jobs of the app with
+`GET /api/apps/{app}/jobs`; each finished export job exposes a `download` link under `_links` that
+serves the generated file.
+
 ## Cloud CDN
 
 The Cloud version provides CDN endpoints for professional and business plans.

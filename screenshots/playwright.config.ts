@@ -30,7 +30,7 @@ export default defineConfig({
     workers: 1,
     reporter: process.env.CI ? 'list' : 'html',
     use: {
-        baseURL: process.env.BASE__URL || 'https://localhost:5001',
+        baseURL: process.env.BASE__URL || 'http://localhost:5000',
         ignoreHTTPSErrors: true,
         trace: 'off',
         screenshot: 'off',

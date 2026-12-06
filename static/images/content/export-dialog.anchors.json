@@ -1,0 +1,42 @@
+{
+  "format": {
+    "xPct": 4.5,
+    "yPct": 22.39,
+    "wPct": 2,
+    "hPct": 2.15,
+    "badge": {
+      "xPct": 7.38,
+      "yPct": 25.49
+    }
+  },
+  "unpublished": {
+    "xPct": 4.5,
+    "yPct": 28.85,
+    "wPct": 2,
+    "hPct": 2.15,
+    "badge": {
+      "xPct": 1.63,
+      "yPct": 25.75
+    }
+  },
+  "fields": {
+    "xPct": 50,
+    "yPct": 42.91,
+    "wPct": 93,
+    "hPct": 5.11,
+    "badge": {
+      "xPct": 98.38,
+      "yPct": 38.34
+    }
+  },
+  "start": {
+    "xPct": 89.74,
+    "yPct": 94.22,
+    "wPct": 13.52,
+    "hPct": 5.11,
+    "badge": {
+      "xPct": 81.11,
+      "yPct": 89.65
+    }
+  }
+}

@@ -49,7 +49,7 @@ Priority legend: 🔴 wrong/misleading today · 🟠 major feature undocumented 
    SQL Server; v7.21.0 added FerretDB (and CosmosDB/DocumentDB). Document supported stores and config in
    `installation/configuration.md`.
 
-9. **Content export to CSV/JSON.** v7.24.0 added background export jobs
+9. ✅ **Content export to CSV/JSON.** v7.24.0 added background export jobs
    (`POST apps/{app}/schemas/{schema}/contents/export`) and an export dialog. Document it in the content
    and API sections.
 
