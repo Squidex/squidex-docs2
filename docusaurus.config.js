@@ -29,9 +29,10 @@ const config = {
   projectName: 'squidex-docs2',
   trailingSlash: false,
 
-  // Surface broken internal links loudly so the migration can be verified.
-  onBrokenLinks: 'warn',
-  onBrokenAnchors: 'warn',
+  // The migration is verified and the build is clean, so fail the build on any
+  // broken internal link or anchor to prevent regressions.
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   markdown: {
     // .md -> CommonMark (tolerant of stray `<`/`{` from the GitBook source),
