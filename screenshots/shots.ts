@@ -12,13 +12,17 @@
  * `url`: relative to the seeded app (`/app/<appName>/<url>`), unless it starts with '/'.
  */
 import { Page } from '@playwright/test';
+import type { Pad } from './lib/annotate';
 
 export type Shot = {
     name: string;
     url: string;
     prepare?: (page: Page) => Promise<void>;
     anchors?: Record<string, string>;
+    // Crop to a single DOM element (dialog, card, row, panel) instead of the whole page.
     clip?: string;
+    // Breathing room (px) around the clipped element; number for all sides, or per-side.
+    pad?: Pad;
     fullPage?: boolean;
     mask?: (page: Page) => ReturnType<Page['locator']>[];
 };
@@ -61,6 +65,7 @@ export const shots: Shot[] = [
             await page.getByTestId('dialog').waitFor();
         },
         clip: '[data-testid="dialog"]',
+        pad: 16, // a little breathing room around the dialog
     },
 
     // --- Fields / editors --------------------------------------------------------------------

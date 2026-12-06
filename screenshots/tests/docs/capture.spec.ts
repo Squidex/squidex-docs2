@@ -29,6 +29,7 @@ for (const shot of shots) {
             outDir: STATIC_IMAGES,
             anchors: shot.anchors,
             clip: shot.clip,
+            pad: shot.pad,
             fullPage: shot.fullPage,
             mask: shot.mask?.(page),
         });

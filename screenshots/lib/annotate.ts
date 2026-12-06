@@ -24,6 +24,9 @@ export type Anchor = {
     hPct: number;
 };
 
+// Extra space to keep around a clipped element, so the crop is not cut flush to the edge.
+export type Pad = number | { top?: number; right?: number; bottom?: number; left?: number };
+
 export type CaptureOptions = {
     // Output name under static/images, without extension, e.g. 'schemas/create-schema-dialog'.
     name: string;
@@ -33,6 +36,8 @@ export type CaptureOptions = {
     anchors?: AnchorMap;
     // Capture only this element instead of the full page (tighter, more stable framing).
     clip?: string;
+    // Padding (px) to add around the clipped element. Needs `clip`.
+    pad?: Pad;
     // Full scrollable page (default true unless `clip` is set).
     fullPage?: boolean;
     // Dynamic regions to blur out so they do not cause noise between runs.
@@ -40,6 +45,11 @@ export type CaptureOptions = {
 };
 
 type Box = { x: number; y: number; width: number; height: number };
+
+function normalizePad(pad: Pad = 0) {
+    if (typeof pad === 'number') return { top: pad, right: pad, bottom: pad, left: pad };
+    return { top: pad.top ?? 0, right: pad.right ?? 0, bottom: pad.bottom ?? 0, left: pad.left ?? 0 };
+}
 
 // getBoundingClientRect() is viewport-relative; convert to document coordinates.
 async function documentBox(page: Page, locator: Locator): Promise<Box> {
@@ -54,7 +64,7 @@ async function documentBox(page: Page, locator: Locator): Promise<Box> {
 }
 
 export async function captureWithAnchors(page: Page, options: CaptureOptions) {
-    const { name, outDir, anchors = {}, clip, mask = [] } = options;
+    const { name, outDir, anchors = {}, clip, pad, mask = [] } = options;
     const fullPage = options.fullPage ?? !clip;
 
     const pngPath = path.join(outDir, `${name}.png`);
@@ -63,7 +73,25 @@ export async function captureWithAnchors(page: Page, options: CaptureOptions) {
 
     // Work out the region that will actually be captured, in document coordinates.
     let region: Box;
-    if (clip) {
+    if (clip && pad) {
+        // Element plus padding: capture a clip rectangle around the element, clamped to the viewport.
+        const loc = page.locator(clip).first();
+        await loc.scrollIntoViewIfNeeded().catch(() => {});
+        const b = await loc.boundingBox();
+        if (!b) throw new Error(`Clip element not visible: ${clip}`);
+        const p = normalizePad(pad);
+        const vp = page.viewportSize()!;
+        const x = Math.max(0, b.x - p.left);
+        const y = Math.max(0, b.y - p.top);
+        const rect = {
+            x, y,
+            width: Math.min(vp.width, b.x + b.width + p.right) - x,
+            height: Math.min(vp.height, b.y + b.height + p.bottom) - y,
+        };
+        await page.screenshot({ path: pngPath, clip: rect, animations: 'disabled', caret: 'hide', mask });
+        const scroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
+        region = { x: rect.x + scroll.x, y: rect.y + scroll.y, width: rect.width, height: rect.height };
+    } else if (clip) {
         region = await documentBox(page, page.locator(clip));
         await page.locator(clip).first().screenshot({
             path: pngPath,
