@@ -282,7 +282,7 @@ During this step, we will add the configuration values to the Web App and restar
 
 :::info
 
-**IMPORTANT:** It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.
+It may take a few minutes before Squidex welcome page loads due to background configurations and setup processes by Azure.
 
 If the restart in Step 5 above does not work, stop and start the Web App.
 

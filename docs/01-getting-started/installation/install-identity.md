@@ -10,9 +10,9 @@ The Squidex Identity server is based on the Squidex Headless CMS. It implements 
 
 > [Squidex Identity on GitHub](https://github.com/Squidex/squidex-identity)
 
-:::info
+:::warning
 
-WARNING: Squidex Identity is no longer maintained.
+Squidex Identity is no longer maintained.
 
 :::
 
