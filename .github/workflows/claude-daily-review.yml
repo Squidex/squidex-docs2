@@ -1,0 +1,128 @@
+name: Claude daily review
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "Force focus area (content/structure), empty = alternate"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: claude-daily-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Pick focus area
+        id: focus
+        env:
+          INPUT_AREA: ${{ github.event.inputs.area }}
+        run: |
+          area="$INPUT_AREA"
+          if [ -z "$area" ]; then
+            # Alternate by day of the year, 10# avoids octal parsing of days like 008.
+            if [ $(( 10#$(date +%j) % 2 )) -eq 0 ]; then area=content; else area=structure; fi
+          fi
+          if [ "$area" != "content" ] && [ "$area" != "structure" ]; then
+            echo "Invalid area: $area"
+            exit 1
+          fi
+          echo "area=$area" >> "$GITHUB_OUTPUT"
+          echo "Focus: $area"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Find and fix the worst problem
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          settings: .github/claude/settings-daily-review.json
+          prompt: |
+            You are doing a daily automated review of this repository: the Squidex
+            documentation, built with Docusaurus and hosted at https://docs.squidex.io.
+            Today's focus area is: ${{ steps.focus.outputs.area }}
+            - content   = the writing inside `docs/`: accuracy, clarity, outdated or
+              incorrect information, typos and grammar, broken links and anchors,
+              inconsistent terminology, code samples that no longer match the product.
+            - structure = how the docs fit together: sidebar entries in `sidebars.js`,
+              redirects and config in `docusaurus.config.js`, page front matter,
+              `.md` vs `.mdx` usage, duplicated or misplaced pages, navigation gaps.
+            Only look at and change files relevant to today's focus area.
+
+            Follow CLAUDE.md. In particular:
+            - `05-integrated/` is in-app help loaded from a hard-coded raw-GitHub path;
+              those files must stay at `05-integrated/` and are not part of the docs
+              site. Do not move or rename them.
+            - Numeric folder prefixes in `docs/` (`01-`, `02-`, ...) are intentional and
+              stay in the URLs. Do not strip or renumber them.
+            - Never hand-place, edit or fabricate a screenshot image.
+
+            1. Run `gh pr list --label claude-daily --state all --limit 30` and do not
+               repeat a problem that was already reported.
+            2. Find the single most severe problem in the focus area. Prefer real,
+               reader-facing issues (wrong instructions, dead links, broken builds,
+               confusing explanations) over cosmetic nitpicks.
+            3. Fix it in the working tree, following CLAUDE.md. The total diff
+               (added + removed lines) MUST stay under 400 lines. If the fix would be
+               bigger, make the smallest safe partial fix and describe the rest.
+            4. Verify the fix: run `npm run build` and make sure it completes with no
+               broken links or anchors. Do not introduce any new warnings.
+            5. Write the PR description to ${{ runner.temp }}/pr-body.md: first line is
+               the PR title, then the affected pages, an explanation of the problem,
+               what the fix does, and how you verified it. The title is a plain summary:
+               no prefix like "[content]" or "[structure]", no issue or PR numbers like
+               "#123" and no Co-authored-by or other attribution.
+
+            Do NOT commit, push or create the PR yourself.
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --max-turns 60
+
+      - name: Enforce size limit and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AREA: ${{ steps.focus.outputs.area }}
+        run: |
+          git add -A
+          lines=$(git diff --cached --numstat | awk '{s+=$1+$2} END {print s+0}')
+          echo "Changed lines: $lines"
+          if [ "$lines" -eq 0 ]; then echo "No changes."; exit 0; fi
+          if [ "$lines" -gt 400 ]; then echo "Diff too large ($lines > 400)"; exit 1; fi
+          if [ ! -s "$RUNNER_TEMP/pr-body.md" ]; then echo "PR description missing."; exit 1; fi
+
+          branch="claude/daily-$AREA-$(date +%Y-%m-%d)"
+          # Remove area prefixes like "[content]" and issue references like "#123", in case the prompt was not followed.
+          title=$(head -n 1 "$RUNNER_TEMP/pr-body.md" | sed -E 's/^\s*\[[^]]*\]\s*//; s/\s*\(?#[0-9]+\)?//g')
+          tail -n +2 "$RUNNER_TEMP/pr-body.md" > "$RUNNER_TEMP/body.md"
+
+          git config user.name "claude[bot]"
+          git config user.email "claude[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "$title"
+          git push origin "$branch"
+
+          gh label create claude-daily --color 7057ff --force
+          gh label create "$AREA" --color 0e8a16 --force
+          gh pr create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label claude-daily --label "$AREA" --base master
