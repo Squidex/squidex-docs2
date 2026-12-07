@@ -100,6 +100,8 @@ const config = {
           // Pages that were renamed/moved since the forum links were posted.
           {from: '/01-getting-started/installation/install-windows-iis', to: '/01-getting-started/installation/platforms/install-on-iis'},
           {from: '/02-documentation/user-guides/how-to-manage-your-team-in-squidex', to: '/02-documentation/concepts/teams'},
+          // Outdated duplicate of the Docker platform guide, removed in favour of it.
+          {from: '/01-getting-started/installation/install-docker', to: '/01-getting-started/installation/platforms/install-on-docker'},
         ],
         // Two broken-link patterns show up throughout the forum (and anywhere GitBook
         // URLs were copied), so handle them site-wide rather than one URL at a time:
