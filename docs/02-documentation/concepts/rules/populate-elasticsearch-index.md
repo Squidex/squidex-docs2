@@ -4,13 +4,15 @@ description: This Page Shows How To Populate an Elasticsearch Index using Rules
 
 # Populate Elasticsearch Index
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 If you are new to _Rules_, we highly recommend reading the following document before continuing:
 
-[rules.md](../rules.md)
+[Rules](../rules.md)
 
 The steps provided here are applicable to both self-hosted installations and Squidex Cloud.
 

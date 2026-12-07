@@ -4,9 +4,11 @@ description: Write Advanced Workflows with Scripting
 
 # Custom Workflows
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 :::info
 
@@ -14,7 +16,7 @@ Custom workflows were implemented in 2019 and is mainly for older versions of Sq
 
 If you are up-to-date with your Squidex version, simply use the newer _Workflows_ feature. For more information visit the documentation for _Workflows_ linked below:
 
-[workflows.md](../concepts/workflows.md "mention")
+[Workflows](../concepts/workflows.md)
 
 :::
 

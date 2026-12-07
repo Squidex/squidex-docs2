@@ -4,9 +4,11 @@ description: Rules are Used to Automate Workflows by Reacting to Events
 
 # Rules
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 :::info Rules are now flows
 
@@ -342,3 +344,77 @@ ToBase64String(Sha256(RequestBody + Secret))
 ```
 
 Do **not expose** the secret to the public, always keep it private.
+
+### Verifying the Signature
+
+To confirm a request really came from Squidex, recompute the signature on your side from the **raw**
+request body (before any JSON parsing — parsing and re-serializing can change bytes and break the
+check) and the shared secret, then compare it against the `X-Signature` header.
+
+Node.js (Express):
+
+```javascript
+import crypto from "crypto";
+import express from "express";
+
+const SECRET = process.env.SQUIDEX_WEBHOOK_SECRET;
+const app = express();
+
+// Capture the raw body so the signature is computed over the exact bytes received.
+app.use(express.raw({ type: "application/json" }));
+
+app.post("/squidex-webhook", (req, res) => {
+    const body = req.body.toString("utf8");
+    const expected = crypto
+        .createHash("sha256")
+        .update(body + SECRET)
+        .digest("base64");
+
+    const received = req.headers["x-signature"];
+
+    // Constant-time comparison to avoid timing attacks.
+    const ok =
+        received &&
+        crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected));
+
+    if (!ok) {
+        return res.sendStatus(401);
+    }
+
+    const event = JSON.parse(body);
+    // ... handle the event ...
+    res.sendStatus(200);
+});
+```
+
+ASP.NET Core (C#):
+
+```csharp
+using System.Security.Cryptography;
+using System.Text;
+
+static bool IsValid(string rawBody, string? signature, string secret)
+{
+    var hash = SHA256.HashData(Encoding.UTF8.GetBytes(rawBody + secret));
+    var expected = Convert.ToBase64String(hash);
+
+    return signature is not null &&
+        CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(expected),
+            Encoding.UTF8.GetBytes(signature));
+}
+```
+
+### Consumer Best Practices
+
+The endpoint you expose is called by Squidex for every matching event, so build it to be robust:
+
+* **Respond quickly with a `2xx`.** Acknowledge the request as soon as you have stored or queued it,
+  and do the real work asynchronously. A slow endpoint is treated as a failure and
+  [retried](#4-execution).
+* **Be idempotent.** Because failed steps are retried, the same event can arrive more than once. Use
+  the content `id` together with the `version` from the payload to detect and skip duplicates.
+* **Expect retries, not ordering.** Retries happen after increasing delays and events may arrive out
+  of order; do not assume a strict sequence. Compare the `version` to ignore stale events.
+* **Return the right status.** A `2xx` marks the delivery as handled; any other response is counted as
+  a failure and the step is retried until it exhausts its attempts.

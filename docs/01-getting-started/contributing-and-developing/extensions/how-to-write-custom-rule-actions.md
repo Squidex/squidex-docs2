@@ -12,7 +12,7 @@ We will use the `WebhookAction` as an example to show you the basic principles.
 
 To get started with your first rule action you might want to gain an understanding about the rule system first. Please read the following document before you continue:
 
-[rules.md](../../../02-documentation/concepts/rules.md)
+[Rules](../../../02-documentation/concepts/rules.md)
 
 ## Step 2. Define Your Action Class
 

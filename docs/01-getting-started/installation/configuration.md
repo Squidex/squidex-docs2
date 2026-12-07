@@ -170,6 +170,47 @@ ASSETSTORE__AMAZONS3__SECRETKEY=...
 
 Read the comments in `appsettings.json` for the full set of options for each provider.
 
+## Securing a Production Installation
+
+The defaults are tuned for a quick local start, not for a public deployment. Before you expose Squidex
+to the internet, review the following.
+
+### Set the Correct Base URL and Enforce HTTPS
+
+Squidex uses the base URL to build links and redirects, so it must match your real public address —
+especially behind a reverse proxy or load balancer that hides the original host.
+
+* `URLS__BASEURL` — your public URL, for example `https://cms.example.com`.
+* `URLS__ENFORCEHTTPS=true` — permanently redirect HTTP to HTTPS.
+* `URLS__BASEPATH` — set this if Squidex runs under a sub-path of your domain (reverse-proxy sub-folder).
+
+Terminate TLS at a reverse proxy (nginx, Traefik, a cloud load balancer) in front of Squidex and only
+expose that proxy to the internet.
+
+### Lock Down the Admin User
+
+* Set `IDENTITY__ADMINEMAIL` and `IDENTITY__ADMINPASSWORD` to create the initial administrator. The
+  password must contain a lowercase and uppercase letter, a number and a special character.
+* After the first start, set `IDENTITY__ADMINRECREATE=false` so the admin is not recreated from the
+  environment on every restart, and remove the password from the environment where practical.
+
+### Choose How Users Sign In
+
+By default anyone can create an account with email and password. To require your own identity provider
+instead, configure an [external identity provider](external-identity-providers/README.md) and set
+`IDENTITY__ALLOWPASSWORDAUTH=false` to disable local accounts, leaving only the configured SSO options.
+
+### Keep Secrets and Logs Clean
+
+* Supply the client IDs, secrets and database credentials through environment variables or a secrets
+  manager — never commit them. Rotate them if they may have leaked.
+* Set `IDENTITY__SHOWPII=false` in production so personally identifiable information is not written to
+  the logs. (It may be turned on temporarily when [diagnosing a login issue](troubleshooting-and-support/README.md#search-in-logs).)
+
+### Back Up Your Data
+
+Have a tested backup in place before going live — see [Backups](../../02-documentation/concepts/backups.md#choosing-a-backup-strategy).
+
 ## Troubleshooting
 
 Please check the logs to see detailed error messages.

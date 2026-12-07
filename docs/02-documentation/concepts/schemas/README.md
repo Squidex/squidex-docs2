@@ -4,15 +4,25 @@ description: Schemas Define the Structure of Your Content.
 
 # Schemas
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## Introduction
 
 Schemas define the structure of your content. Creating one or more schemas to organize your content is usually the first step after creating an App.
 
 There can be more than 1 schema in an App.
+
+:::tip
+
+This page describes every field *type*. For guidance on how to structure content that relates to
+other content — references vs. components vs. arrays, one-to-many and many-to-many, singletons and
+hierarchies — see [Modelling Relationships](modelling-relationships.md).
+
+:::
 
 To create a schema click **+** (1) button under Schemas, give it a **Name** (2) and select the **Type** (3). Click **Create** (4).
 

@@ -6,9 +6,11 @@ description: >-
 
 # Subscriptions
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 In Squidex Cloud (i.e. cloud.squidex.io) each App has a subscription and each subscription has a quota, which is a defined number of the following:
 
@@ -23,6 +25,16 @@ Subscriptions can be managed in one of two ways:
 * **Per Team:** The subscription applies to all Apps belonging to the team. All team _contributors_ own the subscription and can make changes. The included resources are shared between all the team's Apps.
 
 ## Frequently Asked Questions
+
+### Is Squidex Cloud or Self-Hosting Cheaper?
+
+It depends on how you value your time. [Self-hosting](../../01-getting-started/installation/) has no
+licence fee, but you pay for the servers and the database and, more importantly, for the time spent on
+installation, monitoring, upgrades and troubleshooting. Squidex Cloud removes all of that operational
+work for the subscription price. For most teams the Cloud is cheaper once the time for maintenance is
+taken into account; self-hosting tends to win only when you already run the required infrastructure or
+have strict data-residency requirements. See the plans and quotas above to compare against your
+expected API usage.
 
 ### How Can I Subscribe to a Paid Plan for an App?
 

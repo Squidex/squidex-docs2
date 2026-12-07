@@ -42,7 +42,7 @@ Squidex provides a set of general helper functions for scripting and rule format
 
 A value list can be found in the documentation concerning scripting helper methods here:
 
-[scripting-helper-methods.md](../scripting/scripting-helper-methods.md)
+[Scripting Helper Methods](../scripting/scripting-helper-methods.md)
 
 Additionally, there are also methods which are only available for rule formatting.
 

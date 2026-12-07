@@ -184,4 +184,4 @@ To fetch the referenced content items or assets the user interfaces makes an API
 
 For other issues, it is likely that you have a configuration problem not related to hosting under IIS. Checkout the following documentation:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)

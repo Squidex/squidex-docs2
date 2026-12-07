@@ -38,9 +38,9 @@ dotnet add package Squidex.ClientLibrary.ServiceExtensions
 
 As described above, the SDK has been improved with version 15. Therefore, it is best to read one of the following pages, depending on the installed version of the package.
 
-[version-v15-and-later.md](version-v15-and-later.md)
+[Version v15 (and Later)](version-v15-and-later.md)
 
-[version-v14-and-earlier.md](version-v14-and-earlier.md)
+[Version v14 (and Earlier)](version-v14-and-earlier.md)
 
 ### Getting the Code from the Management UI
 

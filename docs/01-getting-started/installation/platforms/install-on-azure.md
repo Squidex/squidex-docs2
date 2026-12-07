@@ -306,4 +306,4 @@ You can then use the _Log stream_ to view all log entries
 
 For other issues, it is likely that you have a configuration problem not related to hosting under Azure. Checkout the following documentation:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)

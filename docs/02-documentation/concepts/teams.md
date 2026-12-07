@@ -6,9 +6,11 @@ description: >-
 
 # Teams
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 Teams are primarily beneficial for the Squidex Cloud where an organization has multiple Apps and wishes to share the subscription.
 

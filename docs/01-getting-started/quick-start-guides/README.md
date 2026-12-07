@@ -4,10 +4,32 @@ description: Learn How to Quickly Get Started With Squidex
 
 # Quick Start Guides
 
-If you would like to quickly get started with Squidex, we have a few useful articles that can help you. These articles consist of some sample codes for use cases such as how to create a blog.  They also include  Squidex Cloud in the instructions, but if you prefer, you can replace Squidex Cloud with your own hosted version.
+These guides are the fastest way to see Squidex working with your framework of choice. Each one builds
+the same small example — a **blog** — so you can pick the guide for your stack and have content flowing
+into a running front end in a few minutes.
 
-[vue.js-blog-with-squidex.md](vue.js-blog-with-squidex.md)
+**Who these are for:** front-end and full-stack developers who want a concrete, copy-along starting
+point. If you prefer a deeper, decision-by-decision build, see the [Tutorials](../../02-documentation/developer-guides/tutorials/README.md)
+instead.
 
-[react.js-blog-with-squidex.md](react.js-blog-with-squidex.md)
+## Before You Start
 
-[angular-blog-with-squidex.md](angular-blog-with-squidex.md)
+You need:
+
+* A Squidex App. The examples use [Squidex Cloud](../squidex-cloud.md) (`cloud.squidex.io`), but you
+  can replace the Cloud URL with your own [self-hosted](../installation/README.md) domain anywhere it
+  appears.
+* A **client** in that App to call the API, and the access token it provides — see
+  [Authentication](../../02-documentation/developer-guides/api-overview/authentication.md).
+* A working development environment for the framework you choose below.
+
+## Choose Your Framework
+
+Each guide covers creating the blog schema, connecting to the Content API and rendering the posts:
+
+* [React.js Blog with Squidex](react.js-blog-with-squidex.md)
+* [Vue.js Blog with Squidex](vue.js-blog-with-squidex.md)
+* [Angular Blog with Squidex](angular-blog-with-squidex.md)
+
+By the end you will have a running app that reads content from Squidex over the API — a foundation you
+can extend with your own schemas and pages.

@@ -108,6 +108,11 @@ const sidebars = {
               ]
             },
             {
+              "type": "doc",
+              "id": "01-getting-started/installation/upgrading",
+              "label": "Upgrading Squidex"
+            },
+            {
               "type": "category",
               "label": "Troubleshooting and Support",
               "link": {
@@ -257,6 +262,11 @@ const sidebars = {
           "label": "Introduction and Use Case"
         },
         {
+          "type": "doc",
+          "id": "02-documentation/glossary",
+          "label": "Glossary"
+        },
+        {
           "type": "category",
           "label": "Concepts",
           "link": {
@@ -284,6 +294,11 @@ const sidebars = {
               },
               "collapsed": true,
               "items": [
+                {
+                  "type": "doc",
+                  "id": "02-documentation/concepts/schemas/modelling-relationships",
+                  "label": "Modelling Relationships"
+                },
                 {
                   "type": "doc",
                   "id": "02-documentation/concepts/schemas/field-rules",
@@ -489,8 +504,18 @@ const sidebars = {
                 },
                 {
                   "type": "doc",
+                  "id": "02-documentation/developer-guides/api-overview/graphql",
+                  "label": "GraphQL"
+                },
+                {
+                  "type": "doc",
                   "id": "02-documentation/developer-guides/api-overview/assets-api",
                   "label": "Assets"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/developer-guides/api-overview/errors",
+                  "label": "Errors & Status Codes"
                 }
               ]
             },

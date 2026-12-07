@@ -4,6 +4,22 @@ description: Instructions for installing Squidex on your own infrastructure.
 
 # Installation Instructions
 
+Squidex runs anywhere you can run its Docker image together with a MongoDB database. Pick the platform
+closest to your environment below.
+
+Each platform guide follows the same shape so you know what to expect:
+
+1. **Prerequisites** — what you need before you start.
+2. **Deploy** — the steps to get Squidex and its database running.
+3. **Required configuration** — the settings that matter, above all `URLS__BASEURL`.
+4. **First login** — signing in as the administrator and creating your first App.
+5. **Troubleshooting** — where to look when something goes wrong.
+
+Two things apply to **every** installation regardless of platform:
+
+* [Configuration Options](configuration.md), including [securing a production installation](configuration.md#securing-a-production-installation).
+* [Troubleshooting and Support](troubleshooting-and-support/README.md).
+
 ## Choose your Target Platform
 
 If you want to install Squidex on a bare metal server or virtual machine.
@@ -29,6 +45,8 @@ If you want to install Squidex in the Cloud.
 For all installations.
 
 * [Configuration Options](configuration.md)
+* [Securing a Production Installation](configuration.md#securing-a-production-installation)
+* [Upgrading Squidex](upgrading.md)
 
 ## Optional: Configure Squidex.Identity
 

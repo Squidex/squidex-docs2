@@ -6,13 +6,22 @@ description: >-
 
 # Roles & Permissions
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## Permissions in Squidex
 
-Squidex uses a fine-grained permission system. Permissions are defined with a dot-notation as outlined below:
+Squidex uses a fine-grained permission system. The same permissions govern two kinds of identity:
+
+* **Contributors** — the users you invite to an App. Each contributor is assigned a [role](#roles), and the role's permissions decide what that user can do in the Management UI and the API.
+* **Clients** — the applications that authenticate against the API (see [Authentication](../developer-guides/api-overview/authentication.md)). A client is also assigned a role, so the same permissions apply to it.
+
+Both are configured through roles, so everything below applies equally to people and to applications.
+
+Permissions are defined with a dot-notation as outlined below:
 
 * `squidex`
 * `squidex.apps.{app}.clients`
@@ -47,7 +56,7 @@ The meaning is as follows:
 
 The permission system also allows wildcards:
 
-`squidex.apps.{app}.contents.*.read` gives you read access to all schemas in your App, but now write access.
+`squidex.apps.{app}.contents.*.read` gives you read access to all schemas in your App, but no write access.
 
 Another example of a wildcard is below:
 
@@ -67,7 +76,7 @@ If you create a role that can only view content, the role will need permission t
 
 ## Roles
 
-Roles are used to assign one or more permissions to users. You can view the default roles and create custom roles under **Roles** in the **Settings** section of the App.
+Roles are used to assign one or more permissions to contributors and clients. You can view the default roles and create custom roles under **Roles** in the **Settings** section of the App.
 
 ![Roles](/images/squidex/roles.png)
 
@@ -91,7 +100,7 @@ An Owner is the owner of the app and can do everything, including delete the App
 
 ### Developer
 
-Users with a Developer role can use the API view, edit assets, content, schemas, rules, workflows and settings.The Editor Role allows editing assets, editing content and viewing workflows.
+Users with a Developer role can use the API and view and edit assets, content, schemas, rules, workflows and settings.
 
 | Permission                    | Description                                                     |
 | ----------------------------- | --------------------------------------------------------------- |

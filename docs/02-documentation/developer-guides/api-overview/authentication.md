@@ -4,9 +4,11 @@ description: How to Retrieve Access Tokens to Gain Access to the API
 
 # Authentication
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## Introduction
 
@@ -30,7 +32,7 @@ Each client also has a role assigned to define which updates or queries can be p
 
 Read more about permissions in the following link.
 
-[permissions.md](../../concepts/permissions.md)
+[Roles & Permissions](../../concepts/permissions.md)
 
 ### 2. Request a Token
 

@@ -4,9 +4,11 @@ description: Backups Store all your App Content and are Useful for a Few Scenari
 
 # Backups
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## What is a Backup?
 
@@ -88,6 +90,37 @@ The backup cannot use an existing App and creates a new App to avoid conflict.
 
 :::
 
+## Choosing a Backup Strategy
+
+Squidex gives you two levels of backup, and a safe strategy usually uses both. They answer different
+questions, so pick based on what you are protecting against.
+
+| Approach | What it is | Best for | Notes |
+| --- | --- | --- | --- |
+| **Built-in App backup** | The ZIP archive described above, created from the UI or API, one per App. | Cloning or moving a single App, and migrating between Cloud and self-hosting. | App-scoped only; max 10 per App; slower than a database dump. |
+| **MongoDB-level backup** | A dump of the whole database with [`mongodump`](https://docs.mongodb.com/manual/tutorial/backup-and-restore-tools/) (or your provider's snapshot, e.g. MongoDB Atlas). | Full-system disaster recovery across all Apps and users. | Captures everything at once; the standard choice for scheduled backups. |
+
+### Recommendations
+
+* **Schedule the database backup.** For a self-hosted installation, run `mongodump` (or your managed
+  provider's automated snapshots) on a schedule and keep copies off the server. This is your primary
+  disaster-recovery backup. Don't forget your **asset storage** if assets are stored outside MongoDB
+  (a folder, S3, Azure Blob, …) — back that up on the same schedule.
+* **Use App backups for portability.** Create an App backup before a risky change, or to copy an App
+  to another installation, exactly because it carries the full event history.
+* **Always back up before an [upgrade](../../01-getting-started/installation/upgrading.md).**
+* **Test your restore.** A backup you have never restored is not a backup. Periodically restore into a
+  throwaway environment and confirm the content and assets come back. See
+  [Restoring Deleted Apps](../../01-getting-started/installation/troubleshooting-and-support/restore-deleted-apps.md)
+  for a worked recovery.
+
+:::info Squidex Cloud
+
+On Squidex Cloud the underlying database is backed up for you, so you do not need `mongodump`. You can
+still create App backups for portability, and should do so before major changes.
+
+:::
+
 ## Using the Backup System
 
 The backup feature has a few DOs and DON'Ts that are important to understand.
@@ -102,4 +135,4 @@ The backup feature has a few DOs and DON'Ts that are important to understand.
 1. The backup system is not as fast as MongoDB backup and can only secure your App information. Therefore, using the backup system is not recommended for system backups. Have a look at the official documentation about [Back Up and Restore with MongoDB Tools](https://docs.mongodb.com/manual/tutorial/backup-and-restore-tools/#back-up-and-restore-with-mongodb-tools) to understand the different backup options for MongoDB. If you use a Cloud provider such as MongoDB Atlas, it is typically built in.
 2. The backup system constantly creates new Apps and old Apps are not deleted from the system (they are only marked as deleted). Therefore, you should not use the backup system to create syncs between different environments. It is much more efficient to use the synchronization features of the CLI (link below) for this purpose. If you use the backup system for this use case, multiple zombie Apps will be created in your system.
 
-[automation-tools.md](../developer-guides/automation-tools.md)
+[Automation Tools (CLI)](../developer-guides/automation-tools.md)

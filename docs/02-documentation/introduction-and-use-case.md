@@ -4,9 +4,13 @@ description: A Brief Introduction to Squidex and a Use Case
 
 # Introduction and Use Case
 
-It's best to describe features and functionality with a use case. So, to make following our documentation easier and briefer, will use a single use case (which will be updated and extended over time). This page describes the details of this particular use case.
+Most of the documentation illustrates features with a single, shared example: a fictional company
+called **FoodCrunch**. The schemas, fields and sample data defined on this page are what the examples
+throughout the Concepts and Developer Guides refer to — so this is the page to read first, and to keep
+open alongside the others.
 
-Our documentation is still in progress and only a few pages have been created/updated so far. As new information is published, we will update this page.  Do check back for our updates.
+By the end of this page you will know the two schemas used across the docs (`magazine` and `startups`),
+the fields on each, how a content item looks as JSON, and the people and roles involved.
 
 :::info
 
@@ -20,7 +24,7 @@ The user is the Lead Developer and CTO of a mid-size news magazine called "_Food
 
 Therefore, for this use case, the team has created one project in Squidex for all content, assets and settings and invited all developers and content editors to the project to work together. In Squidex we call this an "App".
 
-[apps.md](concepts/apps.md)
+[Apps](concepts/apps.md)
 
 ## The Content Structure
 
@@ -152,7 +156,7 @@ We use JSON to represent content in the database and API. Each content item is o
 
 As you can see, we need a JSON object for our localized fields. To use a generalized structure, all objects have an `iv` (which stands for invariant) key, used for localized fields. Read more about the reasoning in the section concerning localization:
 
-[localization.md](concepts/localization.md)
+[Localization](concepts/localization.md)
 
 ## People and Roles
 

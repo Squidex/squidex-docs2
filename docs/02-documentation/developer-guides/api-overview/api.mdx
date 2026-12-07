@@ -7,9 +7,11 @@ import TabItem from '@theme/TabItem';
 
 # Queries
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## Query Options
 
@@ -145,7 +147,7 @@ If the field is `localizable`, use the languages codes from the languages that y
 
 Read more about localization here:
 
-[localization.md](../../concepts/localization.md)
+[Localization](../../concepts/localization.md)
 
 ### How to Identity Fields
 
@@ -1101,6 +1103,32 @@ https://.../api/content/the-foodcrunch-mag/startups?$orderby=data/funding/iv des
 </TabItem>
 
 </Tabs>
+
+## Counting and Pagination
+
+A content query returns a wrapper with the matching page of `items` **and** a `total` count of all
+items that match the query (ignoring `skip`/`top`). Use `total` to drive "page X of Y" navigation:
+request a page with `skip`/`top`, and divide `total` by your page size for the number of pages.
+
+For large collections the count can be the most expensive part of the query. If you do not need it,
+skip it with a header:
+
+* `X-NoTotal` — never compute the total (`total` is returned as `-1`). Use this for infinite-scroll or
+  "load more" UIs that don't show a page count.
+* `X-NoSlowTotal` — compute the total only when it is cheap, and skip it when it would be slow.
+
+## Performance
+
+A few things keep queries fast on large schemas:
+
+* **Prefer `filter` over `search`** when you query a specific field — a filter can use an index, while
+  full-text search scans the combined text field.
+* **Add a custom index** for the fields you filter and sort on most. Squidex only indexes what it needs
+  for its own queries, so for large collections define your own; see
+  [Indexes](../../concepts/schemas/README.md#indexes). Match the index field order to your query.
+* **Request only the page you need** with `top`/`skip`, and skip the count (above) when you don't use it.
+* **Use GraphQL** to fetch references and assets in one request instead of many follow-up calls — see
+  [GraphQL](graphql.md).
 
 ## Published Items
 

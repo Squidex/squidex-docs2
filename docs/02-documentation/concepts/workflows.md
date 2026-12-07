@@ -8,9 +8,11 @@ description: >-
 
 ## Introduction
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## What is a Workflow?
 
@@ -25,7 +27,7 @@ A content workflow is represented as a [graph](https://en.wikipedia.org/wiki/Gra
 
 Workflows do not exist in older Squidex installations, but you can implement them using scripting.
 
-[workflows.md](../developer-guides/workflows.md)
+[Custom Workflows](../developer-guides/workflows.md)
 
 ## How to Create a Workflow
 
@@ -131,7 +133,7 @@ The data has the same structure as it is also used for queries and for the API.
 
 The structure is explained in detail here in this use case documentation:
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+[Introduction and Use Case](../introduction-and-use-case.md)
 
 ### Assigning a Workflow to Schemas
 
