@@ -181,29 +181,29 @@ Priority legend: 🔴 wrong/misleading today · 🟠 missing category or major c
     (publish/workflow) → content/workflows; Cloud vs. self-hosted cost → subscriptions; CDN caching →
     api-overview. Each a tight paragraph that links onward.
 
-26. ⬜ **Fill the empty Tutorials landing.** `developer-guides/tutorials/README.md` is a heading with no body,
-    and the existing `building-a-nextjs-blog-with-squidex.md` is not introduced or linked from it. Add an
-    intro (audience, what each tutorial builds) and link the Next.js tutorial — or merge Tutorials with
-    Quick-Start so there is one clear "build something" entry point.
+26. ✅ **Fill the empty Tutorials landing.** *Done:* added an intro (what a tutorial is vs. a concept page,
+    prerequisites), an "Available Tutorials" list linking the Next.js blog tutorial, and a pointer to the
+    Quick-Start guides for shorter starts.
 
-27. ⬜ **Rewrite the Quick-Start landing.** `quick-start-guides/README.md` is three bare filename links and a
-    vague intro. The program is explicit that a good quick-start *states prerequisites and explains the
-    decisions*. Add: who it's for, prerequisites (a Squidex App + client), what each guide teaches, and
-    expected outcome — with descriptive links, not `vue.js-blog-with-squidex.md`.
+27. ✅ **Rewrite the Quick-Start landing.** *Done:* rewrote with audience, a "Before you start"
+    prerequisites section (App + client + token), per-framework descriptive links and an expected outcome;
+    cross-linked the Tutorials for deeper builds.
 
-28. ⬜ **Add a dedicated GraphQL guide.** GraphQL lives only inside `api-overview/README.md`. Developers need
-    a standalone page: queries, `flatData` vs. nested data, filtering & pagination, resolving references and
-    assets, components/union types, and when to prefer GraphQL over REST (tie to the cost table).
+28. ✅ **Add a dedicated GraphQL guide.** *Done:* new `api-overview/graphql.md` (endpoint + GraphiQL,
+    generated query fields, `flatData` vs. `data`, filter/orderby/top/skip + `...WithTotal` paging,
+    resolving references/backlinks, assets, component unions, GraphQL-vs-REST with the cost/CDN note).
+    Field and argument names verified against the Squidex GraphQL source. Wired into the sidebar and
+    cross-linked from the API overview.
 
-29. ⬜ **Add an API errors & status-codes reference.** No page documents the standard error body, validation
-    error shape, `401/403` (auth/permission), `409/412` (optimistic concurrency via `expectedVersion`) or
-    `429` (rate limit). Authentication only hints at `401`. One reference page, cross-linked from
-    api-overview and authentication.
+29. ✅ **Add an API errors & status-codes reference.** *Done:* new `api-overview/errors.md` documenting the
+    `ErrorDto` body and a status-code table, with sections for validation (400), auth (401), permissions
+    (403), optimistic concurrency (412) and quota (429). Codes verified against `ApiExceptionConverter`.
+    Wired into the sidebar and cross-linked from the API overview.
 
-30. ⬜ **Add a "Consuming webhooks" how-to.** `concepts/rules.md` gives the `X-Signature` formula
-    (`ToBase64String(Sha256(RequestBody + Secret))`) but no worked verification example, no sample payload
-    per step, and no consumer-side guidance (idempotency, responding fast, handling retries). Add this as a
-    section on the rules/webhooks page with a Node and C# verification snippet.
+30. ✅ **Add a "Consuming webhooks" how-to.** *Done:* expanded the Webhooks section of `concepts/rules.md`
+    with "Verifying the Signature" (Node and C# snippets implementing `base64(sha256(body + secret))`,
+    raw-body + constant-time compare) and "Consumer Best Practices" (respond `2xx` fast, idempotency via
+    id + version, retries/ordering).
 
 31. ⬜ **Expand the Assets concept page.** `concepts/assets/README.md` (~200 words) covers upload/folders but
     omits the main developer story: image **delivery** URL parameters (resize, `format`=webp/avif, quality,

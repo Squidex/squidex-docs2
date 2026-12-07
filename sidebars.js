@@ -494,8 +494,18 @@ const sidebars = {
                 },
                 {
                   "type": "doc",
+                  "id": "02-documentation/developer-guides/api-overview/graphql",
+                  "label": "GraphQL"
+                },
+                {
+                  "type": "doc",
                   "id": "02-documentation/developer-guides/api-overview/assets-api",
                   "label": "Assets"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/developer-guides/api-overview/errors",
+                  "label": "Errors & Status Codes"
                 }
               ]
             },

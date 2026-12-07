@@ -47,6 +47,9 @@ For example, this this is the Content API for the App that serves the content fo
 
 ### Content GraphQL API
 
+For a practical guide to querying — filtering, paging, resolving references and assets, and components
+— see the dedicated [GraphQL](graphql.md) page.
+
 The [GraphQL](https://graphql.org) endpoint is also generated per App. The documentation is provided by GraphiQL, an integrated, interactive query editor. This endpoint can be used to query content items and assets, and to create, update and delete content items with [mutations](#mutations). The generated schema is cached for each API, with a time to live (TTL) of 10 minutes. Therefore, it can take up to 10 minutes before schema changes are reflected in the GraphQL endpoint.
 
 ![GraphQL](/images/squidex/graphql.png)
@@ -299,6 +302,14 @@ If you want to jump into the details of how to use the API, the following articl
 
 [Querying and filtering content](api.mdx)
 
+### How to Query Content with GraphQL
+
+[GraphQL](graphql.md)
+
 ### How to Download and Resize Assets
 
 [Assets API](assets-api.md)
+
+### How Errors and Status Codes Work
+
+[Errors and Status Codes](errors.md)

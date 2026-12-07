@@ -5,7 +5,7 @@
       "name": "docs-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["start", "--", "--no-open"],
-      "port": 3000
+      "port": 3300
     }
   ]
 }
