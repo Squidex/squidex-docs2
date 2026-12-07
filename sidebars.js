@@ -286,6 +286,11 @@ const sidebars = {
               "items": [
                 {
                   "type": "doc",
+                  "id": "02-documentation/concepts/schemas/modelling-relationships",
+                  "label": "Modelling Relationships"
+                },
+                {
+                  "type": "doc",
                   "id": "02-documentation/concepts/schemas/field-rules",
                   "label": "Field Rules"
                 }

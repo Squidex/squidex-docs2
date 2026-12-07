@@ -92,4 +92,4 @@ For further help, go to [Configuration](https://docs.squidex.io/01-getting-start
 
 For other issues, it is likely that you have a configuration problem not related to hosting under Docker. Checkout the following documentation:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)

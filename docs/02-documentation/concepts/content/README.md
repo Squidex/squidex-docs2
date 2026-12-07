@@ -6,7 +6,7 @@ description: Learn About Adding and Viewing Your Content on Squidex
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 **Content** is where you can add or view your actual (existing) content.
 
@@ -26,6 +26,16 @@ box a schema uses the default workflow with three statuses:
 
 Because status is workflow-driven, you can add your own statuses, restrict who may perform a transition,
 and gate transitions on conditions. See the [Workflows](../workflows.md) concept for details.
+
+:::info Why is my content not returned by the API?
+
+This is the most common surprise for new users. The content API serves the **published** version of
+an item only. If you created an item but `GET /api/content/{app}/{schema}` returns nothing, the item
+is almost certainly still in **Draft** — use **Save and Publish** (or move it to Published through its
+workflow). To read unpublished items deliberately, send the `X-Unpublished` header (see
+[Drafts](#drafts) below). Note also that content can only be added on a **published schema**.
+
+:::
 
 To add content to your schema click on the **Schema** (1) i.e `startups` (in this example) and then click **+ New** (2).
 

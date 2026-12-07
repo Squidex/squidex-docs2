@@ -18,7 +18,7 @@ If a backup of the data is available, it is best to restore that backup, but thi
 
 Read more about backups in the following article:
 
-[backups.md](../../../02-documentation/concepts/backups.md)
+[Backups](../../../02-documentation/concepts/backups.md)
 
 ## Restore Process
 

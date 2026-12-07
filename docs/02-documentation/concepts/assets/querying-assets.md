@@ -6,7 +6,7 @@ description: Learn How to Query Uploaded Assets
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 Squidex provides the capability of querying your uploaded assets. You can query (search) by **tags**, or **name**, or use a combination of both.
 

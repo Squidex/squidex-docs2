@@ -14,7 +14,7 @@ Furthermore, you can extend Squidex with custom HTTP endpoints. Due to the stati
 
 Read the following article to understand how to write custom editors for the Management UI:
 
-[editors.md](../../../02-documentation/developer-guides/editors.md)
+[Custom Editors](../../../02-documentation/developer-guides/editors.md)
 
 ## How to Write a Custom Plugin
 
@@ -98,7 +98,7 @@ There are a few extension points that can be used for custom functionality.
 
 Rule actions are used to integrate external systems to Squidex. Therefore, we have written a guide to show you how to write your first rule action here:
 
-[how-to-write-custom-rule-actions.md](how-to-write-custom-rule-actions.md)
+[Custom Rule Action](how-to-write-custom-rule-actions.md)
 
 ### Controllers
 

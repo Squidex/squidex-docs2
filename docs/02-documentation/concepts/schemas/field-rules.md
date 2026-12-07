@@ -6,7 +6,7 @@ description: Learn About Field Rules in Squidex
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 A Field Rule is a method of implementing automated actions on schema fields when a certain condition is met. It is made up of three components as follows:
 

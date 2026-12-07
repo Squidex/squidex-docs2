@@ -6,7 +6,7 @@ description: Learn About Assets in Squidex and How to Use Them
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 An asset in Squidex is a static content such as a file, a document, an image, a video or any other media file. These assets may be used along with the data in the Content area.
 

@@ -6,7 +6,7 @@ description: Learn About Scheduling Content
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 When you add content through the Squidex portal, you can either _Save_ or _Save and Publish_.
 

@@ -8,7 +8,7 @@ This Page Explains the Rule Formatting System in Detail.
 
 To gain an understanding of the rule system, read the following page:
 
-[rules.md](../../concepts/rules.md)
+[Rules](../../concepts/rules.md)
 
 ## Introduction
 
@@ -55,11 +55,11 @@ The rule formatter grants access to all of this event's properties.
 
 At the moment, there are three options for formatting:
 
-[simple.md](simple.md)
+[Simple](simple.md)
 
-[script.md](script.md)
+[Script](script.md)
 
-[liquid.md](liquid.md)
+[Liquid](liquid.md)
 
 The syntax is selected based on the value of the rule property.
 

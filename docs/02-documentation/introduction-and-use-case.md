@@ -20,7 +20,7 @@ The user is the Lead Developer and CTO of a mid-size news magazine called "_Food
 
 Therefore, for this use case, the team has created one project in Squidex for all content, assets and settings and invited all developers and content editors to the project to work together. In Squidex we call this an "App".
 
-[apps.md](concepts/apps.md)
+[Apps](concepts/apps.md)
 
 ## The Content Structure
 
@@ -152,7 +152,7 @@ We use JSON to represent content in the database and API. Each content item is o
 
 As you can see, we need a JSON object for our localized fields. To use a generalized structure, all objects have an `iv` (which stands for invariant) key, used for localized fields. Read more about the reasoning in the section concerning localization:
 
-[localization.md](concepts/localization.md)
+[Localization](concepts/localization.md)
 
 ## People and Roles
 

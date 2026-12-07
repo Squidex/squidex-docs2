@@ -116,7 +116,7 @@ docker --version
 
 ## 4. Deploy Squidex
 
-Once Docker is installed, the instructions to run Squidex using Docker containers is the same as [install-on-docker.md](install-on-docker.md "mention").
+Once Docker is installed, the instructions to run Squidex using Docker containers is the same as [Install on Docker](install-on-docker.md).
 
 We provide multiple Docker Compose files to quickly get started with Squidex. They can be downloaded from [the docker-compose hosting repo](https://github.com/Squidex/squidex-hosting/tree/master/docker-compose).
 

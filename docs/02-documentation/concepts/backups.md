@@ -6,7 +6,7 @@ description: Backups Store all your App Content and are Useful for a Few Scenari
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+[Introduction and Use Case](../introduction-and-use-case.md)
 
 ## What is a Backup?
 
@@ -102,4 +102,4 @@ The backup feature has a few DOs and DON'Ts that are important to understand.
 1. The backup system is not as fast as MongoDB backup and can only secure your App information. Therefore, using the backup system is not recommended for system backups. Have a look at the official documentation about [Back Up and Restore with MongoDB Tools](https://docs.mongodb.com/manual/tutorial/backup-and-restore-tools/#back-up-and-restore-with-mongodb-tools) to understand the different backup options for MongoDB. If you use a Cloud provider such as MongoDB Atlas, it is typically built in.
 2. The backup system constantly creates new Apps and old Apps are not deleted from the system (they are only marked as deleted). Therefore, you should not use the backup system to create syncs between different environments. It is much more efficient to use the synchronization features of the CLI (link below) for this purpose. If you use the backup system for this use case, multiple zombie Apps will be created in your system.
 
-[automation-tools.md](../developer-guides/automation-tools.md)
+[Automation Tools (CLI)](../developer-guides/automation-tools.md)

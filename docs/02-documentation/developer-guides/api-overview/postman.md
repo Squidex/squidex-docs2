@@ -6,7 +6,7 @@ description: A Short Tutorial On How to Use Squidex with Postman.
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../../introduction-and-use-case.md)
+[Introduction and Use Case](../../introduction-and-use-case.md)
 
 This is a short tutorial detailing how to create first requests using Postman.
 
@@ -29,7 +29,7 @@ If you do not yet have an App, you can refer to one of the quick start guides to
 
 Alternatively, if you wish to create an app from scratch and learn how to create a schema and add content then the following link is a good place to start.
 
-[building-a-nextjs-blog-with-squidex.md](../tutorials/building-a-nextjs-blog-with-squidex.md)
+[Building a Blog with Squidex and Next.js](../tutorials/building-a-nextjs-blog-with-squidex.md)
 
 ### 1. Generate a Token for the Client
 
@@ -37,7 +37,7 @@ A client represents an application such as a mobile App or server application.
 
 We have implemented the [OpenID client credentials flow](https://docs.axway.com/u/documentation/api\_gateway/7.5.3/webhelp\_portal\_oauth/Content/OAuthGuideTopics/oauth\_flows\_client\_credentials.). It is a secure and open standard to protect your APIs and to provide authentication for clients (aka applications) and users. It is also used by big brands such as Microsoft, GitHub and Google. You've already used it in the past, when you've logged into applications using third party logins.
 
-[authentication.md](authentication.md)
+[Authentication](authentication.md)
 
 By default, a _default_ client is generated for your App. If this is not the case, you are probably running an older version of Squidex. If this is the case, you have to create a new client with a name of your choice.
 

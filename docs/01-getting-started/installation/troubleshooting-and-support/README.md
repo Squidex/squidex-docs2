@@ -59,7 +59,7 @@ The environment variable for this setting is `IDENTITY__SHOWPII=true`.
 
 Read more about how to configure Squidex here:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)
 
 #### How to Provide Logs
 
@@ -131,7 +131,7 @@ To start such a rebuild, you have to execute the following steps:
 
 Read more about how to to use the configuration system here:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)
 
 ### My Migration is Broken
 

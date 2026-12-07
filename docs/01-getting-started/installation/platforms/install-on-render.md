@@ -48,4 +48,4 @@ Please check the logs by clicking **Logs** (1) in the service page.
 
 For other issues, it is likely that you have a configuration problem not related to hosting under Render. Checkout the following documentation:
 
-[configuration.md](../configuration.md)
+[Configuration](../configuration.md)

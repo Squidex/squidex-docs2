@@ -28,7 +28,7 @@ The client creates an access token using the client credentials and caches this 
 
 Read more about the authentication flow and best practices below:
 
-[authentication.md](../../developer-guides/api-overview/authentication.md)
+[Authentication](../../developer-guides/api-overview/authentication.md)
 
 To instantiate the client you need the _App Name_, the _Client Id_ and _Client Secret_. For self-hosted installations the _URL_ is also required. For Squidex Cloud it is `https://cloud.squidex.io`.
 

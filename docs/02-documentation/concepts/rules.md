@@ -6,7 +6,7 @@ description: Rules are Used to Automate Workflows by Reacting to Events
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+[Introduction and Use Case](../introduction-and-use-case.md)
 
 :::info Rules are now flows
 

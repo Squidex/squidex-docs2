@@ -6,7 +6,7 @@ description: This Page Describes the Dashboard Page and How to Customize it
 
 This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
 
-[introduction-and-use-case.md](../introduction-and-use-case.md)
+[Introduction and Use Case](../introduction-and-use-case.md)
 
 Apps in Squidex use a dashboard that displays various statistics concerning the App along with some quick links to operations, as well as some external links.
 
