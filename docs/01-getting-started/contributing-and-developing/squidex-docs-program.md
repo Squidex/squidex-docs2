@@ -40,6 +40,7 @@ own project. Before you start writing, make sure your article:
 * You must submit original content. Do not plagiarize from other Squidex Docs or other sites.
 * Articles that need extensive editing or have technical errors won't be accepted.
 * Articles submitted to Squidex are not exclusive to Squidex Docs. You can republish your article elsewhere after submission.
+* Articles that are written by AI only or when it is obvious that this guide has not been read will be rejected and banned from further submissions. Submissions by AI agents will also be rejected and blocked.
 * After payment, the content becomes the property of Squidex. We may reuse the content as needed or rewrite it to improve readability.
 * Do not mention other providers that offer similar services to Squidex, except for feature comparisons.
 * Samples for a client integration should be avoided.
