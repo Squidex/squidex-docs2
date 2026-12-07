@@ -4,9 +4,11 @@ description: Apps are Used to Group Content for Projects, Teams or Applications.
 
 # Apps
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[Introduction and Use Case](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## What is an App?
 
@@ -32,3 +34,39 @@ An App is made up of the following:
 :::
 
 ![Dashboard of an App](/images/squidex/dashboard-of-an-app.png)
+
+## Creating an App
+
+An App is the first thing you create. From the Apps overview, click **New App**, give it a name and
+confirm. The name is part of every API URL for the App (for example
+`/api/content/{app}/{schema}`) and cannot be changed later, so choose it carefully — lowercase and
+hyphenated works well.
+
+You can also start from a **template** (for example a blog) instead of an empty App, which pre-creates
+schemas and sample content you can adapt.
+
+## App Settings
+
+Everything that belongs to an App is managed under its **Settings**, including:
+
+* **Clients** — the credentials applications use to call the API (see [Authentication](../developer-guides/api-overview/authentication.md)).
+* **Contributors** — the people invited to the App, each with a [role](permissions.md).
+* **Roles** — the permission sets you assign to contributors and clients.
+* **Languages** — the languages used for [localized](localization.md) content.
+* **Workflows**, **Rules**, **Backups** and the **Subscription** (on Cloud).
+
+## Apps and Teams
+
+An App belongs either to the user who created it or to a **[Team](teams.md)**. A team groups several
+Apps so they can share one subscription and sign-in configuration — useful when an organization runs
+many Apps. You can **transfer an App to a team** at any time from the App's settings; see
+[Transferring an App to a Team](teams.md#transferring-an-app-to-a-team).
+
+## Leaving or Deleting an App
+
+* **Leaving:** a contributor who no longer needs access can be removed from the App's **Contributors**
+  list (or remove themselves). This does not delete any content; it only revokes that person's access.
+* **Deleting:** an **Owner** can delete the whole App from its settings. Deletion is a soft delete by
+  default, so the App can be recovered — see [Restoring Deleted Apps](../../01-getting-started/installation/troubleshooting-and-support/restore-deleted-apps.md).
+  On a self-hosted installation the `apps:deletePermanent` option can make deletions permanent and
+  therefore unrecoverable.

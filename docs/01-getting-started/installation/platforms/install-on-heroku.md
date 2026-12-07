@@ -13,6 +13,11 @@ looking for a low-cost option, consider [Render](install-on-render.md),
 
 :::
 
+## Prerequisites
+
+* A [Heroku](https://heroku.com) account with a paid plan (see the note above).
+* The external domain you want Squidex to be reachable on.
+
 ## 1. Use the 1-Click Deploy Button
 
 [![Deploy to Heroku](https://img.shields.io/badge/-Deploy%20to%20Heroku-430098?style=for-the-badge\&logo=heroku\&logoColor=ffffff)](https://heroku.com/deploy?template=https://github.com/Squidex/squidex)
@@ -59,7 +64,16 @@ Fill the fields `MONGO_PASSWORD` (1) and `MONGO_USERNAME` (2) with the same cred
 
 ![Config Vars](/images/squidex/config-vars.png)
 
-You should then be ready to go!
+## 6. First Login and Next Steps
+
+Open your Heroku app URL and sign in. If you set `IDENTITY__ADMINEMAIL` / `IDENTITY__ADMINPASSWORD`,
+use those credentials; otherwise create the administrator on the initial setup screen. Then create your
+first [App](../../../02-documentation/concepts/apps.md) and
+[schema](../../../02-documentation/concepts/schemas/README.md).
+
+Make sure the `DOMAIN` config var matches the real external URL so that `URLS__BASEURL` is correct — a
+wrong base URL is the most common cause of login problems. Before going live, review
+[Securing a Production Installation](../configuration.md#securing-a-production-installation).
 
 ## Troubleshooting
 
@@ -75,4 +89,5 @@ In case the deployment gets stuck, go to the top right of the dashboard, click *
 
 For other issues, it is likely that you have a configuration problem not related to hosting under Heroku. Checkout the following documentation:
 
-[Configuration](../configuration.md)
+* [Configuration](../configuration.md)
+* [Troubleshooting and Support](../troubleshooting-and-support/README.md)

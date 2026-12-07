@@ -4,9 +4,11 @@ description: This Page Describes the Dashboard Page and How to Customize it
 
 # Dashboard
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[Introduction and Use Case](../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 Apps in Squidex use a dashboard that displays various statistics concerning the App along with some quick links to operations, as well as some external links.
 

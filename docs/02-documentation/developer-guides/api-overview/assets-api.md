@@ -4,9 +4,11 @@ description: How to Use the Assets API to Resize Images
 
 # Assets
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[Introduction and Use Case](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 ## How to Retrieve Assets and Content
 

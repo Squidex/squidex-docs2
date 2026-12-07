@@ -4,9 +4,11 @@ description: How to Model Relationships and Structured Data Between Your Content
 
 # Modelling Relationships
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[Introduction and Use Case](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 The [Schemas](README.md) page describes every field *type*. This guide is about the decision that
 comes before you pick a type: **how to structure content that relates to other content.** Squidex

@@ -4,9 +4,11 @@ description: Query and shape your content with the generated GraphQL API.
 
 # GraphQL
 
-This documentation is based on the _FoodCrunch_ use case. Please open the link below alongside this page to understand the examples.
+:::tip New to the examples?
 
-[Introduction and Use Case](../../introduction-and-use-case.md)
+These examples use the **FoodCrunch** sample project — see [Introduction and Use Case](../../introduction-and-use-case.md) for the schemas and data they refer to.
+
+:::
 
 Every App has its own [GraphQL](https://graphql.org) endpoint that is **generated from your schemas**,
 so the available query fields, arguments and types always match your content model. This page is a

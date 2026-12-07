@@ -93,9 +93,9 @@ You can also setup Squidex as an external client, so that the same users can als
 
 During first step, you have to create a new client:
 
-![Self-Hosted](/images/identity/self-hosted.png)
+![Creating a new client in Squidex Identity](/images/identity/self-hosted.png)
 
-![Self-Hosted](/images/identity/self-hosted-2.png)
+![Configuring the client details in Squidex Identity](/images/identity/self-hosted-2.png)
 
 In the second step you have to update the Squidex configuration at `Squidex/appsettings.json`.
 
@@ -112,7 +112,7 @@ In the second step you have to update the Squidex configuration at `Squidex/apps
 
 Then you can register at Squidex identity.
 
-![Self-Hosted](/images/identity/self-hosted-3.png)
+![Registering Squidex as an external client in Squidex Identity](/images/identity/self-hosted-3.png)
 
 ### Additional OIDC Options
 

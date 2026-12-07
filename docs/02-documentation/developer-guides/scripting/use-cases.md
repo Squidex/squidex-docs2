@@ -85,6 +85,31 @@ ctx.data.characterCount.iv = characterCount(html2Text(ctx.data.html.iv)));
 replace();
 ```
 
+## Set a Default Value When Content is Created
+
+Use `ctx.operation` to run logic only on the first save, for example to stamp a default status or the
+creating user:
+
+```javascript
+if (ctx.operation === 'Create') {
+    ctx.data.status = { iv: 'Draft' };
+    // Tell Squidex that the content should be replaced.
+    replace();
+}
+```
+
+## Prevent Deletion of Protected Content
+
+The delete script runs before an item is removed. Call `disallow()` to block it — useful for content
+that must not be deleted while a flag is set:
+
+```javascript
+if (ctx.data.isLocked && ctx.data.isLocked.iv === true) {
+    // Tell Squidex to return a 403 (Forbidden) and keep the item.
+    disallow('This item is locked and cannot be deleted.');
+}
+```
+
 ## Enrich Your Content with Data from External Services
 
 You can use the `getJSON` function to enrich the content with data from external services. This example is a little bit more complicated that the other examples above, but let's jump into the code first:

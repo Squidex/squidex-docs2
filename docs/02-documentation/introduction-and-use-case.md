@@ -4,9 +4,13 @@ description: A Brief Introduction to Squidex and a Use Case
 
 # Introduction and Use Case
 
-It's best to describe features and functionality with a use case. So, to make following our documentation easier and briefer, will use a single use case (which will be updated and extended over time). This page describes the details of this particular use case.
+Most of the documentation illustrates features with a single, shared example: a fictional company
+called **FoodCrunch**. The schemas, fields and sample data defined on this page are what the examples
+throughout the Concepts and Developer Guides refer to — so this is the page to read first, and to keep
+open alongside the others.
 
-Our documentation is still in progress and only a few pages have been created/updated so far. As new information is published, we will update this page.  Do check back for our updates.
+By the end of this page you will know the two schemas used across the docs (`magazine` and `startups`),
+the fields on each, how a content item looks as JSON, and the people and roles involved.
 
 :::info
 

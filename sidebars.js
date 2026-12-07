@@ -108,6 +108,11 @@ const sidebars = {
               ]
             },
             {
+              "type": "doc",
+              "id": "01-getting-started/installation/upgrading",
+              "label": "Upgrading Squidex"
+            },
+            {
               "type": "category",
               "label": "Troubleshooting and Support",
               "link": {
@@ -255,6 +260,11 @@ const sidebars = {
           "type": "doc",
           "id": "02-documentation/introduction-and-use-case",
           "label": "Introduction and Use Case"
+        },
+        {
+          "type": "doc",
+          "id": "02-documentation/glossary",
+          "label": "Glossary"
         },
         {
           "type": "category",
