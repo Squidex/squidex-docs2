@@ -88,6 +88,11 @@ const sidebars = {
                   "type": "doc",
                   "id": "01-getting-started/installation/platforms/install-on-vultr",
                   "label": "Install on Vultr"
+                },
+                {
+                  "type": "doc",
+                  "id": "01-getting-started/installation/platforms/install-on-weeny-cloud",
+                  "label": "Install on Weeny Cloud"
                 }
               ]
             },
