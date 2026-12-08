@@ -100,26 +100,26 @@ Navigate to the overview tab and make note of your S3 credentials.
 
 ![Vultr object storage bucket list](/images/squidex/vultr-object-storage-bucket-list-3.png)
 
-Edit the `/home/.env` file using your editor of choice and add the following environment variables using the appropriate values for each (leave the S3\_REGION variable empty for now):
+Edit the `/home/.env` file using your editor of choice and add the following environment variables using the appropriate values for each. Use the **Hostname** shown for your storage as the service URL (it depends on the location you selected, e.g. `ewr1` for New Jersey), and leave `S3_REGION` empty, because the endpoint is taken from the service URL:
 
 ```
 S3_SERVICEURL=https://ewr1.vultrobjects.com
 S3_BUCKET=squidex
 S3_FOLDER=assets
 S3_REGION=
-S3_ACCESSKEY=9I2XHCLL43LKD2WLKDEN
+S3_ACCESSKEY=PUT_YOUR_ACCESS_KEY_HERE
 S3_SECRETKEY=PUT_YOUR_SECRET_KEY_HERE
 
-# the following variable is used to compartmentalize 
-# each app's assets in a separate folder
+# address the bucket as part of the path (https://host/bucket)
+# instead of as a subdomain (https://bucket.host)
 S3_FORCEPATHSTYLE=true
 ```
 
-Next, edit the `/home/docker-compose.yml` file to pass these environment variables onto the container:
+Next, edit the `/home/docker-compose.yml` file to pass these environment variables onto the container. Only add the `ASSETSTORE__*` lines to the existing `environment` section; leave the `image` line and the other settings of the service unchanged, so that you keep the Squidex version you are running:
 
 ```
 squidex_squidex:
-    image: "squidex/squidex:5"
+    image: ... keep your existing image
     environment:
       ... previous variables are here
       - ASSETSTORE__TYPE=AmazonS3
