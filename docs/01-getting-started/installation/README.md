@@ -26,6 +26,7 @@ If you want to install Squidex on a bare metal server or virtual machine.
 
 * [Install with IIS under Windows](platforms/install-on-iis.md)
 * [Install with Docker (Linux, OS X, Windows)](platforms/install-on-docker.md)
+* [Install on Kubernetes](platforms/install-on-kubernetes.md)
 
 ## Choose your Cloud provider
 
@@ -33,7 +34,7 @@ If you want to install Squidex in the Cloud.
 
 * [Install on Azure App Service](platforms/install-on-azure.md)
 * [Install as Azure Containers (ARM)](platforms/install-on-azure-arm.md)
-* [Install on AWS](platforms/install-on-aws.md)
+* [Install on AWS EC2 using Docker](platforms/install-on-aws-ec2.md)
 * [Install on Google Cloud Platform (GCP)](platforms/install-on-gcp.md)
 * [Install on Heroku](platforms/install-on-heroku.md)
 * [Install on Render](platforms/install-on-render.md)
