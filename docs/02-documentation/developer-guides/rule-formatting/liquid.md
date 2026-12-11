@@ -39,7 +39,7 @@ Resolves a content by ID and saves the content as a variable.
 
 // Output
 Text: Content1_Field1 Content1_Field2 Content1_ID
-Text: Content2_Field1 Content2_Field2 Content1_ID
+Text: Content2_Field1 Content2_Field2 Content2_ID
 ```
 
 #### asset
@@ -80,7 +80,7 @@ Returns the number of milliseconds between 1970/1/1 and a given date.
 Returns the number of seconds between 1970/1/1 and a given date.
 
 ```
-{{event.timestamp_sec | timestamp}}
+{{event.timestamp | timestamp_sec}}
 ```
 
 #### escape
@@ -109,7 +109,7 @@ Converts a Markdown string to plain text.
 
 #### md5
 
-Calculates the MD5 hash from a given string. Use this method for hashing passwords, when backwards compatibility is important
+Calculates the MD5 hash from a given string. Use this method for hashing passwords, when backwards compatibility is important.
 
 ```
 {{event.data.password.iv | md5}}
@@ -137,17 +137,17 @@ The same as [strip](https://shopify.github.io/liquid/filters/strip/). Removes al
 
 ## How to handle JSON
 
-The template engine is not aware what kind of content you create. Therefore it cannot be optimized for JSON or other formats. If you inject strings into a JSON object or array you have to ensure that the value a valid JSON string.
+The template engine is not aware what kind of content you create. Therefore it cannot be optimized for JSON or other formats. If you inject strings into a JSON object or array you have to ensure that the value is a valid JSON string.
 
-The solution is to use the `escape`filter for string fields:
+The solution is to use the `escape` filter for string fields. It escapes quotes and other special characters, but does not add the surrounding quotes, so keep them in the template:
 
 ```liquid
 {
     "title": "{{event.data.title.en-US | escape}}",
     "text": "{{event.data.text.en-US | escape}}",
     "date": "{{event.data.date.iv}}",
-    "price": {{event.data.price}}"
+    "price": {{event.data.price.iv}}
 }
 ```
 
-You can omit the filter for fields that follow a specific format, as for the `date` field above.
+You can omit the filter for fields that follow a specific format, as for the `date` field above. Numbers, like the `price` field, must not be wrapped in quotes.
