@@ -629,12 +629,12 @@ const sidebars = {
     },
     {
       "type": "category",
-      "label": "Next",
+      "label": "Archive",
       "items": [
         {
           "type": "doc",
           "id": "04-next/3.0-compatibility",
-          "label": "Squidex 3.0: API Compatibility"
+          "label": "Squidex 3.0: API Changes (Historical)"
         }
       ],
       "collapsed": true
