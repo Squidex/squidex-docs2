@@ -4,16 +4,13 @@ description: Install Squidex on Windows with IIS and a custom MongoDB server.
 
 # Install on IIS
 
-You can also read this useful guide from Microsoft, How to [Host ASP.NET Core on Windows with IIS](https://docs.microsoft.com/en-US/aspnet/core/host-and-deploy/iis/?view=aspnetcore-2.2#install-the-net-core-hosting-bundle).
+You can also read this useful guide from Microsoft, How to [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/).
 
 This document is just a shorter version of the official guide.
 
 ## Supported Operating Systems
 
-The following operating systems are supported:
-
-* Windows 7 or later
-* Windows Server 2008 R2 or later
+Squidex runs on the Windows and Windows Server versions that are supported by the .NET runtime your Squidex release is built for (see [Step 1.2](#12-download-and-install-the-net-hosting-bundle)). Check the [.NET OS support policy](https://github.com/dotnet/core/blob/main/os-lifecycle-policy.md) for the current list.
 
 ## Step 1. Install all Requirements
 
@@ -21,13 +18,15 @@ The following operating systems are supported:
 
 If you're reading this page and you're planning to setup Squidex under Windows, you are probably already familiar with IIS and have it installed on your machine. If not you can read the docs:
 
-> [IIS configuration (Microsoft)](https://docs.microsoft.com/en-US/aspnet/core/host-and-deploy/iis/?view=aspnetcore-2.2#iis-configuration)
+> [IIS configuration (Microsoft)](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/#iis-configuration)
 
-### 1.2. Download and Install .NET Core Hosting Bundle:
+### 1.2. Download and Install the .NET Hosting Bundle
 
-Download the installer using the following link:
+The Hosting Bundle installs the .NET runtime and the ASP.NET Core Module that IIS needs to run Squidex. Its major version must match the .NET version of the Squidex release you install, otherwise the site does not start (see [HTTP Error 502.5](#i-get-a-http-error-5025---process-failure) below).
 
-> [Current .NET Core Hosting Bundle installer (direct download)](https://dotnet.microsoft.com/download/thank-you/dotnet-runtime-2.2.0-windows-hosting-bundle-installer)
+1. Download the Squidex release you want to install (see [Step 2.1](#21-download-the-binaries)) and open the `Squidex.runtimeconfig.json` file from the archive. The `version` of the `Microsoft.AspNetCore.App` framework is the .NET version you need.
+2. Open the [.NET download page](https://dotnet.microsoft.com/download/dotnet), select that major version and download the **Hosting Bundle** for Windows from the **ASP.NET Core Runtime** section.
+3. Run the installer and restart IIS afterwards.
 
 Ensure that the `ASPNETCORE_ENVIRONMENT` environment variable is set to `Production`
 
@@ -50,8 +49,8 @@ Create a folder for your Squidex installation and extract the archive to this fo
 ### 2.2. Create the IIS Site
 
 1. In IIS Manager, open the server's node in the **Connections** panel. Right-click the **Sites** folder. Select **Add Website** from the contextual menu.
-2. Provide a **SiteName** and set the **Physical path** to the Squidex folder that you created in the previous step. In this case we host Squidex at [https://localhost:80](https://localhost:80)
-3. Ensure that you also create an https binding with a proper certificate or development certificate. Due to recent security changes in Chrome, you are no longer able to login to Squidex if you are using http instead of https. You can also use Cloudflare as https termination if you don't want to pay for a certificate.
+2. Provide a **SiteName** and set the **Physical path** to the Squidex folder that you created in the previous step. In this case we host Squidex at `https://localhost`.
+3. Ensure that you create an https binding (port 443) with a proper certificate or development certificate. Due to recent security changes in Chrome, you are no longer able to login to Squidex if you are using http instead of https. You can also use Cloudflare as https termination if you don't want to pay for a certificate.
 4.  Confirm the process model identity has the proper permissions.
 
     If the default identity of the App pool (**Process Model** > **Identity**) is changed from `ApplicationPoolIdentity` to another identity, verify that the new identity has the required permissions to access the App's folder, database, and other required resources. For example, the App pool requires read and write access to folders where the app reads and writes files.
@@ -78,7 +77,7 @@ Create a folder for your Squidex installation and extract the archive to this fo
     /*
      * The url where your Squidex installation is available at.
      */
-    "baseUrl": "http://localhost"
+    "baseUrl": "https://localhost"
   },
   "identity": {
     /*
@@ -103,13 +102,7 @@ Create a folder for your Squidex installation and extract the archive to this fo
        */
       "path": "E:\\Sites\\squidex\\assets"
     }
-  },
-  "orleans": {
-    /*
-     * Disable clustering!
-     */
-    "clustering": "Development"
-  },
+  }
 }
 ```
 
@@ -119,7 +112,7 @@ The password must contain a lowercase and uppercase letter, a number and a speci
 
 :::
 
-Start the IIS site and go to [http://localhost](http://localhost). Login and start editing.
+Start the IIS site and go to `https://localhost`. Login and start editing.
 
 ## Troubleshooting
 
@@ -135,9 +128,11 @@ Ensure that the **Physical path** of your site points to the correct location.
 
 ### I Get a HTTP Error 502.5 - Process Failure
 
-It is very important that you restart IIS after you have installed the .NET Core Windows Server Hosting package. Restart the server or execute `net stop was /y` followed by `net start w3svc` from a command prompt with elevated permissions to pick up a change to the system PATH.
+This error, or _HTTP Error 500.31 - Failed to load ASP.NET Core runtime_, usually means that the installed Hosting Bundle does not match the .NET version of your Squidex release. Install the matching version as described in [Step 1.2](#12-download-and-install-the-net-hosting-bundle).
 
-### I Get a HTTP Error 504 - Method not allowed
+It is also very important that you restart IIS after you have installed the .NET Hosting Bundle. Restart the server or execute `net stop was /y` followed by `net start w3svc` from a command prompt with elevated permissions to pick up a change to the system PATH.
+
+### I Get a HTTP Error 405 - Method not allowed
 
 This can happen when you try to make an API call with the _PUT_ or _DELETE_ verb. For example when you use the Management UI. The reason is that WebDAV might be installed on your server and it blocks these verbs. You have to add the following lines to the `web.config` file.
 
