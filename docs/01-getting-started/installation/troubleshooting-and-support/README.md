@@ -4,6 +4,11 @@ description: How to Best Solve Issues and Leverage Squidex Support
 
 # Troubleshooting and Support
 
+This page explains how to prepare for and ask for support. For specific problems, also see:
+
+* [Diagnose Runtime Issues](diagnose-runtime-issues.md) — create memory dumps when Squidex is slow, hangs or uses too much memory.
+* [Restoring Deleted Apps](restore-deleted-apps.md) — bring back an App or other object that was deleted by accident.
+
 ## Before You Start
 
 It is best to think about whether you want to install Squidex on your own machines or if it might be better for you to use the Cloud instead. In general, the Cloud is cheaper if you take into account the time spent for installation, maintenance and updates.
