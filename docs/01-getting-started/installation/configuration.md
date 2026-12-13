@@ -170,6 +170,9 @@ ASSETSTORE__AMAZONS3__SECRETKEY=...
 
 Read the comments in `appsettings.json` for the full set of options for each provider.
 
+Resizing images is CPU intensive. On busy installations you can offload it to a separate service, see
+[Deploying the Image Resizer Service](configuration/deploying-the-image-resizer-service.md).
+
 ## Securing a Production Installation
 
 The defaults are tuned for a quick local start, not for a public deployment. Before you expose Squidex
