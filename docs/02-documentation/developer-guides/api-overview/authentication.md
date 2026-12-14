@@ -14,7 +14,7 @@ These examples use the **FoodCrunch** sample project — see [Introduction and U
 
 Squidex uses OpenID Connect and OAuth2.0 as authentication protocols. Both are state-of-the-art specifications and adopted by a lot of internet services. You have already used these protocols before, when logging in with your Google account to a third-party website.
 
-The implementation uses [IdentityServer4](https://identityserver.io), a certified access control solution.
+The implementation uses [OpenIddict](https://documentation.openiddict.com), an open-source OpenID Connect server for ASP.NET Core. (Squidex versions before 7.0 used IdentityServer4.)
 
 ## Basic Authentication Flow
 
@@ -28,7 +28,7 @@ If you create a new App, it will already have a default client.
 
 ![Default Client](/images/squidex/default-client.png)
 
-Each client also has a role assigned to define which updates or queries can be performed with the client. This is particularly useful when your client is a public application that can easily be a reversed engineer, like a mobile App or single page application. You can store your client credentials (_Client ID_ and _Client Secret_) in the application but you have to ensure that you only give your client the necessary permissions and not more.
+Each client also has a role assigned to define which updates or queries can be performed with the client. This is particularly useful when your client is a public application that can easily be reverse engineered, like a mobile App or single page application. You can store your client credentials (_Client ID_ and _Client Secret_) in the application but you have to ensure that you only give your client the necessary permissions and not more.
 
 Read more about permissions in the following link.
 
@@ -68,13 +68,10 @@ A successful request returns the access token:
 Or simply create a request with curl:
 
 ```bash
-curl
-    -X POST 'https://cloud.squidex.io/identity-server/connect/token'
-    -H 'Content-Type: application/x-www-form-urlencoded'
-    -d 'grant_type=client_credentials&
-        client_id=<YOUR_CLIENT_ID>&
-        client_secret=<YOUR_CLIENT_SECRET>&
-        scope=squidex-api
+curl \
+    -X POST 'https://cloud.squidex.io/identity-server/connect/token' \
+    -H 'Content-Type: application/x-www-form-urlencoded' \
+    -d 'grant_type=client_credentials&client_id=<YOUR_CLIENT_ID>&client_secret=<YOUR_CLIENT_SECRET>&scope=squidex-api'
 ```
 
 ### 3. Use the Token
@@ -97,7 +94,7 @@ Our recommendation is to use the following pattern (pseudo code):
 
 ```javascript
 function makeRequest(url, body) {
-    const token = getTokenFromCache();
+    let token = getTokenFromCache();
     
     if (!token) {
         token = getToken(clientId, clientSecret);
@@ -105,7 +102,7 @@ function makeRequest(url, body) {
         storeTokenInCache(token, days: 30);
     }
     
-    const response = makeRequestToSquidex(url, body);
+    let response = makeRequestToSquidex(url, body);
     
     // Token has probably expired. 
     if (response.status == 401) {
@@ -118,7 +115,7 @@ function makeRequest(url, body) {
         response = makeRequestToSquidex(url, body);
     }
     
-    // You can still have a 401 here, but this very likely not an epxired token then.
+    // You can still have a 401 here, but it is very likely not caused by an expired token.
     return response;
 }
 ```
