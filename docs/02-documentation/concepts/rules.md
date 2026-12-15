@@ -20,6 +20,11 @@ at the end of this page.
 
 :::
 
+For step-by-step examples, see the guides in this section:
+
+* [Publish an Event to Azure Queues using Rules](rules/publish-an-event-to-azure-queues-using-rules.md)
+* [Populate Elasticsearch Index](rules/populate-elasticsearch-index.md)
+
 ## Concepts
 
 ### Event

@@ -55,6 +55,7 @@ When complete, click **Save** (3) if you don't want to publish immediately or, c
 
 * Clone
 * Delete
+* [Schedule a status change](scheduled-publishing.md), for example to publish at a later date
 * [Export to CSV or JSON](export.mdx)
 
 ## Versions and History
