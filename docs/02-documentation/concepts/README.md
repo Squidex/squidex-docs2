@@ -16,6 +16,7 @@ structure with **Schemas**, and then add **Content** and **Assets**.
 * [Content](content/README.md) — create and manage content items, including [Scheduled Publishing](content/scheduled-publishing.md) and [Exporting Content](content/export.mdx).
 * [Assets](assets/README.md) — upload and organize files; see also [Querying Assets](assets/querying-assets.md).
 * [Localization](localization.md) — manage content in multiple languages and other partitions.
+* [Custom Partitions](custom-partitions.mdx) — manage content per market, product or any other dimension (work in progress).
 
 ## Automation and intelligence
 

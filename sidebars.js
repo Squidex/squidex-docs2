@@ -355,6 +355,11 @@ const sidebars = {
             },
             {
               "type": "doc",
+              "id": "02-documentation/concepts/custom-partitions",
+              "label": "Custom Partitions (WIP)"
+            },
+            {
+              "type": "doc",
               "id": "02-documentation/concepts/ai",
               "label": "AI Features"
             },

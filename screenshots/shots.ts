@@ -173,6 +173,62 @@ export const shots: Shot[] = [
         mask: page => [page.locator('sqx-client input')],
     },
 
+    // --- Custom partitions (seeded in an own app, see tests/docs/_partitions.ts) ---------------
+    {
+        name: 'partitions/partition-settings',
+        url: '/app/docs-partitions/settings/partitions',
+        prepare: async page => {
+            // The default viewport is too small to show all settings.
+            await page.setViewportSize({ width: 1280, height: 900 });
+            await page.getByTestId('partition_regional').getByLabel('Options').click();
+            await page.getByRole('button', { name: 'Add Dimension' }).waitFor();
+        },
+        anchors: {
+            addPartition: 'sqx-partition-add-form button[type="submit"]',
+            options: '[data-testid="partition_regional"] [aria-label="Options"]',
+            addDimension: '[data-testid="partition_regional"] button:has-text("Add Dimension")',
+            order: '[data-testid="partition_regional"] .drag-handle',
+            save: '[data-testid="partition_regional"] button[type="submit"]',
+        },
+    },
+    {
+        name: 'partitions/dimension-dialog',
+        url: '/app/docs-partitions/settings/partitions',
+        prepare: async page => {
+            // The default viewport is too small to show all settings.
+            await page.setViewportSize({ width: 1280, height: 1100 });
+            await page.getByTestId('partition_regional').getByLabel('Options').click();
+            await page.locator('.dimension', { hasText: 'market' }).getByLabel('Edit').click();
+            await page.locator('.modal-content sqx-partition-value', { hasText: 'Austria' }).getByLabel('Options').click();
+            await page.locator('#at_isMaster').waitFor();
+        },
+        clip: '.modal-content',
+        anchors: {
+            addValue: '.modal-content button:has-text("Add Value")',
+            fallback: '.modal-content .fallback-value',
+            isMaster: '#at_isMaster',
+        },
+    },
+    {
+        name: 'partitions/content-field',
+        url: '/app/docs-partitions/content/pages',
+        prepare: async page => {
+            // The labels of the values are truncated in the default viewport.
+            await page.setViewportSize({ width: 1800, height: 900 });
+            await page.locator('table tbody tr').first().click();
+            await page.locator('sqx-field-partitions').waitFor();
+            await page.mouse.move(0, 0);
+            await page.waitForLoadState('networkidle');
+        },
+        clip: 'sqx-content-field .table-items-row',
+        pad: 8,
+        anchors: {
+            dimensions: 'sqx-field-partitions sqx-field-dimensions',
+            addValue: 'sqx-field-partitions .partition-add button',
+            remove: 'sqx-field-partitions .partition [aria-label]:has(.icon-bin3)',
+        },
+    },
+
     // --- API ---------------------------------------------------------------------------------
     {
         name: 'api/api-overview',

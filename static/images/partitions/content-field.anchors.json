@@ -1,0 +1,32 @@
+{
+  "dimensions": {
+    "xPct": 17.61,
+    "yPct": 92.2,
+    "wPct": 28.99,
+    "hPct": 6.62,
+    "badge": {
+      "xPct": 1.65,
+      "yPct": 85.68
+    }
+  },
+  "addValue": {
+    "xPct": 37.29,
+    "yPct": 92.2,
+    "wPct": 9.59,
+    "hPct": 6.62,
+    "badge": {
+      "xPct": 43.54,
+      "yPct": 85.68
+    }
+  },
+  "remove": {
+    "xPct": 80.84,
+    "yPct": 16.13,
+    "wPct": 3.11,
+    "hPct": 6.62,
+    "badge": {
+      "xPct": 83.85,
+      "yPct": 9.62
+    }
+  }
+}

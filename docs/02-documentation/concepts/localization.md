@@ -254,4 +254,4 @@ This means that the a value is partitioned into multiple subvalues. When we impl
 * Write your texts for different countries.
 * Define customer groups.
 
-So, we implemented the localization feature with the idea in mind that we might extend it in coming versions.
+So, we implemented the localization feature with the idea in mind that we might extend it in coming versions. This extension is in progress, see [Custom Partitions](custom-partitions.mdx).

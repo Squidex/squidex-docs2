@@ -1,0 +1,52 @@
+{
+  "addPartition": {
+    "xPct": 80.07,
+    "yPct": 27.91,
+    "wPct": 9.27,
+    "hPct": 4.22,
+    "badge": {
+      "xPct": 85.88,
+      "yPct": 24.13
+    }
+  },
+  "options": {
+    "xPct": 86.72,
+    "yPct": 44.35,
+    "wPct": 3.28,
+    "hPct": 4.22,
+    "badge": {
+      "xPct": 89.53,
+      "yPct": 40.58
+    }
+  },
+  "addDimension": {
+    "xPct": 52.36,
+    "yPct": 80.35,
+    "wPct": 12.14,
+    "hPct": 4.22,
+    "badge": {
+      "xPct": 59.6,
+      "yPct": 76.58
+    }
+  },
+  "order": {
+    "xPct": 48.23,
+    "yPct": 66.99,
+    "wPct": 1.38,
+    "hPct": 2,
+    "badge": {
+      "xPct": 50.09,
+      "yPct": 64.33
+    }
+  },
+  "save": {
+    "xPct": 89.66,
+    "yPct": 51.24,
+    "wPct": 4.58,
+    "hPct": 4.22,
+    "badge": {
+      "xPct": 93.13,
+      "yPct": 47.47
+    }
+  }
+}

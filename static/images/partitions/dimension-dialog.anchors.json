@@ -1,0 +1,32 @@
+{
+  "addValue": {
+    "xPct": 76.17,
+    "yPct": 33.34,
+    "wPct": 12.22,
+    "hPct": 3.82,
+    "badge": {
+      "xPct": 68.19,
+      "yPct": 36.75
+    }
+  },
+  "fallback": {
+    "xPct": 61.22,
+    "yPct": 63.45,
+    "wPct": 62.31,
+    "hPct": 4.97,
+    "badge": {
+      "xPct": 28.19,
+      "yPct": 59.46
+    }
+  },
+  "isMaster": {
+    "xPct": 30.06,
+    "yPct": 74.68,
+    "wPct": 2,
+    "hPct": 1.61,
+    "badge": {
+      "xPct": 27.19,
+      "yPct": 76.99
+    }
+  }
+}

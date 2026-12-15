@@ -1,0 +1,298 @@
+---
+description: Custom Partitions Allow You to Define Content per Market, Product or Any Other Dimension.
+---
+
+import { Annotated, Callout } from '@site/src/components/Annotated';
+import contentField from '@site/static/images/partitions/content-field.anchors.json';
+import dimensionDialog from '@site/static/images/partitions/dimension-dialog.anchors.json';
+import partitionSettings from '@site/static/images/partitions/partition-settings.anchors.json';
+
+# Custom Partitions
+
+:::warning Work in progress
+
+This page describes a feature that is **not part of a stable release yet**. Names, settings and API
+details can still change, and the page is not complete.
+
+:::
+
+## Basic Concept
+
+A [localizable](localization.md) field has one value per language. Sometimes the language is not
+enough, for example when a text is different per market, or when Swiss customers need another German
+text than customers in Germany.
+
+A **custom partition** solves this. You define the **dimensions** that matter for your content, such as
+`language` and `market`, and each field that uses the partition can have a value for every combination.
+
+| Term | Meaning |
+| --- | --- |
+| **Partition** | A named set of dimensions, for example `regional`. Fields refer to it by its key. |
+| **Dimension** | One aspect of the content, for example `market`. |
+| **Value** | An allowed value of a dimension, for example `ch` or `de`. |
+| **Base value** | The value that is used when there is nothing more specific. Its key is `*`. |
+
+You do not have to fill in all combinations. Usually you enter the base value and override it only
+where the content is different.
+
+## How to Create a Partition
+
+1. Go to **Settings** and select **Partitions**.
+2. Enter a key, for example `regional`, and click **Add Partition** (1). The key cannot be
+   changed later.
+3. Click the **Gear** icon (2) next to the new partition to open its settings.
+4. Click **Add Language Dimension** if the content also depends on the language. Its values and
+   fallbacks are taken from the [languages](localization.md#languages) of your App.
+5. Click **Add Dimension** (3) for every other dimension and add its values.
+6. Drag the dimensions (4) into the right order. The first dimension has the highest priority.
+7. Click **Save** (5).
+
+<Annotated src="/images/partitions/partition-settings.png" anchors={partitionSettings}>
+  <Callout n="1" anchor="addPartition" box>**Add Partition**</Callout>
+  <Callout n="2" anchor="options" box>**Gear** icon</Callout>
+  <Callout n="3" anchor="addDimension" box>**Add Dimension**</Callout>
+  <Callout n="4" anchor="order">Drag to change the order</Callout>
+  <Callout n="5" anchor="save" box>**Save**</Callout>
+</Annotated>
+
+Keys of partitions, dimensions and values can contain letters, numbers and dashes. A partition can
+have at most one language dimension.
+
+In the dialog of a dimension, enter the key of a value and click **Add Value** (1). Each value has two
+optional settings, which you open with the **Gear** icon of the value:
+
+* **Fallback** (2) - Other values of the same dimension that are used when this value has no content. For
+  example, `at` can fall back to `de`.
+* **Is Master** (3) - The value that is used after the fallbacks of all other values. Only one value per
+  dimension can be the master.
+
+<Annotated src="/images/partitions/dimension-dialog.png" anchors={dimensionDialog}>
+  <Callout n="1" anchor="addValue" box>**Add Value**</Callout>
+  <Callout n="2" anchor="fallback">**Fallback**</Callout>
+  <Callout n="3" anchor="isMaster">**Is Master**</Callout>
+</Annotated>
+
+To use the partition, add a field to your schema and select the partition under **Partitioning**.
+
+:::warning
+
+Renaming or removing a dimension or a value that is already used hides the content that is stored for
+it. The next time the content item is saved, these values are deleted.
+
+A partition can only be deleted when no schema uses it.
+
+:::
+
+## How to Edit the Content
+
+In the content editor, the field shows one input for each value. An asterisk means that the value is used
+for all values of this dimension.
+
+To add a value, select the dimensions (1) and click **Add Value** (2). The button is disabled if the
+combination already exists. Use the **Bin** icon (3) to remove a value.
+
+<Annotated src="/images/partitions/content-field.png" anchors={contentField}>
+  <Callout n="1" anchor="dimensions" box>Dimensions of the new value</Callout>
+  <Callout n="2" anchor="addValue" box>**Add Value**</Callout>
+  <Callout n="3" anchor="remove" box>Remove the value</Callout>
+</Annotated>
+
+## How the Content is Stored
+
+The examples on this page use a field `slogan` with the partition `regional`, which has the dimensions
+`language` and `market`, in this order. English is the master language.
+
+```json
+{
+    "data": {
+        "slogan": {
+            "*": "Welcome",
+            "market=ch": "Welcome to Switzerland",
+            "language=de": "Willkommen",
+            "language=de;market=ch": "Grüezi"
+        }
+    }
+}
+```
+
+These rules apply to the keys:
+
+* A key consists of `dimension=value` pairs, separated by semicolons.
+* The pairs are **sorted by the name of the dimension**. `language=de;market=ch` is valid,
+  `market=ch;language=de` is rejected.
+* A dimension that does not matter is omitted. `market=ch` is the value for Switzerland in all
+  languages.
+* `*` is the base value. If the field is required, only the base value must be set.
+* Unknown dimensions and values are rejected.
+
+## How to Use the API
+
+### Retrieve All Values
+
+Without additional headers the API returns all values with their keys, exactly as shown above.
+
+### X-Partitions Header
+
+Use the `X-Partitions` header to let Squidex choose the best value. Each field with a custom partition
+then has a single value with the key `iv`, like a field that is not localizable.
+
+```javascript
+X-Partitions: language=de,market=ch
+{
+    ...,
+    "data": {
+        "slogan": {
+            "iv": "Grüezi"
+        }
+    }
+}
+```
+
+The pairs can be separated by commas or semicolons and can have any order. Unknown dimensions and
+values are ignored, because the header is used for all fields and not every field has the same
+partition. If there is no matching value, the field is empty.
+
+Combine the header with [`X-Flatten: true`](localization.md#x-flatten-header) to get the value without
+the `iv` key.
+
+### How the Value is Chosen
+
+Squidex returns **one stored value per field**: the most specific value that fits the request. It is
+chosen in three steps.
+
+**1. Drop the values that do not fit.** Each dimension in the key of a value must match the header,
+either directly, through a fallback or through the master value. If the header does not contain a
+dimension, or has an unknown value for it, all keys with this dimension are dropped. The base value `*`
+always fits, because its key has no dimensions. Values that are `null` are skipped.
+
+**2. Rank the remaining values.** Each key gets a rank for every dimension of the partition. From best to
+worst:
+
+1. The requested value.
+2. The fallbacks of the requested value, in the configured order. Only direct fallbacks are used, not
+   the fallbacks of the fallbacks.
+3. The master value.
+4. The dimension is omitted in the key.
+
+**3. Compare the dimensions in the configured order.** The first dimension decides. The next dimension
+is only compared if there is a tie.
+
+With the example above, you get these results:
+
+| Header | Result | Used key |
+| --- | --- | --- |
+| `language=de,market=ch` | Grüezi | `language=de;market=ch` |
+| `language=de,market=at` | Willkommen | `language=de` |
+| `language=de` | Willkommen | `language=de` |
+| `market=ch` | Welcome to Switzerland | `market=ch` |
+| `language=en,market=ch` | Welcome to Switzerland | `market=ch` |
+| `*` | Welcome | `*` |
+
+A dimension that is missing in the header is never guessed. With `market=ch` you do not get _Grüezi_,
+because this value is only for German.
+
+#### Example with Fallbacks
+
+Assume that the market `at` falls back to the market `de`, and that another field has more values. With
+the header `language=de,market=at` the keys are ranked like this:
+
+| Place | Stored key | `language` | `market` |
+| --- | --- | --- | --- |
+| **1 (chosen)** | `language=de;market=de` | Requested value | Fallback |
+| 2 | `language=de` | Requested value | Omitted |
+| 3 | `language=en;market=at` | Master value | Requested value |
+| 4 | `market=at` | Omitted | Requested value |
+| 5 | `*` | Omitted | Omitted |
+| Dropped | `language=de;market=ch` | Requested value | Does not fit |
+
+:::info
+
+The order of the dimensions is more important than the number of matches. In this example, `language`
+comes first, so every German value is preferred over the values for the requested market in other
+languages. If `market` came first, `language=en;market=at` would be chosen.
+
+:::
+
+### Filter and Sort
+
+Queries always use the **stored** values. The `X-Partitions` header has no influence on filters and
+sorting.
+
+In JSON queries, use the key in the path:
+
+```json
+{
+    "filter": {
+        "path": "data.slogan.market=ch",
+        "op": "eq",
+        "value": "Welcome to Switzerland"
+    }
+}
+```
+
+In OData, only the base value is available. Its name is `iv`:
+
+```
+$filter=data/slogan/iv eq 'Welcome'
+```
+
+### GraphQL
+
+The keys are not valid names in GraphQL. Therefore each field with a custom partition has two fields:
+
+* `iv` - The base value, or the chosen value if you use the `X-Partitions` header.
+* `partitions` - All stored values by key, as JSON. It is empty if you use the `X-Partitions` header.
+
+```graphql
+{
+  queryPagesContents {
+    data {
+      slogan {
+        iv
+        partitions
+      }
+    }
+  }
+}
+```
+
+To write the values, pass them as a variable:
+
+```graphql
+mutation Create($slogan: JsonScalar) {
+  createPagesContent(data: { slogan: { partitions: $slogan } }) {
+    id
+  }
+}
+```
+
+```json
+{
+    "slogan": {
+        "*": "Welcome",
+        "market=ch": "Welcome to Switzerland"
+    }
+}
+```
+
+If you only need the base value, use `iv` instead of `partitions`. It is stored with the key `*`:
+
+```graphql
+mutation Update {
+  updatePagesContent(id: "123", data: { slogan: { iv: "Welcome" } }) {
+    id
+  }
+}
+```
+
+:::warning
+
+An update replaces the complete field. The mutation above deletes all other values of `slogan`, such as
+`market=ch`. Use `patchPagesContent` with the same data to change the base value and keep the others.
+
+:::
+
+## Export
+
+The default [CSV export](content/export.mdx) has two columns for each field with a custom partition:
+`data.<field>.*` contains the base value and `data.<field>.partitions` contains all values as JSON.

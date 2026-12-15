@@ -11,6 +11,7 @@ import path from 'path';
 import { test as setup } from '../given-login/_fixture';
 import { writeJsonAsync } from '../utils';
 import { EDITORS_SCHEMA } from './_editors';
+import { seedPartitions } from './_partitions';
 
 setup('prepare docs app', async ({ page, appsPage, assetsPage, contentsPage, contentPage, rulesPage, rulePage, schemasPage, schemaPage }) => {
     setup.setTimeout(180_000);
@@ -53,8 +54,10 @@ setup('prepare docs app', async ({ page, appsPage, assetsPage, contentsPage, con
     // --- Content (several items, so export/list screenshots have rows) ------------------------
     await contentsPage.goto(appName, schemaName);
     const rows = page.locator('table tbody tr');
-    if (await rows.count() === 0) {
+    if (!await isVisible(rows)) {
         for (const title of ['Hello Squidex', 'Getting started', 'Content export demo']) {
+            // Reload the page, so that the notification of the previous item is gone.
+            await contentsPage.goto(appName, schemaName);
             await contentsPage.addContent();
             await page.locator('sqx-field-editor').first().getByRole('textbox').fill(title);
             await contentPage.savePublishAndClose();
@@ -119,6 +122,13 @@ setup('prepare docs app', async ({ page, appsPage, assetsPage, contentsPage, con
         await synchronized;
     } catch (e) {
         console.warn('editors schema seeding skipped:', (e as Error).message);
+    }
+
+    // --- Custom partitions (best-effort; needs a version that supports them) -------------------
+    try {
+        await seedPartitions(page);
+    } catch (e) {
+        console.warn('partitions seeding skipped:', (e as Error).message);
     }
 
     async function hasSchema(name: string) {
