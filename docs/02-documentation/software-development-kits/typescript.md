@@ -37,7 +37,7 @@ You can instantiate the client using the following code snippet:
 ```typescript
 import { SquidexClient } from "@squidex/squidex";
 
-const sdk = new SquidexClient({
+const client = new SquidexClient({
     appName: "your-app",
     clientId: "your-app:default",
     clientSecret: "xxx",
@@ -66,7 +66,7 @@ const client = new SquidexClient({
 
 The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.
 
-You can store the token in the local store.
+You can store the token in the browser's local storage:
 
 ```typescript
 const client = new SquidexClient({
@@ -75,12 +75,12 @@ const client = new SquidexClient({
 });
 ```
 
-One can also store the token in the session store using the following configuration:
+You can also store the token in the browser's session storage, under a custom key:
 
 ```typescript
 const client = new SquidexClient({
     ...
-    tokenStore: new SquidexClient.StorageTokenStore(sessionStore, 'MyTokenKey')
+    tokenStore: new SquidexClient.StorageTokenStore(sessionStorage, 'MyTokenKey')
 });
 ```
 
@@ -116,11 +116,12 @@ Use the following code snippet example to implement retry requests:
 const client = new SquidexClient({
     ...
     fetcherInterceptor: next => {
-        return args => {
+        return async args => {
             const NUM_ATTEMPTS = 5;
             for (let attempt = 1; attempt <= NUM_ATTEMPTS; attempt++) {
                 try {
-                    return next(args);
+                    // Without await, a failed request would not be caught here and never retried.
+                    return await next(args);
                 } catch (ex) {
                     if (attempt === NUM_ATTEMPTS) {
                         throw ex;
@@ -154,7 +155,7 @@ const createdSchema =
     });
 ```
 
-In order to query contents, use the `contents` property.
+To create or query contents, use the `contents` property.
 
 ```typescript
 const createdContent = 
