@@ -54,3 +54,9 @@ For all installations.
 To provide user authentication for your end users.
 
 * [How to use Squidex Identity](install-identity.md)
+
+## Optional: Sign in with an External Identity Provider
+
+To let users sign in to Squidex with an existing account, for example from Microsoft Entra ID (Azure AD).
+
+* [External Identity Providers](external-identity-providers/README.md)

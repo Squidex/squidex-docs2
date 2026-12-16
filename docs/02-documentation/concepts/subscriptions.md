@@ -24,6 +24,8 @@ Subscriptions can be managed in one of two ways:
 * **Per App:** The user who creates the subscription owns the subscription and can make changes. The included resources are exclusive to the App.
 * **Per Team:** The subscription applies to all Apps belonging to the team. All team _contributors_ own the subscription and can make changes. The included resources are shared between all the team's Apps.
 
+For a side-by-side comparison and help choosing between them, see [App Subscriptions v/s Team Subscriptions](subscriptions/app-subscriptions-v-s-team-subscriptions.md).
+
 ## Frequently Asked Questions
 
 ### Is Squidex Cloud or Self-Hosting Cheaper?
