@@ -16,6 +16,33 @@ const sidebars = {
           "id": "01-getting-started/squidex-cloud",
           "label": "Squidex Cloud"
         },
+        // Right after Squidex Cloud, whose final step sends new users to these guides.
+        {
+          "type": "category",
+          "label": "Quick Start Guides",
+          "link": {
+            "type": "doc",
+            "id": "01-getting-started/quick-start-guides/README"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "type": "doc",
+              "id": "01-getting-started/quick-start-guides/vue.js-blog-with-squidex",
+              "label": "Vue.js Blog with Squidex"
+            },
+            {
+              "type": "doc",
+              "id": "01-getting-started/quick-start-guides/react.js-blog-with-squidex",
+              "label": "React.js Blog with Squidex"
+            },
+            {
+              "type": "doc",
+              "id": "01-getting-started/quick-start-guides/angular-blog-with-squidex",
+              "label": "Angular Blog with Squidex"
+            }
+          ]
+        },
         {
           "type": "category",
           "label": "Installation Instructions",
@@ -227,32 +254,6 @@ const sidebars = {
           "type": "doc",
           "id": "01-getting-started/roadmap",
           "label": "Roadmap"
-        },
-        {
-          "type": "category",
-          "label": "Quick Start Guides",
-          "link": {
-            "type": "doc",
-            "id": "01-getting-started/quick-start-guides/README"
-          },
-          "collapsed": true,
-          "items": [
-            {
-              "type": "doc",
-              "id": "01-getting-started/quick-start-guides/vue.js-blog-with-squidex",
-              "label": "Vue.js Blog with Squidex"
-            },
-            {
-              "type": "doc",
-              "id": "01-getting-started/quick-start-guides/react.js-blog-with-squidex",
-              "label": "React.js Blog with Squidex"
-            },
-            {
-              "type": "doc",
-              "id": "01-getting-started/quick-start-guides/angular-blog-with-squidex",
-              "label": "Angular Blog with Squidex"
-            }
-          ]
         }
       ],
       "collapsed": false
