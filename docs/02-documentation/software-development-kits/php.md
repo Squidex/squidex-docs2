@@ -88,8 +88,6 @@ To use the client you have to use the correct property.
 For example, to create a schema use the `schemas` property.
 
 ```php
-$id = uniqid();
-
 $field = new UpsertSchemaFieldDto();
 $field->setName('field1');
 $field->setProperties(new StringFieldPropertiesDto());
@@ -99,7 +97,7 @@ $request->setName("my-schema");
 $request->setIsPublished(true);
 $request->setFields([$field]);
 
-$createdSchema = $this->client->schemas()->postSchema($request);
+$createdSchema = $client->schemas()->postSchema($request);
 ```
 
 In order to work with contents, use the `contents` property.
@@ -110,8 +108,8 @@ $data = [
         'iv' => 'My Value'
     ]
 ];
-    
-$createdContent = $this->client->contents()->postContent(static::$schema->getName(), $data);
+
+$createdContent = $client->contents()->postContent('my-schema', $data);
 ```
 
 ### Error Handling
@@ -125,7 +123,7 @@ try {
     $request = new CreateAppDto();
     $request->setName('my-app');
 
-    $client->getClient()->apps()->postApp($request);
+    $client->apps()->postApp($request);
 } catch (ApiException $e) {
     if ($e->getCode() == 400) {
         echo "App probably already exists.\n";

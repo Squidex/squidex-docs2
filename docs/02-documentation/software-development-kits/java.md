@@ -57,7 +57,7 @@ The `url` parameter is optional if you are using Squidex Cloud.
 
 ### Additional Configuration
 
-In this article, we will cover some of the important configuration values only. The client is based on the [OkHttp ](https://square.github.io/okhttp/)library to support all platforms including Android. Therefore many configuration options are available throug passing a custom client to Squidex. This client gets cloned to make customizations, for example for authentication.
+In this article, we will cover some of the important configuration values only. The client is based on the [OkHttp ](https://square.github.io/okhttp/)library to support all platforms including Android. Therefore many configuration options are available through passing a custom client to Squidex. This client gets cloned to make customizations, for example for authentication.
 
 #### Timeout
 
@@ -122,7 +122,7 @@ CreateSchemaDto request = CreateSchemaDto.builder()
     .isPublished(true)
     .build();
 
-SchemaDto createdSchema = client.schemas().postSchema(request);
+SchemaDto createdSchema = squidex.schemas().postSchema(request);
 ```
 
 In order to work with contents, use the `contents` property.
@@ -131,14 +131,14 @@ In order to work with contents, use the `contents` property.
 Map<String, Map<String, Object>> dataItem = new HashMap<>();
 Map<String, Object> dataField = new HashMap<>();
 dataItem.put("field1", dataField);
-dataField.put("iv", id);
+dataField.put("iv", "My Value");
 
 ContentsPostContentRequest request = ContentsPostContentRequest.builder()
     .body(dataItem)
     .publish(true)
     .build();
-    
-client.contents().postContent(schema.getName(), request);
+
+squidex.contents().postContent("my-schema", request);
 ```
 
 ### Error Handling
@@ -149,7 +149,7 @@ Refer to the code snippet below for an example:
 
 ```java
 try {
-    client.client().apps().postApp(
+    squidex.apps().postApp(
         CreateAppDto.builder()
             .name("my-app")
             .build());
@@ -168,6 +168,5 @@ try {
 As of this writing, the SDK has the following limitations:
 
 1. Endpoints to download files (e.g. assets) return a stream only and not metadata information like the content type or the content length.
-2. Endpoints to download files work for Node only and are not available in the browser. This is generally not an issue as assets are handled via direct links in the browser.
-3. The generated builders all follow the staged builder pattern. For untyped data, e.g. content items the builder is not available yet and you have to construct the data structure manually using hash maps and arrays.
-4. Deprecated methods and properties are not annotated yet.
+2. The generated builders all follow the staged builder pattern. For untyped data, e.g. content items the builder is not available yet and you have to construct the data structure manually using hash maps and arrays.
+3. Deprecated methods and properties are not annotated yet.
