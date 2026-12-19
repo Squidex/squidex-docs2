@@ -212,7 +212,10 @@ const config = {
       prism: {
         theme: themes.github,
         darkTheme: themes.dracula,
-        additionalLanguages: ['bash', 'json', 'csharp', 'graphql', 'yaml'],
+        // Fence languages used in docs/ that the default Prism bundle lacks; without them
+        // those blocks render as plain text. Not 'liquid': its hooks call the global Prism
+        // at render time, which Docusaurus removes, so every page with code fails to build.
+        additionalLanguages: ['bash', 'json', 'csharp', 'graphql', 'yaml', 'php', 'java', 'groovy'],
       },
     }),
 };
