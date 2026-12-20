@@ -29,12 +29,15 @@ Note, we weren't able to run newer versions of Docker on Windows 10 Home. If you
 
 ### For the Backend
 
-* [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-* [.NET 5 SDK](https://dotnet.microsoft.com/download/dotnet/5.0) (for version <= 6.1)
-* [.NET Core 2.2 SDK](https://dotnet.microsoft.com/download/dotnet-core/2.2) or [.NET Core 3.0 SDK](https://dotnet.microsoft.com/download/dotnet-core/3.0) (for older versions of Squidex)
+* The [.NET SDK](https://dotnet.microsoft.com/download/dotnet) for the .NET version of the branch you are working on
 * [MongoDB](https://www.mongodb.com)
 * Optionally: [RabbitMQ](https://www.rabbitmq.com/download.html)
 * Optionally: [EventStore](https://eventstore.org)
+
+Squidex moves to new .NET versions over time, so an older SDK cannot build the current source. To find the
+version you need, open `backend/src/Squidex/Squidex.csproj` and look at the `TargetFramework` element:
+`net8.0`, for example, means you need the .NET 8 SDK. Install that major version (or a newer SDK) from the
+[.NET download page](https://dotnet.microsoft.com/download/dotnet) and check it with `dotnet --list-sdks`.
 
 #### Setup
 
@@ -50,15 +53,17 @@ docker-compose up -d
 
 ### For the Frontend
 
-* [NodeJS](https://nodejs.org/en/) (>= 10.0)
+* [NodeJS](https://nodejs.org/en/), a current LTS version
 
-Usually, newer versions are better, but the newer versions of NodeJS are renowned for consuming a lot of memory during a build or when running _Webpack Dev Server_.
+Very old Node.js versions cannot install or build the current frontend. If `npm i` or `npm start` fails with
+an engine or syntax error, update Node.js to the current LTS release. Note that building the frontend or
+running the dev server can consume a lot of memory.
 
 ### IDEs and Editors
 
 You can use any editor you want, but our recommendation is to use:
 
-* [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/de/vs/community/) OR [Visual Studio 2019 Community Edition ](https://visualstudio.microsoft.com/vs/?rr=https%3A%2F%2Fwww.google.com%2F)for the backend.
+* [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/vs/community/) (or newer) for the backend. Visual Studio 2019 does not support the .NET versions that current Squidex releases are built for.
 * [Visual Studio Code](https://code.visualstudio.com) for the frontend with the following plugins installed:
   * [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) (to run linting for typescript).
   * [Stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) (to run linting for scss / css).
@@ -66,7 +71,7 @@ You can use any editor you want, but our recommendation is to use:
 
 ## How to Run Squidex
 
-To run Squidex, you must run both frontend and backend independently. This might feel redundant and annoying at first (we also had to use some code to run the the _Webpack Dev Server_ automatically when the application started), but it only takes a minute for the _Webpack Dev Server_ to begin. We have decoupled the commands so you can keep the _Webpack Dev Server_ running, even when you have to restart the backend application.
+To run Squidex, you must run both frontend and backend independently. This might feel redundant and annoying at first (we also had to use some code to run the _Webpack Dev Server_ automatically when the application started), but it only takes a minute for the _Webpack Dev Server_ to begin. We have decoupled the commands so you can keep the _Webpack Dev Server_ running, even when you have to restart the backend application.
 
 :::info
 
@@ -88,7 +93,7 @@ npm start
 
 :::info
 
-Installing the dependencies is only needed once or when the `project.json` file has changed.
+Installing the dependencies is only needed once or when the `package.json` file has changed.
 
 :::
 
@@ -113,7 +118,7 @@ Ensure that the `ASPNETCORE_ENVIRONMENT` environment variable is set to `Develop
 
 Open [https://localhost:5001](https://localhost:5001) to run Squidex.
 
-You can also run and debug the backend with Visual Studio 2019. Here are some **recommended** steps you should undertake before starting your debug session:
+You can also run and debug the backend with Visual Studio 2022. Here are some **recommended** steps you should undertake before starting your debug session:
 
 1. Ensure that you run the `Squidex` project, which means that you use the integrated Kestrel web server (this begins faster than IIS Express).
 2. Uncheck the `Launch browser` setting. You just want to keep Squidex open during development (and not constantly close and open the window) to make debugging the frontend with your browser easier.
