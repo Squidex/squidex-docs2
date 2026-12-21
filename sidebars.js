@@ -60,7 +60,14 @@ const sidebars = {
                 "id": "01-getting-started/installation/platforms/README"
               },
               "collapsed": true,
+              // Same order as the Platforms landing page: own server, then cloud providers,
+              // then the deprecated guide last so it never comes before its replacement.
               "items": [
+                {
+                  "type": "doc",
+                  "id": "01-getting-started/installation/platforms/install-on-docker",
+                  "label": "Install on Docker"
+                },
                 {
                   "type": "doc",
                   "id": "01-getting-started/installation/platforms/install-on-kubernetes",
@@ -68,8 +75,8 @@ const sidebars = {
                 },
                 {
                   "type": "doc",
-                  "id": "01-getting-started/installation/platforms/install-on-aws",
-                  "label": "Install on AWS (Deprecated)"
+                  "id": "01-getting-started/installation/platforms/install-on-iis",
+                  "label": "Install on IIS"
                 },
                 {
                   "type": "doc",
@@ -93,18 +100,8 @@ const sidebars = {
                 },
                 {
                   "type": "doc",
-                  "id": "01-getting-started/installation/platforms/install-on-docker",
-                  "label": "Install on Docker"
-                },
-                {
-                  "type": "doc",
                   "id": "01-getting-started/installation/platforms/install-on-heroku",
                   "label": "Install on Heroku"
-                },
-                {
-                  "type": "doc",
-                  "id": "01-getting-started/installation/platforms/install-on-iis",
-                  "label": "Install on IIS"
                 },
                 {
                   "type": "doc",
@@ -120,6 +117,11 @@ const sidebars = {
                   "type": "doc",
                   "id": "01-getting-started/installation/platforms/install-on-weeny-cloud",
                   "label": "Install on Weeny Cloud"
+                },
+                {
+                  "type": "doc",
+                  "id": "01-getting-started/installation/platforms/install-on-aws",
+                  "label": "Install on AWS (Deprecated)"
                 }
               ]
             },
@@ -166,11 +168,6 @@ const sidebars = {
               ]
             },
             {
-              "type": "doc",
-              "id": "01-getting-started/installation/install-identity",
-              "label": "Install Identity (Deprecated)"
-            },
-            {
               "type": "category",
               "label": "External Identity Providers",
               "link": {
@@ -185,6 +182,12 @@ const sidebars = {
                   "label": "Azure AD (OAuth) with Squidex"
                 }
               ]
+            },
+            // Unmaintained; kept last so it does not come before the maintained guides.
+            {
+              "type": "doc",
+              "id": "01-getting-started/installation/install-identity",
+              "label": "Install Identity (Deprecated)"
             }
           ]
         },

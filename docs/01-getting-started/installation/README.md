@@ -49,14 +49,16 @@ For all installations.
 * [Securing a Production Installation](configuration.md#securing-a-production-installation)
 * [Upgrading Squidex](upgrading.md)
 
-## Optional: Configure Squidex.Identity
-
-To provide user authentication for your end users.
-
-* [How to use Squidex Identity](install-identity.md)
-
 ## Optional: Sign in with an External Identity Provider
 
 To let users sign in to Squidex with an existing account, for example from Microsoft Entra ID (Azure AD).
 
 * [External Identity Providers](external-identity-providers/README.md)
+
+## Deprecated
+
+These guides are kept for existing installations only. Do not use them for new setups.
+
+* [Install Identity](install-identity.md) — Squidex Identity, a single sign-on server for your end users, is no longer maintained.
+* [Install on AWS](platforms/install-on-aws.md) — the AWS Marketplace image it describes is no longer available.
+  Use [AWS EC2 using Docker](platforms/install-on-aws-ec2.md) instead.
