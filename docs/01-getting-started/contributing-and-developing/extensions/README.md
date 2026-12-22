@@ -18,7 +18,7 @@ Read the following article to understand how to write custom editors for the Man
 
 ## How to Write a Custom Plugin
 
-So far (as of October 2019), Squidex has a limited plugin architecture that can be used for most cases. In this section we will give you an introduction how to write this type of plugin, and how to register it in Squidex.
+Squidex has a limited plugin architecture that can be used for most cases. In this section we will give you an introduction how to write this type of plugin, and how to register it in Squidex.
 
 In this tutorial we use `Squidex.Extensions` project as an example, which also contains a sample plugin.
 
@@ -27,7 +27,7 @@ In this tutorial we use `Squidex.Extensions` project as an example, which also c
 Checkout the source code from GitHub:
 
 ```bash
-git@github.com:Squidex/squidex.git
+git clone https://github.com/Squidex/squidex.git
 ```
 
 You only need the source code for development. There are other approaches on how to deploy the newest version of Squidex with your plugin.
@@ -38,7 +38,10 @@ First, you need to create a new .NET class library to the backend solution:
 
 ![Create a .NET Core Class Library](/images/squidex/create-a-net-core-class-library.png)
 
-Ensure that you target `netcoreapp3.0`.
+Your class library must target the same .NET version as the Squidex source you are building against,
+otherwise it cannot reference the Squidex projects. Open `backend/src/Squidex/Squidex.csproj`, look at its
+`TargetFramework` element (for example `net8.0`) and use the same value in your class library's project
+file. See [Developing](../developing.md#for-the-backend) for the matching .NET SDK.
 
 Then add references to the following other projects in the solution:
 
@@ -78,7 +81,7 @@ namespace Squidex.Extensions.Samples.AssetStore
 
 You can also add multiple implementations to your class library if you have multiple extensions in one project and want to group them together.
 
-### 3. Reference your plugin
+### 4. Reference your plugin
 
 Add a reference to your plugin in the `Squidex` project.
 
