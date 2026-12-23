@@ -30,9 +30,9 @@ Pick the path that matches what you want to do:
 
 ### 🚀 Start immediately with Squidex Cloud
 
-Read our guide for new users and learn how to publish your first content with Squidex.
+Sign up for the hosted version, create your first App from a starter sample and connect it to a frontend.
 
-➡️ [Introduction and first steps](02-documentation/introduction-and-use-case.md)
+➡️ [Get started with Squidex Cloud](01-getting-started/squidex-cloud.md)
 
 ### 🖥️ Install Squidex on your own machines
 
@@ -48,6 +48,7 @@ Check out our contributor guide with instructions on how to build, run and exten
 
 ## Popular Topics
 
+* [Introduction and Use Case](02-documentation/introduction-and-use-case.md) — the FoodCrunch sample project that the examples throughout the docs refer to.
 * [API overview](02-documentation/developer-guides/api-overview/) — query and manage content over REST and GraphQL.
 * [Schemas](02-documentation/concepts/schemas/) — model your content.
 * [Rules](02-documentation/concepts/rules) — react to content changes with webhooks and integrations.
