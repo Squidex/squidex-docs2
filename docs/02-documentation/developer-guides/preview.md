@@ -8,19 +8,19 @@ By default, Squidex only delivers content that has been published but it is bene
 
 ## The Problem Statement
 
-A traditional content management systems typically has a WYSIWYG (what you see is what you get) editor or other editing functionality where the editor can edit the content directly and understands how and where the content is used.
+A traditional content management system typically has a WYSIWYG (what you see is what you get) editor or other editing functionality where the editor can edit the content directly and understands how and where the content is used.
 
 This is a challenge for a headless CMS, because of the following reasons:
 
 1. There might be more than one place where a content item is used. For example, multiple websites or multiple applications (e.g. mobile Apps).
-2. The frontend is not controlled or created by the headless CMS. Therefore, it cannot provide direct WYSIWG functionality and inline editing in general is tricky.
-3. Sometimes a content item has to go through multiple steps until can be published to a website. For example, when you have a complex workflow with several review steps or when the publishing process takes very long due to technical challenges.
+2. The frontend is not controlled or created by the headless CMS. Therefore, it cannot provide direct WYSIWYG functionality and inline editing in general is tricky.
+3. Sometimes a content item has to go through multiple steps until it can be published to a website. For example, when you have a complex workflow with several review steps or when the publishing process takes very long due to technical challenges.
 
 Squidex cannot solve all these problems but with a little bit help from the frontend developers it can make life easier for content editors.
 
 ### Solutions
 
-We have several solutions that work together to solve the challenges. They are are best described through use cases.
+We have several solutions that work together to solve the challenges. They are best described through use cases.
 
 1. **Use Case 1: Display Unpublished Content Items**  \
    As a content editor you may wish to preview the content item even if it is not published or reviewed yet, perhaps to check if its appearance looks correct and that it's well-formatted in the production environment.
@@ -29,15 +29,15 @@ We have several solutions that work together to solve the challenges. They are a
 3. **Use Case 3: Link to the Source of a Content Item**\
    As a content editor you might want to see which parts of the website come from Squidex and how you can edit them in the Squidex Management UI.
 
-## User Case 1: Display Unpublished Content Items
+## Use Case 1: Display Unpublished Content Items
 
 By default, Squidex only provides published content items over the API, because the purpose is to only deliver finished content items that have followed a defined workflow.
 
-This means that a content editor cannot preview content items while they them. Even if the content editor knows where a content item would be used, they cannot see it, because the application only receives published content items.
+This means that a content editor cannot preview content items while they are working on them. Even if the content editor knows where a content item would be used, they cannot see it, because the application only receives published content items.
 
 To solve this challenge, Squidex provides a special header:
 
-Add the `X-Unpublished = 1` header to all requests to retrieve unpublished content items.
+Add the `X-Unpublished: 1` header to all requests to retrieve unpublished content items.
 
 :::info
 
@@ -53,19 +53,23 @@ Of course, no one wants to display unpublished content items to the end users. T
 
 For the Squidex website there's a "Top Secret" query parameter that's just been added to the blog page. When this query parameter is set to true, it will add this header to the requests.
 
-The following example shows how you can implement this with the C# client library:
+The following example shows how you can implement this with the [.NET SDK](../software-development-kits/net-standard/README.md) (version 15 and above), where `client` is your `ISquidexClient` instance:
 
 ```csharp
 public BlogPost Post { get; set; }
 
 public async Task<IActionResult> OnGet(string slug, bool secretQueryParameter = false)
 {
-    var postsClient = clientManager.GetClient<BlogPost, BlogPostData>("blog");
+    var postsClient = client.Contents<BlogPost, BlogPostData>("blog");
 
     var context = QueryContext.Default.Unpublished(secretQueryParameter);
 
-    var posts = await postsClient.GetAsync(filter: $"data/slug/iv eq '{slug}'", context);
-    var post = pages.Items.FirstOrDefault();
+    var posts = await postsClient.GetAsync(new ContentQuery
+    {
+        Filter = $"data/slug/iv eq '{slug}'"
+    }, context);
+
+    var post = posts.Items.FirstOrDefault();
 
     if (post == null)
     {
