@@ -458,16 +458,17 @@ const sidebars = {
                 "id": "02-documentation/software-development-kits/net-standard/README"
               },
               "collapsed": true,
+              // Current SDK first, matching the .NET landing page; the legacy v14 guide comes last.
               "items": [
-                {
-                  "type": "doc",
-                  "id": "02-documentation/software-development-kits/net-standard/version-v14-and-earlier",
-                  "label": "Version v14 (and Earlier)"
-                },
                 {
                   "type": "doc",
                   "id": "02-documentation/software-development-kits/net-standard/version-v15-and-later",
                   "label": "Version v15 (and Later)"
+                },
+                {
+                  "type": "doc",
+                  "id": "02-documentation/software-development-kits/net-standard/version-v14-and-earlier",
+                  "label": "Version v14 (and Earlier)"
                 }
               ]
             },
