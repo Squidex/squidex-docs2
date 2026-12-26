@@ -17,7 +17,7 @@ replace();
 ## Do Not Return Sensitive Information When Queried by a Client
 
 ```javascript
-if (ctx.isClient) { // ctx Variable contains all Context information
+if (ctx.user.isClient) { // ctx contains all context information
     ctx.data.password.iv = '********';
     // Tell Squidex that the content should be replaced.
     replace(); 
@@ -27,7 +27,7 @@ if (ctx.isClient) { // ctx Variable contains all Context information
 ## Do Not Allow the Client to Set Fields
 
 ```javascript
-if (ctx.isClient && ctx.data.password.iv) {
+if (ctx.user.isClient && ctx.data.password.iv) {
     // Tell Squidex to return a 403 (Forbidden)
     disallow();
 }
@@ -36,7 +36,7 @@ if (ctx.isClient && ctx.data.password.iv) {
 ## Ensure that Two Fields Have the Same Value
 
 ```javascript
-if (data.password.iv !== data.passwordConfirm.iv) {
+if (ctx.data.password.iv !== ctx.data.passwordConfirm.iv) {
     // Tell Squidex to return a 400 (Bad Request)
     reject('Passwords must be the same');
 }
@@ -72,7 +72,7 @@ replace();
 Calculate the number of words in a Markdown field:
 
 ```javascript
-ctx.data.wordCount.iv = wordCount(markdown2Text(ctx.data.html.iv)));
+ctx.data.wordCount.iv = wordCount(markdown2Text(ctx.data.text.iv));
 // Tell Squidex that the content should be replaced.
 replace();
 ```
@@ -80,7 +80,7 @@ replace();
 Calculate the number of characters in a HTML field:
 
 ```javascript
-ctx.data.characterCount.iv = characterCount(html2Text(ctx.data.html.iv)));
+ctx.data.characterCount.iv = characterCount(html2Text(ctx.data.html.iv));
 // Tell Squidex that the content should be replaced.
 replace();
 ```
@@ -112,7 +112,7 @@ if (ctx.data.isLocked && ctx.data.isLocked.iv === true) {
 
 ## Enrich Your Content with Data from External Services
 
-You can use the `getJSON` function to enrich the content with data from external services. This example is a little bit more complicated that the other examples above, but let's jump into the code first:
+You can use the `getJSON` function to enrich the content with data from external services. This example is a little bit more complicated than the other examples above, but let's jump into the code first:
 
 ```javascript
 var url = 'https://jsonplaceholder.typicode.com/todos/1';
@@ -122,7 +122,7 @@ var headers = {
 };
 
 getJSON(url, function(result) {
-    data.title.iv = result.title;
+    ctx.data.title.iv = result.title;
     // Tell Squidex that the content should be replaced.
     replace();
 }, headers);
