@@ -8,7 +8,7 @@ Squidex offers official SDKs for several platforms. All of them are mostly gener
 [OpenAPI specification](https://cloud.squidex.io/api/docs), so they cover the full API — not only
 reading and writing content, but also managing Apps, schemas and rules.
 
-| SDK | Platforms | Package | Version |
+| SDK | Platforms | Package | Latest&nbsp;Version |
 | --- | --- | --- | --- |
 | [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [![Version on nuget.org](https://badgen.net/nuget/v/Squidex.ClientLibrary?label=nuget)](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
 | [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [![Version on npm](https://badgen.net/npm/v/@squidex/squidex?label=npm)](https://www.npmjs.com/package/@squidex/squidex) |
