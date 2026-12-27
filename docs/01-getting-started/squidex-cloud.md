@@ -29,4 +29,4 @@ In the following example, we will use the hotel website to quickly create an App
     ![Create an App from a template](/images/quick-start/create-app.png)
 4. Click on the newly created App to access it.
 5. You can now explore the pre-populated schemas and content and make modifications / additions to them. For a better understanding we highly recommend looking at the [documentation](../02-documentation/concepts/README.md).
-6. At this point the App is ready to be used with a frontend of your choice. The guide [Run a Starter](quick-start-guides/run-a-starter.mdx) connects it to a complete website with Next.js, React, Angular, Vue or ASP.NET Core.
+6. At this point the App is ready to be used with a frontend of your choice. The guide [Run a Starter](quick-start-guides/run-a-starter.mdx) connects it to a complete website with Next.js, React, Angular, Vue, ASP.NET Core, Go, Java, PHP or Python.

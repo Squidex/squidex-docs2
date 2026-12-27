@@ -1,5 +1,5 @@
 ---
-description: Squidex provides official SDKs for .NET, TypeScript/JavaScript, Java, PHP and Python.
+description: Squidex provides official SDKs for .NET, TypeScript/JavaScript, Java, PHP, Python and Go.
 ---
 
 # Software Development Kits
@@ -15,6 +15,7 @@ reading and writing content, but also managing Apps, schemas and rules.
 | [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [![Version on Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex?label=)](https://central.sonatype.com/artifact/io.squidex/squidex) |
 | [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [![Version on Packagist](https://img.shields.io/packagist/v/squidex/squidex?label=)](https://packagist.org/packages/squidex/squidex) |
 | [Python](python.md) | Python 3.10 or newer | `squidex` | [![Version on PyPI](https://img.shields.io/pypi/v/squidex?label=)](https://pypi.org/project/squidex/) |
+| [Go](go.md) | Go 1.25 or newer | `github.com/squidex/sdk-go` | [![Version on pkg.go.dev](https://img.shields.io/github/v/tag/Squidex/sdk-go?label=)](https://pkg.go.dev/github.com/squidex/sdk-go) |
 
 :::info
 
@@ -41,5 +42,5 @@ from the OpenAPI specification.
 
 All SDKs are developed in one repository:
 [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks). Please open issues and
-pull requests there. The repositories `sdk-dotnet`, `sdk-node`, `sdk-java`, `sdk-php` and `sdk-python`
-are read-only copies.
+pull requests there. The repositories `sdk-dotnet`, `sdk-node`, `sdk-java`, `sdk-php`, `sdk-python` and
+`sdk-go` are read-only copies.

@@ -84,6 +84,25 @@ for content in contents.items:
     print(content.id, content.data["field1"]["iv"])
 ```
 
+### GraphQL
+
+GraphQL returns contents with their references in one request:
+
+```python
+result = client.contents.post_graphql(
+    body={
+        "query": "query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }",
+        "variables": {"top": 5},
+    },
+    languages="en",
+)
+
+for post in result["data"]["queryBlogContents"]:
+    print(post["flatData"]["title"])
+```
+
+Errors in the query do not raise an exception. They are returned as `errors`. Use `unpublished=True` to get drafts.
+
 ### Error Handling
 
 The SDK uses exceptions for error handling.

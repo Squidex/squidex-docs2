@@ -97,7 +97,7 @@ This feature gives the content authors a lot more flexibility and simplifies the
 
 ### Examples
 
-The [hotel starter](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel) uses this feature with Next.js, React, Angular, Vue and ASP.NET Core. The section [Hotels inside of texts](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel#hotels-inside-of-texts) of the specification describes how it works.
+The [hotel starter](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel) uses this feature in all versions, for example for Next.js, ASP.NET Core and Python. The section [Hotels inside of texts](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel#hotels-inside-of-texts) of the specification describes how it works.
 
 :::info
 

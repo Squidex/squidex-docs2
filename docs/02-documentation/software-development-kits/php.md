@@ -118,6 +118,26 @@ $createdContent = $client->contents()->postContent('my-schema', $data, publish: 
 $contents = $client->contents()->getContents('my-schema');
 ```
 
+### GraphQL
+
+GraphQL returns contents with their references in one request:
+
+```php
+$result = $client->contents()->postGraphQL(
+    body: [
+        'query' => 'query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }',
+        'variables' => ['top' => 5],
+    ],
+    languages: 'en',
+);
+
+foreach ($result->data->queryBlogContents as $post) {
+    echo $post->flatData->title . PHP_EOL;
+}
+```
+
+Errors in the query do not throw an exception. They are returned as `errors`. Use `unpublished: true` to get drafts.
+
 ### Error Handling
 
 The SDK uses exceptions for error handling.

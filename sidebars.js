@@ -478,6 +478,11 @@ const sidebars = {
               "type": "doc",
               "id": "02-documentation/software-development-kits/python",
               "label": "Python"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/software-development-kits/go",
+              "label": "Go"
             }
           ]
         },

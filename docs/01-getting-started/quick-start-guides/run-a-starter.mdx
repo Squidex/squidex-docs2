@@ -1,5 +1,5 @@
 ---
-description: Create a Website With Next.js, React, Angular, Vue or ASP.NET Core in a Few Minutes
+description: Create a Website With Next.js, React, Angular, Vue, ASP.NET Core, Go, Java, PHP or Python in a Few Minutes
 ---
 
 import Tabs from '@theme/Tabs';
@@ -16,7 +16,10 @@ choose the other template and replace `hotel` with `profile` in all paths.
 
 * An account at [Squidex Cloud](../squidex-cloud.md) or your own [installation](../installation/README.md).
 * [Git](https://git-scm.com).
-* A current version of [Node.js](https://nodejs.org), or the [.NET 10 SDK](https://dotnet.microsoft.com/download) for ASP.NET Core.
+* The tools for your framework:
+  * A current version of [Node.js](https://nodejs.org) for Next.js, React, Angular and Vue.
+  * The [.NET 10 SDK](https://dotnet.microsoft.com/download) for ASP.NET Core.
+  * [Go](https://go.dev/dl) 1.26, Java 21, PHP 8.4 with [Composer](https://getcomposer.org) or [Python](https://www.python.org/downloads) 3.12, or newer versions.
 
 ## 1. Create the App
 
@@ -58,7 +61,7 @@ The template contains one client for each kind of website:
 
 | Client | For | Access |
 | --- | --- | --- |
-| `website` | Next.js, ASP.NET Core | With a secret that stays on the server |
+| `website` | Next.js, ASP.NET Core, Go, Java, PHP, Python | With a secret that stays on the server |
 | `browser` | React, Angular, Vue | Without a secret (anonymous) |
 
 Both can only read the content of the website and create booking requests.
@@ -117,13 +120,25 @@ dotnet user-secrets set Squidex:ClientSecret "<SECRET>"
 ```
 
 </TabItem>
+<TabItem value="server" label="Go, Java, PHP, Python">
+
+Go to the folder of your language in `squidex-samples/starters/hotel`: `go`, `java`, `php` or `python`. Copy `.env.example` to `.env` and enter the values of the client `website`:
+
+```bash
+SQUIDEX_APP_NAME=my-hotel
+SQUIDEX_CLIENT_ID=my-hotel:website
+SQUIDEX_CLIENT_SECRET=<SECRET>
+```
+
+</TabItem>
 </Tabs>
 
 :::warning
 
 Everybody who knows the name of your App can use an anonymous client. The client `browser` can also read
 **drafts**, because Squidex has no separate permission for them. Do not store confidential content in these
-schemas, and turn off the anonymous access of the client if you use Next.js or ASP.NET Core.
+schemas, and turn off the anonymous access of the client if you do not use React, Angular
+or Vue.
 
 :::
 
@@ -142,12 +157,39 @@ For ASP.NET Core, in the same folder as before:
 dotnet run
 ```
 
+For Go:
+
+```bash
+go run .
+```
+
+For Java (`mvnw.cmd` on Windows):
+
+```bash
+./mvnw spring-boot:run
+```
+
+For PHP:
+
+```bash
+composer install
+composer dev
+```
+
+For Python (`.venv\Scripts\` instead of `.venv/bin/` on Windows):
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python manage.py runserver 3000
+```
+
 Open `http://localhost:3000`. You should see the website with the example content.
 
 ## 5. Change the Content
 
 Open the schema `pages` under **Content** in Squidex, change a text of the home page and save it.
-Reload the website to see the change. Next.js and ASP.NET Core cache the pages for up to 60 seconds.
+Reload the website to see the change. Versions with a server cache the pages for up to 60 seconds.
 
 ## Next Steps
 

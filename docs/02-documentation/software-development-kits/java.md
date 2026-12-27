@@ -28,7 +28,7 @@ Add the dependency in your `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'io.squidex:squidex:2.0.1'
+    implementation 'io.squidex:squidex:2.1.0'
 }
 ```
 
@@ -40,7 +40,7 @@ Add the dependency in your `pom.xml`:
 <dependency>
     <groupId>io.squidex</groupId>
     <artifactId>squidex</artifactId>
-    <version>2.0.1</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 
@@ -141,6 +141,20 @@ ContentDto createdContent = squidex.contents().postContent("my-schema", data).pu
 
 ContentsDto contents = squidex.contents().getContents("my-schema").execute();
 ```
+
+### GraphQL
+
+GraphQL returns contents with their references in one request:
+
+```java
+Map<String, Object> query = Map.of(
+    "query", "query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }",
+    "variables", Map.of("top", 5));
+
+Object result = squidex.contents().postGraphQL().body(query).languages("en").execute();
+```
+
+The result consists of maps and lists. Convert it with Gson if you want to use your own classes. Errors in the query do not throw an exception. They are returned as `errors`. Use `unpublished(true)` to get drafts.
 
 ### Error Handling
 

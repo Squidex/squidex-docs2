@@ -77,7 +77,7 @@ You just have to reference the editor SDK and handle the events. You also have t
 
 If you want to use a framework, start with one of these projects:
 
-* [Editor with Angular](https://github.com/Squidex/squidex-samples/tree/master/starters/editor/angular): Minimal editor for a string field.
+* Editor with [Angular](https://github.com/Squidex/squidex-samples/tree/master/starters/editor/angular), [React](https://github.com/Squidex/squidex-samples/tree/master/starters/editor/react) and [Vue](https://github.com/Squidex/squidex-samples/tree/master/starters/editor/vue): Minimal editor for a string field.
 * [Compose with React](https://github.com/Squidex/squidex-samples/tree/master/starters/compose/react): Page builder with drag and drop that selects content items and assets with the dialogs of Squidex.
 
 ## API
