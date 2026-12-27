@@ -8,13 +8,13 @@ Squidex offers official SDKs for several platforms. All of them are mostly gener
 [OpenAPI specification](https://cloud.squidex.io/api/docs), so they cover the full API — not only
 reading and writing content, but also managing Apps, schemas and rules.
 
-| SDK | Platforms | Package | Registry |
+| SDK | Platforms | Package | Version |
 | --- | --- | --- | --- |
-| [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [nuget.org](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
-| [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [npm](https://www.npmjs.com/package/@squidex/squidex) |
-| [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex) |
-| [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [Packagist](https://packagist.org/packages/squidex/squidex) |
-| [Python](python.md) | Python 3.10 or newer | `squidex` | [PyPI](https://pypi.org/project/squidex/) |
+| [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [![Version on nuget.org](https://img.shields.io/nuget/v/Squidex.ClientLibrary?label=nuget)](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
+| [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [![Version on npm](https://img.shields.io/npm/v/@squidex/squidex?label=npm)](https://www.npmjs.com/package/@squidex/squidex) |
+| [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [![Version on Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex?label=maven%20central)](https://central.sonatype.com/artifact/io.squidex/squidex) |
+| [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [![Version on Packagist](https://img.shields.io/packagist/v/squidex/squidex?label=packagist)](https://packagist.org/packages/squidex/squidex) |
+| [Python](python.md) | Python 3.10 or newer | `squidex` | [![Version on PyPI](https://img.shields.io/pypi/v/squidex?label=pypi)](https://pypi.org/project/squidex/) |
 
 :::info
 
@@ -32,8 +32,8 @@ browser. Websites that run completely in the browser can call the API with an
 
 :::
 
-Because the SDKs are generated, each package tracks the API closely; always check the linked registry
-for the latest published version before pinning a dependency. If your platform is not listed, you can
+Because the SDKs are generated, each package tracks the API closely; check the version in the
+table before pinning a dependency. If your platform is not listed, you can
 call the [REST API](../developer-guides/api-overview/README.md) directly or generate your own client
 from the OpenAPI specification.
 
