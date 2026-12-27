@@ -97,12 +97,12 @@ This feature gives the content authors a lot more flexibility and simplifies the
 
 ### Examples
 
-A sample for this feature is available in GitHub: [the React sample-hotels app](https://github.com/Squidex/squidex-samples/tree/master/jscript/react/sample-hotels).
+The [hotel starter](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel) uses this feature with Next.js, React, Angular, Vue and ASP.NET Core. The section [Hotels inside of texts](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel#hotels-inside-of-texts) of the specification describes how it works.
 
 :::info
 
-This sample does not use the _FoodCrunch_ use case but can be used as a reference to understand how it is implemented.
+This starter does not use the _FoodCrunch_ use case but can be used as a reference to understand how it is implemented.
 
 :::
 
-The template for the schemas and sample content is also available under: [the sample-hotels template](https://github.com/Squidex/templates/tree/main/sample-hotels)
+The [sample-quiet-hours template](https://github.com/Squidex/templates/tree/main/sample-quiet-hours) contains the schemas and the example content. Follow the [Quick Start Guide](../../01-getting-started/quick-start-guides/run-a-starter.mdx) to run it.

@@ -12,6 +12,7 @@ import { test as setup } from '../given-login/_fixture';
 import { writeJsonAsync } from '../utils';
 import { EDITORS_SCHEMA } from './_editors';
 import { seedPartitions } from './_partitions';
+import { seedQuickStart } from './_quick-start';
 
 setup('prepare docs app', async ({ page, appsPage, assetsPage, contentsPage, contentPage, rulesPage, rulePage, schemasPage, schemaPage }) => {
     setup.setTimeout(180_000);
@@ -129,6 +130,13 @@ setup('prepare docs app', async ({ page, appsPage, assetsPage, contentsPage, con
         await seedPartitions(page);
     } catch (e) {
         console.warn('partitions seeding skipped:', (e as Error).message);
+    }
+
+    // --- App for the Quick Start Guides (best-effort; loads the template from GitHub) ----------
+    try {
+        await seedQuickStart(page);
+    } catch (e) {
+        console.warn('quick start seeding skipped:', (e as Error).message);
     }
 
     async function hasSchema(name: string) {

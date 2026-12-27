@@ -4,32 +4,42 @@ description: Learn How to Quickly Get Started With Squidex
 
 # Quick Start Guides
 
-These guides are the fastest way to see Squidex working with your framework of choice. Each one builds
-the same small example — a **blog** — so you can pick the guide for your stack and have content flowing
-into a running front end in a few minutes.
+The fastest way to see Squidex working is to run a **starter**: a complete website with example content
+that you can use as the starting point for your own project. You create an App from a template, download
+the code for your framework and enter the name of your App.
 
-**Who these are for:** front-end and full-stack developers who want a concrete, copy-along starting
-point. If you prefer a deeper, decision-by-decision build, see the [Tutorials](../../02-documentation/developer-guides/tutorials/README.md)
+**Who this is for:** front-end and full-stack developers who want a concrete, working result first.
+If you prefer a deeper, decision-by-decision build, see the [Tutorials](../../02-documentation/developer-guides/tutorials/README.md)
 instead.
 
-## Before You Start
+➡️ [Run a Starter](run-a-starter.mdx)
 
-You need:
+## Choose Your Starter
 
-* A Squidex App. The examples use [Squidex Cloud](../squidex-cloud.md) (`cloud.squidex.io`), but you
-  can replace the Cloud URL with your own [self-hosted](../installation/README.md) domain anywhere it
-  appears.
-* A **client** in that App to call the API, and the access token it provides — see
-  [Authentication](../../02-documentation/developer-guides/api-overview/authentication.md).
-* A working development environment for the framework you choose below.
+| Starter | What it shows |
+| --- | --- |
+| [Hotel](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel) | Website of a hotel group with a journal in two languages: pages built from components, references, search and paging, hotels inside of rich text, a custom editor and a form that creates content. |
+| [Profile](https://github.com/Squidex/squidex-samples/tree/master/starters/profile) | Personal profile on a single page. The simple starter to learn the basics. |
+| [Compose](https://github.com/Squidex/squidex-samples/tree/master/starters/compose) | Landing pages that editors build with drag and drop inside of Squidex. Only for React. |
+| [Editor](https://github.com/Squidex/squidex-samples/tree/master/starters/editor) | Minimal custom editor for your own ideas. Only for Angular. |
+
+[![Screenshot of the hotel starter](https://raw.githubusercontent.com/Squidex/squidex-samples/master/starters/hotel/screenshot.jpg)](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel)
 
 ## Choose Your Framework
 
-Each guide covers creating the blog schema, connecting to the Content API and rendering the posts:
+The hotel and the profile look the same in every framework:
 
-* [React.js Blog with Squidex](react.js-blog-with-squidex.md)
-* [Vue.js Blog with Squidex](vue.js-blog-with-squidex.md)
-* [Angular Blog with Squidex](angular-blog-with-squidex.md)
+| Framework | Hotel | Profile | Requests to Squidex |
+| --- | --- | --- | --- |
+| Next.js | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/nextjs) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/nextjs) | On the server |
+| ASP.NET Core MVC | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/csharp-controller) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/csharp-controller) | On the server |
+| ASP.NET Core Razor Pages | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/csharp-pages) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/csharp-pages) | On the server |
+| React | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/react) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/react) | In the browser |
+| Angular | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/angular) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/angular) | In the browser |
+| Vue | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel/vue) | [Code](https://github.com/Squidex/squidex-samples/tree/master/starters/profile/vue) | In the browser |
 
-By the end you will have a running app that reads content from Squidex over the API — a foundation you
-can extend with your own schemas and pages.
+The versions with a server keep the _Client Secret_ private. In the hotel starter, only they contain the
+preview of drafts, live updates, the feed and the sitemap.
+
+If you use another framework, implement the [specification of the hotel starter](https://github.com/Squidex/squidex-samples/tree/master/starters/hotel#specification).
+It describes all pages and queries.

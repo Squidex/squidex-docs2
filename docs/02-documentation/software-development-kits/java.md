@@ -14,7 +14,13 @@ Use this SDK in your Java application to integrate with Squidex CMS.
 
 ## Install the SDK
 
-The SDK is available on [Maven Central](https://mvnrepository.com/artifact/io.squidex/squidex). The installation depends on your build system. Replace the version below with the latest release shown on Maven Central.
+The SDK is available on [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex) and requires Java 11 or newer. The installation depends on your build system. Replace the version below with the latest release shown on Maven Central.
+
+:::info
+
+This page describes version 2 of the SDK. In contrast to version 1, the classes have no builders and every request is sent with `execute()`.
+
+:::
 
 ### Gradle
 
@@ -22,7 +28,7 @@ Add the dependency in your `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'io.squidex:squidex:1.0.0'
+    implementation 'io.squidex:squidex:2.0.1'
 }
 ```
 
@@ -34,7 +40,7 @@ Add the dependency in your `pom.xml`:
 <dependency>
     <groupId>io.squidex</groupId>
     <artifactId>squidex</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
@@ -45,9 +51,11 @@ The `SquidexClient` is the main entry point for the SDK. It provides the propert
 You can instantiate the client using the following code snippet:
 
 ```java
+import com.squidex.api.SquidexClient;
+
 SquidexClient squidex = SquidexClient.builder()
     .appName("my-app")
-    .clientId("your-app:default")
+    .clientId("my-app:default")
     .clientSecret("xxx")
     .url("https://your.squidex-deployment")
     .build();
@@ -57,11 +65,11 @@ The `url` parameter is optional if you are using Squidex Cloud.
 
 ### Additional Configuration
 
-In this article, we will cover some of the important configuration values only. The client is based on the [OkHttp ](https://square.github.io/okhttp/)library to support all platforms including Android. Therefore many configuration options are available through passing a custom client to Squidex. This client gets cloned to make customizations, for example for authentication.
+In this article, we will cover some of the important configuration values only. The client is based on the [OkHttp](https://square.github.io/okhttp/) library to support all platforms including Android. Therefore many configuration options are available through passing a custom client to Squidex. This client gets cloned to make customizations, for example for authentication.
 
 #### Timeout
 
-Configure a timeout in seconds to cancel unresponsive requests.
+Configure a timeout to cancel unresponsive requests.
 
 ```java
 OkHttpClient client = new OkHttpClient.Builder()
@@ -69,20 +77,20 @@ OkHttpClient client = new OkHttpClient.Builder()
     .writeTimeout(10, TimeUnit.SECONDS)
     .readTimeout(30, TimeUnit.SECONDS)
     .build();
-        
+
 SquidexClient squidex = SquidexClient.builder()
     ...
     .httpClient(client)
     .build();
 ```
 
-The default timeout is 30 seconds.
+The default timeouts of OkHttp are 10 seconds.
 
 Read more: [the OkHttp timeouts recipe](https://square.github.io/okhttp/recipes/#timeouts-kt-java)
 
 #### Token Store
 
-The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored.
+The SDK uses the client ID and the client secret to acquire a bearer token, and handles invalidation and expiration automatically. By default the token is stored inside the client and therefore a new token is acquired when the client is cleaned by the garbage collector. However, one can define where the token is stored by implementing the interface `TokenStore`.
 
 ```java
 SquidexClient squidex = SquidexClient.builder()
@@ -98,47 +106,40 @@ By default the certificates are validated. But for test environments it might be
 ```java
 SquidexClient squidex = SquidexClient.builder()
     ...
-    .trustAllCerts()
+    .trustAllCerts(true)
     .build();
 ```
 
 ## Use the Client
 
-To use the client you have to use the correct property.
+To use the client you have to use the correct property. The DTO classes are in the package `com.squidex.api.types`.
 
 For example, to create a schema use the `schemas` property.
 
 ```java
-CreateSchemaDto request = CreateSchemaDto.builder()
+CreateSchemaDto request = new CreateSchemaDto()
     .name("my-schema")
-    .fields(Collections.singletonList(
-        UpsertSchemaFieldDto.builder()
-            .name("field1")
-            .properties(
-                FieldPropertiesDto.string(
-                    StringFieldPropertiesDto.builder()
-                    .build()))
-                .build()))
     .isPublished(true)
-    .build();
+    .fields(List.of(
+        new UpsertSchemaFieldDto()
+            .name("field1")
+            .properties(new StringFieldPropertiesDto())));
 
-SchemaDto createdSchema = squidex.schemas().postSchema(request);
+SchemaDto createdSchema = squidex.schemas().postSchema(request).execute();
 ```
 
-In order to work with contents, use the `contents` property.
+In order to work with contents, use the `contents` property. Optional parameters are set before the request is sent.
 
 ```java
-Map<String, Map<String, Object>> dataItem = new HashMap<>();
-Map<String, Object> dataField = new HashMap<>();
-dataItem.put("field1", dataField);
-dataField.put("iv", "My Value");
+Map<String, Map<String, Object>> data = Map.of(
+    "field1", Map.of(
+        "iv", "My Value"
+    )
+);
 
-ContentsPostContentRequest request = ContentsPostContentRequest.builder()
-    .body(dataItem)
-    .publish(true)
-    .build();
+ContentDto createdContent = squidex.contents().postContent("my-schema", data).publish(true).execute();
 
-squidex.contents().postContent("my-schema", request);
+ContentsDto contents = squidex.contents().getContents("my-schema").execute();
 ```
 
 ### Error Handling
@@ -148,15 +149,13 @@ The SDK uses exceptions for error handling.
 Refer to the code snippet below for an example:
 
 ```java
+import com.squidex.api.core.ApiException;
+
 try {
-    squidex.apps().postApp(
-        CreateAppDto.builder()
-            .name("my-app")
-            .build());
-} catch (ApiError ex) {
-    if (ex.statusCode() == 400) {
+    squidex.apps().postApp(new CreateAppDto().name("my-app")).execute();
+} catch (ApiException ex) {
+    if (ex.getCode() == 400) {
         System.out.println("App probably already exists.");
-        return;
     } else {
         throw ex;
     }
@@ -165,8 +164,4 @@ try {
 
 ## Limitations
 
-As of this writing, the SDK has the following limitations:
-
-1. Endpoints to download files (e.g. assets) return a stream only and not metadata information like the content type or the content length.
-2. The generated builders all follow the staged builder pattern. For untyped data, e.g. content items the builder is not available yet and you have to construct the data structure manually using hash maps and arrays.
-3. Deprecated methods and properties are not annotated yet.
+The data of content items is untyped, because it depends on your schemas. Use maps as shown above, or convert the data to your own classes.

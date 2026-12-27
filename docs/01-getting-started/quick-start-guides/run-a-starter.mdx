@@ -1,0 +1,156 @@
+---
+description: Create a Website With Next.js, React, Angular, Vue or ASP.NET Core in a Few Minutes
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import createApp from '@site/static/images/quick-start/create-app.anchors.json';
+import { Annotated, Callout } from '@site/src/components/Annotated';
+
+# Run a Starter
+
+This guide runs the **hotel** starter on your computer. The **profile** starter works the same way:
+choose the other template and replace `hotel` with `profile` in all paths.
+
+## Prerequisites
+
+* An account at [Squidex Cloud](../squidex-cloud.md) or your own [installation](../installation/README.md).
+* [Git](https://git-scm.com).
+* A current version of [Node.js](https://nodejs.org), or the [.NET 10 SDK](https://dotnet.microsoft.com/download) for ASP.NET Core.
+
+## 1. Create the App
+
+Click **Create App** on the start page of Squidex.
+
+<Annotated src="/images/quick-start/create-app.png" anchors={createApp}>
+  <Callout n="1" anchor="name">Enter a unique name</Callout>
+  <Callout n="2" anchor="template">Choose the template</Callout>
+  <Callout n="3" anchor="create">Create the App</Callout>
+</Annotated>
+
+1. Enter a **Name** (1). In Squidex Cloud the name must be unique for all users. You need it again in step 3.
+2. Choose the template **Hotel Website** (2).
+3. Click **Create** (3).
+
+The App contains all schemas, example content, images and two clients for websites.
+
+:::info
+
+You can also import the template into an existing, empty App with the [CLI](../../02-documentation/developer-guides/automation-tools.md):
+
+```bash
+sq sync in "https://github.com/Squidex/templates.git/?folder=sample-quiet-hours"
+```
+
+The template for the profile is in the folder `sample-profile`.
+
+:::
+
+## 2. Download the Code
+
+```bash
+git clone --depth 1 https://github.com/Squidex/squidex-samples.git
+```
+
+## 3. Connect the Website
+
+The template contains one client for each kind of website:
+
+| Client | For | Access |
+| --- | --- | --- |
+| `website` | Next.js, ASP.NET Core | With a secret that stays on the server |
+| `browser` | React, Angular, Vue | Without a secret (anonymous) |
+
+Both can only read the content of the website and create booking requests.
+
+You find the ID and the secret of the client `website` under **Settings** > **Clients**:
+
+![The client of the template](/images/quick-start/clients.png)
+
+If you host Squidex yourself, also change the URL from `https://cloud.squidex.io` to your own address.
+
+<Tabs queryString="framework">
+<TabItem value="nextjs" label="Next.js">
+
+Go to `squidex-samples/starters/hotel/nextjs` and copy `.env.example` to `.env.local`. Enter the values of the client `website`:
+
+```bash
+SQUIDEX_APP_NAME=my-hotel
+SQUIDEX_CLIENT_ID=my-hotel:website
+SQUIDEX_CLIENT_SECRET=<SECRET>
+```
+
+</TabItem>
+<TabItem value="react" label="React">
+
+Go to `squidex-samples/starters/hotel/react` and copy `.env.example` to `.env.local`. Enter the name of your App:
+
+```bash
+VITE_SQUIDEX_APP_NAME=my-hotel
+```
+
+</TabItem>
+<TabItem value="angular" label="Angular">
+
+Go to `squidex-samples/starters/hotel/angular` and enter the name of your App in `src/environments/environment.ts`.
+
+</TabItem>
+<TabItem value="vue" label="Vue">
+
+Go to `squidex-samples/starters/hotel/vue` and copy `.env.example` to `.env.local`. Enter the name of your App:
+
+```bash
+VITE_SQUIDEX_APP_NAME=my-hotel
+```
+
+</TabItem>
+<TabItem value="aspnet" label="ASP.NET Core">
+
+Go to `squidex-samples/starters/hotel/csharp-pages` for Razor Pages or `csharp-controller` for MVC. Store the values of the client `website` as user secrets, so that they do not end up in Git:
+
+```bash
+cd Sample.QuietHours
+dotnet user-secrets init
+dotnet user-secrets set Squidex:AppName "my-hotel"
+dotnet user-secrets set Squidex:ClientId "my-hotel:website"
+dotnet user-secrets set Squidex:ClientSecret "<SECRET>"
+```
+
+</TabItem>
+</Tabs>
+
+:::warning
+
+Everybody who knows the name of your App can use an anonymous client. The client `browser` can also read
+**drafts**, because Squidex has no separate permission for them. Do not store confidential content in these
+schemas, and turn off the anonymous access of the client if you use Next.js or ASP.NET Core.
+
+:::
+
+## 4. Start It
+
+For Next.js, React, Angular and Vue:
+
+```bash
+npm install
+npm run dev
+```
+
+For ASP.NET Core, in the same folder as before:
+
+```bash
+dotnet run
+```
+
+Open `http://localhost:3000`. You should see the website with the example content.
+
+## 5. Change the Content
+
+Open the schema `pages` under **Content** in Squidex, change a text of the home page and save it.
+Reload the website to see the change. Next.js and ASP.NET Core cache the pages for up to 60 seconds.
+
+## Next Steps
+
+* The README of each starter describes the preview, the webhook to update the website after changes and what to change before you publish it.
+* Read about [Schemas](../../02-documentation/concepts/schemas/README.md) and [Content](../../02-documentation/concepts/content/README.md) to change the content model.
+* Use the [SDKs](../../02-documentation/software-development-kits/README.md) or the [API](../../02-documentation/developer-guides/api-overview/README.md) in your own project.

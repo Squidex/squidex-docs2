@@ -20,5 +20,5 @@ is fine) and are comfortable with the framework used in the tutorial.
 ## Looking for Something Shorter?
 
 If you want a quick, framework-specific starting point rather than a full build-along, see the
-[Quick Start Guides](../../../01-getting-started/quick-start-guides/README.md) for Angular, React and
-Vue.js.
+[Quick Start Guides](../../../01-getting-started/quick-start-guides/README.md) for Next.js, React,
+Angular, Vue and ASP.NET Core.

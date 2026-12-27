@@ -1,5 +1,5 @@
 ---
-description: Squidex provides official SDKs for .NET, TypeScript/JavaScript, Java and PHP.
+description: Squidex provides official SDKs for .NET, TypeScript/JavaScript, Java, PHP and Python.
 ---
 
 # Software Development Kits
@@ -10,10 +10,11 @@ reading and writing content, but also managing Apps, schemas and rules.
 
 | SDK | Platforms | Package | Registry |
 | --- | --- | --- | --- |
-| [.NET](net-standard/README.md) | .NET / .NET Standard | `Squidex.ClientLibrary` | [nuget.org](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
+| [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [nuget.org](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
 | [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [npm](https://www.npmjs.com/package/@squidex/squidex) |
-| [Java](java.md) | Java (Gradle / Maven) | `io.squidex:squidex` | [Maven Central](https://mvnrepository.com/artifact/io.squidex/squidex) |
-| [PHP](php.md) | PHP | `squidex/squidex` | [Packagist](https://packagist.org/packages/squidex/squidex) |
+| [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex) |
+| [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [Packagist](https://packagist.org/packages/squidex/squidex) |
+| [Python](python.md) | Python 3.10 or newer | `squidex` | [PyPI](https://pypi.org/project/squidex/) |
 
 :::info
 
@@ -22,7 +23,23 @@ the SDK to use for plain **JavaScript** projects — there is no separate JavaSc
 
 :::
 
+:::warning
+
+The SDKs log in with the _Client Secret_. Use them on your server only, and never ship a secret to the
+browser. Websites that run completely in the browser can call the API with an
+[anonymous client](../developer-guides/api-overview/authentication.md) instead, like the
+[React, Angular and Vue starters](../../01-getting-started/quick-start-guides/README.md).
+
+:::
+
 Because the SDKs are generated, each package tracks the API closely; always check the linked registry
 for the latest published version before pinning a dependency. If your platform is not listed, you can
 call the [REST API](../developer-guides/api-overview/README.md) directly or generate your own client
 from the OpenAPI specification.
+
+## Source Code
+
+All SDKs are developed in one repository:
+[squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks). Please open issues and
+pull requests there. The repositories `sdk-dotnet`, `sdk-node`, `sdk-java`, `sdk-php` and `sdk-python`
+are read-only copies.

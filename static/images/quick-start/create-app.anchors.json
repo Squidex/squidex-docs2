@@ -1,0 +1,32 @@
+{
+  "name": {
+    "xPct": 32,
+    "yPct": 16.3,
+    "wPct": 56,
+    "hPct": 4.5,
+    "badge": {
+      "xPct": 61.88,
+      "yPct": 12.28
+    }
+  },
+  "template": {
+    "xPct": 46.25,
+    "yPct": 57.83,
+    "wPct": 27.5,
+    "hPct": 31.61,
+    "badge": {
+      "xPct": 61.88,
+      "yPct": 40.25
+    }
+  },
+  "create": {
+    "xPct": 92.01,
+    "yPct": 94.91,
+    "wPct": 8.97,
+    "hPct": 4.5,
+    "badge": {
+      "xPct": 85.65,
+      "yPct": 90.88
+    }
+  }
+}

@@ -229,6 +229,37 @@ export const shots: Shot[] = [
         },
     },
 
+    // --- Quick Start Guides (seeded in an own app, see tests/docs/_quick-start.ts) --------------
+    {
+        name: 'quick-start/create-app',
+        url: '/app',
+        prepare: async page => {
+            // The default viewport is too small to show all templates.
+            await page.setViewportSize({ width: 1280, height: 900 });
+            await page.getByTestId('new-app').first().click();
+            await page.getByTestId('dialog').locator('#name').fill('my-hotel');
+            await page.getByRole('heading', { name: 'Hotel Website' }).click();
+            await page.waitForLoadState('networkidle');
+        },
+        clip: '.modal-content',
+        anchors: {
+            name: '.modal-content #name',
+            template: '.modal-content .card-template:has-text("Hotel Website")',
+            create: '.modal-content button:has-text("Create")',
+        },
+    },
+    {
+        name: 'quick-start/clients',
+        url: '/app/my-hotel/settings/clients',
+        prepare: async page => {
+            await page.getByRole('heading', { name: 'Website', exact: true }).waitFor();
+        },
+        clip: 'sqx-client:has(h3:text-is("Website"))',
+        pad: 8,
+        // Do not publish secrets, even of a local app.
+        mask: page => [page.locator('sqx-client input[id*="clientSecret"]')],
+    },
+
     // --- API ---------------------------------------------------------------------------------
     {
         name: 'api/api-overview',

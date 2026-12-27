@@ -32,6 +32,7 @@ for (const shot of shots) {
             pad: shot.pad,
             fullPage: shot.fullPage,
             mask: shot.mask?.(page),
+            maskColor: '#dee2e6',
         });
 
         // Every declared anchor must have been found, otherwise the overlay would be misaligned.

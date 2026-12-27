@@ -75,6 +75,11 @@ Let's take a look at what the code looks like:
 
 You just have to reference the editor SDK and handle the events. You also have to push the current value to the web application whenever it changes. Validation will then happen automatically.
 
+If you want to use a framework, start with one of these projects:
+
+* [Editor with Angular](https://github.com/Squidex/squidex-samples/tree/master/starters/editor/angular): Minimal editor for a string field.
+* [Compose with React](https://github.com/Squidex/squidex-samples/tree/master/starters/compose/react): Page builder with drag and drop that selects content items and assets with the dialogs of Squidex.
+
 ## API
 
 The `SquidexFormField` class is the entry point to your editor.
@@ -165,7 +170,7 @@ There are more example that you can use on your Apps:
 
 Required Field Type: `string`
 
-Reference: [the CKEditor sample](https://squidex.github.io/squidex-samples/editors/cke-simple.html)
+Reference: [the CKEditor sample](https://squidex.github.io/squidex-samples/editors/editor-cke-simple.html)
 
 ![Example of a field using the simple CKE editor](/images/squidex/example-of-a-field-using-the-simple-cke-editor.png)
 
@@ -175,7 +180,7 @@ Clone the sample and configure the CKE editor as you need it.
 
 Required Field Type: `string`
 
-Reference: [the country selector sample](https://squidex.github.io/squidex-samples/editors/country-selector.html)
+Reference: [the country selector sample](https://github.com/Squidex/squidex-samples/blob/master/editors/community/country-selector.html)
 
 Let's assume in the _FoodCrunch_ use case, that a field needs to be added with the information about the country the startup is from. This can be achieved using the country selector editor:
 
@@ -215,7 +220,7 @@ Citing the _FoodCrunch_ use case again, let's say there's need to use a taxonomy
 
 Required Field Type: `json`
 
-Reference: [the jsTree editor sample](https://squidex.github.io/squidex-samples/editors/jstree-editor.html)
+Reference: [the jsTree editor sample](https://github.com/Squidex/squidex-samples/blob/master/editors/community/jstree-editor.html)
 
 Create a visual tree for a JSON object. For example, one of the food startups wants to show a visual tree of the locations they operate in around the world:
 

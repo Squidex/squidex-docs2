@@ -42,7 +42,7 @@ confirm. The name is part of every API URL for the App (for example
 `/api/content/{app}/{schema}`) and cannot be changed later, so choose it carefully — lowercase and
 hyphenated works well.
 
-You can also start from a **template** (for example a blog) instead of an empty App, which pre-creates
+You can also start from a **template** (for example a hotel website) instead of an empty App, which pre-creates
 schemas and sample content you can adapt.
 
 ## App Settings

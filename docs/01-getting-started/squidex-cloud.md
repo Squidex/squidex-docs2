@@ -20,21 +20,13 @@ To install Squidex yourself click [here](installation/) for installation instruc
 
 You can now start with an empty App (click [here](../02-documentation/concepts/apps.md) to read what an App in Squidex is) or select one of the starter Apps that we provide. Starter Apps come with sample schema(s) and some sample content, they help you to quickly get started using Squidex.
 
-In the following example, we will use the starter sample blog to quickly create an App.
+In the following example, we will use the hotel website to quickly create an App.
 
-1.  Click **Starter Sample Blog** (1) to get started.
+1. Click **Create App** on the start page.
+2. Enter a unique **Name**. If an App name is already taken in Squidex Cloud, you have to choose a different one.
+3. Choose the template **Hotel Website** and click **Create**.
 
-    ![Using Squidex Cloud](/images/squidex/using-squidex-cloud.png)
-
-2.  Enter a unique **Name** (2) (in Squidex Cloud if an App name is already taken it will ask you to enter a different name) and click **Create** (3).
-
-    ![Using Squidex Cloud (screenshot 2)](/images/squidex/using-squidex-cloud-2.png)
-
-3.  Click on the newly create App (4) to access it.
-
-    ![Using Squidex Cloud (screenshot 3)](/images/squidex/using-squidex-cloud-3.png)
-4. You can now explore the pre-populated schemas and content and make modifications / additions to them. For a better understanding we highly recommend looking at the [documentation](../02-documentation/concepts/).
-5. At this point the App is ready to be used with a frontend of your choice. We have a few quick start guides that work with the blog sample which you can explore here:
-   * [Vue.js blog with Squidex CMS](quick-start-guides/vue.js-blog-with-squidex.md)
-   * [React.js blog with Squidex CMS](quick-start-guides/react.js-blog-with-squidex.md)
-   * [Angular blog with Squidex CMS](quick-start-guides/angular-blog-with-squidex.md)
+    ![Create an App from a template](/images/quick-start/create-app.png)
+4. Click on the newly created App to access it.
+5. You can now explore the pre-populated schemas and content and make modifications / additions to them. For a better understanding we highly recommend looking at the [documentation](../02-documentation/concepts/README.md).
+6. At this point the App is ready to be used with a frontend of your choice. The guide [Run a Starter](quick-start-guides/run-a-starter.mdx) connects it to a complete website with Next.js, React, Angular, Vue or ASP.NET Core.

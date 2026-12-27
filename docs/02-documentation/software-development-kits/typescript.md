@@ -26,7 +26,13 @@ or
 yarn add @squidex/squidex
 ```
 
-The SDK has no peer dependencies and will add/install all required packages.
+The SDK has no dependencies. It requires TypeScript 4.5 or newer and a runtime with `fetch`, for example Node.js 18 or any current browser.
+
+:::info
+
+This page describes version 2 of the SDK. The option `environment` of version 1 is now called `url`, `timeoutInMs` is called `timeout`, and the interceptors have been replaced by `fetcher` and `middleware`.
+
+:::
 
 ## Instantiate the SDK
 
@@ -41,15 +47,15 @@ const client = new SquidexClient({
     appName: "your-app",
     clientId: "your-app:default",
     clientSecret: "xxx",
-    environment: "https://cloud.squidex.io"
+    url: "https://cloud.squidex.io"
 });
 ```
 
-The `environment` parameter is optional if you are using Squidex Cloud.
+The `url` parameter is optional if you are using Squidex Cloud.
 
 ### Additional Configuration
 
-In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [SquidexClient.ts](https://github.com/Squidex/sdk-node/blob/main/src/wrapper/SquidexClient.ts#L8)
+In this article, we will cover some of the important configuration values only. Have a look at the source code for all available options: [SquidexClient.ts](https://github.com/Squidex/squidex-samples/blob/master/sdks/typescript/src/wrapper/SquidexClient.ts)
 
 #### Timeout
 
@@ -58,7 +64,20 @@ Configure a timeout in milliseconds to cancel unresponsive requests.
 ```typescript
 const client = new SquidexClient({
     ...
-    timeoutInMs: 5000
+    timeout: 5000
+});
+```
+
+#### Custom Headers
+
+Add headers to all requests. For example, the following header returns flat content without the `iv` level:
+
+```typescript
+const client = new SquidexClient({
+    ...
+    customHeaders: {
+        "X-Flatten": "1"
+    }
 });
 ```
 
@@ -69,9 +88,11 @@ The SDK uses the client ID and the client secret to acquire a bearer token, and 
 You can store the token in the browser's local storage:
 
 ```typescript
+import { SquidexClient, StorageTokenStore } from "@squidex/squidex";
+
 const client = new SquidexClient({
     ...
-    tokenStore: new SquidexClient.StorageTokenStore()
+    tokenStore: new StorageTokenStore()
 });
 ```
 
@@ -80,56 +101,55 @@ You can also store the token in the browser's session storage, under a custom ke
 ```typescript
 const client = new SquidexClient({
     ...
-    tokenStore: new SquidexClient.StorageTokenStore(sessionStorage, 'MyTokenKey')
+    tokenStore: new StorageTokenStore(sessionStorage, "MyTokenKey")
 });
 ```
 
-#### Interceptors
+To store the token somewhere else, implement the interface `TokenStore`.
 
-You can control the HTTP request flow with interceptors. They work similar to a middleware in NodeJS. Because the SDK has separate pipelines for normal requests and streaming requests (when downloading a file), you should ideally implement both interceptors.
+:::warning
 
-For example you can add custom headers using the following code snippet:
+The client secret can be read by everybody when you use the SDK in the browser. Only do this for internal tools, and use a client with a restricted role.
+
+:::
+
+#### Middleware
+
+Use the `middleware` option to run code before and after each request, for example to write a log:
 
 ```typescript
 const client = new SquidexClient({
     ...
-    fetcherInterceptor: next => {
-        return args => {
-            args.headers ??= {};
-            args.headers['Key'] = 'Value';
-            return next(args);
+    middleware: {
+        pre: async context => {
+            console.log("Request", context.url);
+        },
+        post: async context => {
+            console.log("Response", context.url, context.response.status);
         }
-    },
-    streamingFetcherInterceptor: next => {
-        return args => {
-            args.headers ??= {};
-            args.headers['Key'] = 'Value';
-            return next(args);
-        }
-    },
+    }
 });
 ```
 
-Use the following code snippet example to implement retry requests:
+#### Custom Fetcher
+
+The SDK uses the global `fetch` function. Use the `fetcher` option to replace it, for example to repeat requests when the server cannot be reached:
 
 ```typescript
+const NUM_ATTEMPTS = 5;
+
 const client = new SquidexClient({
     ...
-    fetcherInterceptor: next => {
-        return async args => {
-            const NUM_ATTEMPTS = 5;
-            for (let attempt = 1; attempt <= NUM_ATTEMPTS; attempt++) {
-                try {
-                    // Without await, a failed request would not be caught here and never retried.
-                    return await next(args);
-                } catch (ex) {
-                    if (attempt === NUM_ATTEMPTS) {
-                        throw ex;
-                    }
+    fetcher: async (input, init) => {
+        for (let attempt = 1; ; attempt++) {
+            try {
+                // Without await, a failed request would not be caught here and never retried.
+                return await fetch(input, init);
+            } catch (ex) {
+                if (attempt === NUM_ATTEMPTS) {
+                    throw ex;
                 }
             }
-
-            throw new Error('Max attempts reached without error.');
         }
     }
 });
@@ -158,14 +178,15 @@ const createdSchema =
 To create or query contents, use the `contents` property.
 
 ```typescript
-const createdContent = 
+const createdContent =
     await client.contents.postContent("my-schema", {
-        body: {
-            field1: {
-                iv: "My-Value"
-            }
+        field1: {
+            iv: "My-Value"
         }
-    });
+    }, { publish: true });
+
+const contents =
+    await client.contents.getContents("my-schema", { $top: 20 });
 ```
 
 ### Error Handling
@@ -190,12 +211,11 @@ try {
 }
 ```
 
+There is also a class for each status code, for example `SquidexNotFoundError` or `SquidexForbiddenError`. The property `body` contains the error object from the API with detailed information about the problem, especially for validation errors.
+
 ## Limitations
 
 As of this writing, the SDK has the following limitations:
 
-1. Endpoints to download files (e.g. assets) return a stream only and not metadata information like the content type or the content length.
-2. Endpoints to download files work for Node only and are not available in the browser. This is generally not an issue as assets are handled via direct links in the browser.
-3. When logging an instance of the `SquidexError` class, only the message is written. But the instance also contains the error object from the API that has detailed information about the problem, especially for validation errors. Therefore, it is recommended to convert the error to a JSON string before logging it.
-4. Deprecated methods and properties are not annotated yet.
-
+1. The SDK is published as CommonJS. In ESM projects, enable [esModuleInterop](https://www.typescriptlang.org/tsconfig#esModuleInterop) in your `tsconfig.json`.
+2. When logging an instance of the `SquidexError` class, only the message is written. Log the property `body` to see the details.

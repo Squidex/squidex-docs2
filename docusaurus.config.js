@@ -102,6 +102,10 @@ const config = {
           {from: '/02-documentation/user-guides/how-to-manage-your-team-in-squidex', to: '/02-documentation/concepts/teams'},
           // Outdated duplicate of the Docker platform guide, removed in favour of it.
           {from: '/01-getting-started/installation/install-docker', to: '/01-getting-started/installation/platforms/install-on-docker'},
+          // The blog samples have been replaced by the starters.
+          {from: '/01-getting-started/quick-start-guides/angular-blog-with-squidex', to: '/01-getting-started/quick-start-guides/run-a-starter'},
+          {from: '/01-getting-started/quick-start-guides/react.js-blog-with-squidex', to: '/01-getting-started/quick-start-guides/run-a-starter'},
+          {from: '/01-getting-started/quick-start-guides/vue.js-blog-with-squidex', to: '/01-getting-started/quick-start-guides/run-a-starter'},
         ],
         // Two broken-link patterns show up throughout the forum (and anywhere GitBook
         // URLs were copied), so handle them site-wide rather than one URL at a time:

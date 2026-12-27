@@ -28,18 +28,8 @@ const sidebars = {
           "items": [
             {
               "type": "doc",
-              "id": "01-getting-started/quick-start-guides/vue.js-blog-with-squidex",
-              "label": "Vue.js Blog with Squidex"
-            },
-            {
-              "type": "doc",
-              "id": "01-getting-started/quick-start-guides/react.js-blog-with-squidex",
-              "label": "React.js Blog with Squidex"
-            },
-            {
-              "type": "doc",
-              "id": "01-getting-started/quick-start-guides/angular-blog-with-squidex",
-              "label": "Angular Blog with Squidex"
+              "id": "01-getting-started/quick-start-guides/run-a-starter",
+              "label": "Run a Starter"
             }
           ]
         },
@@ -483,6 +473,11 @@ const sidebars = {
               "type": "doc",
               "id": "02-documentation/software-development-kits/java",
               "label": "Java"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/software-development-kits/python",
+              "label": "Python"
             }
           ]
         },

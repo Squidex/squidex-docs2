@@ -53,7 +53,7 @@ Check out our contributor guide with instructions on how to build, run and exten
 * [Schemas](02-documentation/concepts/schemas/) — model your content.
 * [Rules](02-documentation/concepts/rules) — react to content changes with webhooks and integrations.
 * [Scripting](02-documentation/developer-guides/scripting/) — add custom validation and security logic.
-* [SDKs](02-documentation/software-development-kits/) — client libraries for .NET, TypeScript, Java and PHP.
+* [SDKs](02-documentation/software-development-kits/) — client libraries for .NET, TypeScript, Java, PHP and Python.
 
 ## Need Help?
 
