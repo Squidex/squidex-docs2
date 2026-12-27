@@ -362,21 +362,8 @@ const sidebars = {
               "id": "02-documentation/concepts/custom-partitions",
               "label": "Custom Partitions (WIP)"
             },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/ai",
-              "label": "AI Features"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/migrations",
-              "label": "Migrations"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/permissions",
-              "label": "Roles & Permissions"
-            },
+            // Same order and grouping as the Concepts landing page, which tells readers to go
+            // top to bottom: automation and intelligence first, then operations and administration.
             {
               "type": "category",
               "label": "Rules",
@@ -400,8 +387,38 @@ const sidebars = {
             },
             {
               "type": "doc",
+              "id": "02-documentation/concepts/workflows",
+              "label": "Workflows"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/ai",
+              "label": "AI Features"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/permissions",
+              "label": "Roles & Permissions"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/notifications",
+              "label": "Notifications"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/dashboard",
+              "label": "Dashboard"
+            },
+            {
+              "type": "doc",
               "id": "02-documentation/concepts/backups",
               "label": "Backups"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/concepts/migrations",
+              "label": "Migrations"
             },
             {
               "type": "category",
@@ -418,21 +435,6 @@ const sidebars = {
                   "label": "App Subscriptions v/s Team Subscriptions"
                 }
               ]
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/notifications",
-              "label": "Notifications"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/dashboard",
-              "label": "Dashboard"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/concepts/workflows",
-              "label": "Workflows"
             }
           ]
         },
