@@ -10,11 +10,11 @@ reading and writing content, but also managing Apps, schemas and rules.
 
 | SDK | Platforms | Package | Version |
 | --- | --- | --- | --- |
-| [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [![Version on nuget.org](https://img.shields.io/nuget/v/Squidex.ClientLibrary?label=nuget)](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
-| [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [![Version on npm](https://img.shields.io/npm/v/@squidex/squidex?label=npm)](https://www.npmjs.com/package/@squidex/squidex) |
-| [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [![Version on Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex?label=maven%20central)](https://central.sonatype.com/artifact/io.squidex/squidex) |
-| [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [![Version on Packagist](https://img.shields.io/packagist/v/squidex/squidex?label=packagist)](https://packagist.org/packages/squidex/squidex) |
-| [Python](python.md) | Python 3.10 or newer | `squidex` | [![Version on PyPI](https://img.shields.io/pypi/v/squidex?label=pypi)](https://pypi.org/project/squidex/) |
+| [.NET](net-standard/README.md) | .NET Standard 2.0, .NET 8, .NET 10 | `Squidex.ClientLibrary` | [![Version on nuget.org](https://badgen.net/nuget/v/Squidex.ClientLibrary?label=nuget)](https://www.nuget.org/packages/Squidex.ClientLibrary/) |
+| [TypeScript](typescript.md) | Node.js and browsers (TypeScript and JavaScript) | `@squidex/squidex` | [![Version on npm](https://badgen.net/npm/v/@squidex/squidex?label=npm)](https://www.npmjs.com/package/@squidex/squidex) |
+| [Java](java.md) | Java 11 or newer (Gradle / Maven) | `io.squidex:squidex` | [![Version on Maven Central](https://badgen.net/maven/v/maven-central/io.squidex/squidex?label=maven%20central)](https://central.sonatype.com/artifact/io.squidex/squidex) |
+| [PHP](php.md) | PHP 7.4 or newer | `squidex/squidex` | [![Version on Packagist](https://badgen.net/packagist/v/squidex/squidex?label=packagist)](https://packagist.org/packages/squidex/squidex) |
+| [Python](python.md) | Python 3.10 or newer | `squidex` | [![Version on PyPI](https://badgen.net/pypi/v/squidex?label=pypi)](https://pypi.org/project/squidex/) |
 
 :::info
 
