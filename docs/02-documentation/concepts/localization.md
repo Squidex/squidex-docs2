@@ -64,7 +64,7 @@ _Master Language_ cannot have fallback languages and it cannot be Optional.
 
 :::info
 
-A _Master Language_ cannot be modified or deleted unless a different language is set as a the _Master Language_.
+A _Master Language_ cannot be modified or deleted unless a different language is set as the _Master Language_.
 
 :::
 
@@ -72,13 +72,10 @@ For our _FoodCrunch_ use case, we have added the following languages along with 
 
 | Name | Code | Fallback | Optional | Description |
 | --- | --- | --- | --- | --- |
-| **English** | `en` | - | N/A | Our master language. Whenever a fields is not available in a language it falls back to the master language. |
+| **English** | `en` | - | N/A | Our master language. Whenever a field is not available in a language it falls back to the master language. |
 | **Swedish** | `sv` | Not configured | Yes | Swedish has no fallback language configured, therefore the fallback language is always English. This is an optional language. |
-| **Finnish** | `fi` | `sv,en` | Yes | Finish has Swedish configured as a fallback language. This means that whenever a value for a localizable fields is not available Squidex tries to resolve the value from Swedish first and then from the master language (English). Finish is also marked as optional. |
-| **Italian** | `it` | `en` | Yes | Italian is a new language and has been added after the content editors have created most of the content. Therefore most content items do not have a value available. Since no fallback language is configured, English will be the fallback language. Italian is optional too. |
-
-The final screenshot may look similar to the screenshot below.
-
+| **Finnish** | `fi` | `sv,en` | Yes | Finnish has Swedish configured as a fallback language. This means that whenever a value for a localizable field is not available Squidex tries to resolve the value from Swedish first and then from the master language (English). Finnish is also marked as optional. |
+| **Italian** | `it` | Not configured | Yes | Italian is a new language and has been added after the content editors have created most of the content. Therefore most content items do not have a value available. Since no fallback language is configured, English will be the fallback language. Italian is optional too. |
 
 It's easy to understand when you look at a content object from the API:
 
@@ -112,7 +109,7 @@ Each field value is a set of values that are associated with keys. In JavaScript
 
 ### How to Retrieve the Correct Languages?
 
-The rest endpoint provides two headers that can be used to query the correct language.
+The REST endpoint provides two headers that can be used to query the correct language.
 
 #### X-Languages Header
 
@@ -167,7 +164,6 @@ X-Flatten: true
             "sv": "FoodCo har som mål att revolutionera vårt sätt att äta. Deras innovativa produkter fokuserar på hållbarhet."
         },
         "founded": 2019
-        }
     }
 }
 ```
@@ -177,7 +173,8 @@ Both headers can be combined. If you define a single language with the `X-Langua
 So, our example from above might look like this:
 
 ```javascript
-X-Languages: de, X-Flatten: true
+X-Languages: de
+X-Flatten: true
 { 
     ...,
     "data": {
@@ -191,13 +188,13 @@ This means that you can just forward the user language and Squidex will handle t
 
 :::info
 
-The headers above are not supported by the GraphQL endpoint, because in GraphQL the output should be defined as only the query.
+The `X-Flatten` header is not supported by the GraphQL endpoint, because in GraphQL the shape of the output is defined by the query. Use the [`flatData`](../developer-guides/api-overview/graphql.md#flatdata-vs-data) field instead, which flattens each field to a single value. The `X-Languages` header defines the language that `flatData` resolves to, which is why the [SDKs](../software-development-kits/README.md) pass a `languages` option to their GraphQL methods.
 
 :::
 
 ### How to Disable Fallback Languages?
 
-If you want to complete the fallback handling in your API, you can disable the behavior above. Add the following header to all your to all your requests: `X-NoResolveLanguages=1`
+If you want to handle the fallback languages yourself, you can disable the behavior above. Add the following header to all your requests: `X-NoResolveLanguages: 1`
 
 You will then receive the raw data and some fields might not have a value for a language, for example when this language is new and nobody has entered a value yet:
 
