@@ -495,6 +495,8 @@ const sidebars = {
           },
           "collapsed": true,
           "items": [
+            // Same order and grouping as the Developer Guides landing page.
+            // Integrate with the API.
             {
               "type": "category",
               "label": "API",
@@ -542,6 +544,17 @@ const sidebars = {
               "label": "Automation Tools (CLI)"
             },
             {
+              "type": "doc",
+              "id": "02-documentation/developer-guides/embed-content",
+              "label": "Embed Content"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/developer-guides/preview",
+              "label": "Preview Content"
+            },
+            // Customize Behavior: Custom Workflows and Rule Formatting build on Scripting.
+            {
               "type": "category",
               "label": "Scripting",
               "link": {
@@ -569,28 +582,8 @@ const sidebars = {
             },
             {
               "type": "doc",
-              "id": "02-documentation/developer-guides/embed-content",
-              "label": "Embed Content"
-            },
-            {
-              "type": "doc",
               "id": "02-documentation/developer-guides/workflows",
               "label": "Custom Workflows"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/developer-guides/editors",
-              "label": "Custom Editors"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/developer-guides/custom-sidebars",
-              "label": "Custom Sidebars"
-            },
-            {
-              "type": "doc",
-              "id": "02-documentation/developer-guides/preview",
-              "label": "Preview Content"
             },
             {
               "type": "category",
@@ -617,6 +610,17 @@ const sidebars = {
                   "label": "Liquid"
                 }
               ]
+            },
+            // Extend the Management UI.
+            {
+              "type": "doc",
+              "id": "02-documentation/developer-guides/editors",
+              "label": "Custom Editors"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/developer-guides/custom-sidebars",
+              "label": "Custom Sidebars"
             },
             {
               "type": "category",
