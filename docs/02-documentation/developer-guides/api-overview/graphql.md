@@ -92,13 +92,13 @@ The query fields accept the following arguments:
   queryStartupsContentsWithTotal(
     top: 20
     skip: 0
-    filter: "data/fundingInMn/iv gt 100"
+    filter: "data/funding/iv gt 100"
     orderby: "data/name/iv asc"
   ) {
     total
     items {
       id
-      flatData { name fundingInMn }
+      flatData { name funding }
     }
   }
 }
@@ -127,7 +127,8 @@ references a `startup`:
 ```
 
 When a reference field allows **more than one schema**, it resolves to a union type; select the fields
-per schema with inline fragments:
+per schema with inline fragments. _FoodCrunch_ has no such field, so this example uses a hypothetical
+`related` field that can reference both startups and magazine articles:
 
 ```graphql
 flatData {
@@ -158,13 +159,15 @@ reference it:
 
 ## Assets
 
-An asset field resolves to the asset objects, so you can read an image's URL and metadata inline:
+An asset field resolves to the asset objects, so you can read an image's URL and metadata inline. In
+_FoodCrunch_, a `magazine` article has its teaser images in the `image` field:
 
 ```graphql
 {
-  queryStartupsContents {
+  queryMagazineContents {
     flatData {
-      logo {
+      title
+      image {
         id
         url
         fileName
@@ -184,7 +187,8 @@ See the [Assets API](assets-api.md) for resizing and transforming the image behi
 
 A [component](../../concepts/schemas/modelling-relationships.md#components) field can hold items of
 different schemas, so it resolves to a union type. Select fields with inline fragments, exactly like a
-multi-schema reference:
+multi-schema reference. This example uses a hypothetical `blocks` field with `textBlock` and
+`imageBlock` component schemas, which are not part of _FoodCrunch_:
 
 ```graphql
 flatData {
@@ -199,7 +203,7 @@ flatData {
 ## GraphQL or REST?
 
 GraphQL is the better choice when you want to **shape the response** and **follow relationships in one
-round trip** — fetch an article, its referenced startup and that startup's logo in a single request,
+round trip** — fetch an article, its teaser images and its referenced startup in a single request,
 returning only the fields you name. The REST [Content API](README.md) is simpler for straightforward
 reads and writes and is the only option for some management operations.
 
