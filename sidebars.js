@@ -216,15 +216,16 @@ const sidebars = {
                 }
               ]
             },
-            {
-              "type": "doc",
-              "id": "01-getting-started/contributing-and-developing/contributing",
-              "label": "Contributing"
-            },
+            // Same order as the landing page: "Work on the Code", then "Contribute".
             {
               "type": "doc",
               "id": "01-getting-started/contributing-and-developing/overview",
               "label": "Architecture"
+            },
+            {
+              "type": "doc",
+              "id": "01-getting-started/contributing-and-developing/contributing",
+              "label": "Contributing"
             },
             {
               "type": "doc",
@@ -436,12 +437,8 @@ const sidebars = {
             "id": "02-documentation/software-development-kits/README"
           },
           "collapsed": true,
+          // Same order as the SDK table on the landing page.
           "items": [
-            {
-              "type": "doc",
-              "id": "02-documentation/software-development-kits/typescript",
-              "label": "TypeScript"
-            },
             {
               "type": "category",
               "label": ".NET",
@@ -466,13 +463,18 @@ const sidebars = {
             },
             {
               "type": "doc",
-              "id": "02-documentation/software-development-kits/php",
-              "label": "PHP"
+              "id": "02-documentation/software-development-kits/typescript",
+              "label": "TypeScript"
             },
             {
               "type": "doc",
               "id": "02-documentation/software-development-kits/java",
               "label": "Java"
+            },
+            {
+              "type": "doc",
+              "id": "02-documentation/software-development-kits/php",
+              "label": "PHP"
             },
             {
               "type": "doc",
