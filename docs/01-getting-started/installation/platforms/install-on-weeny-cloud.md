@@ -1,5 +1,5 @@
 ---
-description: Install on Weeny Cloud
+description: Run Squidex and MongoDB together on a single Weeny Cloud VM.
 ---
 
 # Install on Weeny Cloud

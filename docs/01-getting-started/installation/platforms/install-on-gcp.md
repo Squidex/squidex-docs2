@@ -1,8 +1,7 @@
 ---
-Description: >-
-  Learn how to quickly deploy Squidex (with MongoDB) on Google Cloud Platform
-  using Cloud Run & MongoDB Atlas.
-description: Learn How to Install Squidex on the Google Cloud Platform
+description: >-
+  Learn how to deploy Squidex on Google Cloud Platform using Cloud Run, Cloud
+  Storage and MongoDB Atlas.
 ---
 
 # Install on Google Cloud Platform (GCP)

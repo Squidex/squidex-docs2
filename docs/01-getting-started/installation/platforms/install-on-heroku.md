@@ -1,5 +1,5 @@
 ---
-description: Install on Heroku
+description: Deploy Squidex to Heroku with the 1-click deploy button and a MongoDB add-on (paid plan required).
 ---
 
 # Install on Heroku
