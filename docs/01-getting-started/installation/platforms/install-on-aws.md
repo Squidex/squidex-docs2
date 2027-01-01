@@ -1,5 +1,7 @@
 ---
-description: Install on AWS
+description: >-
+  Deprecated: the AWS Marketplace image this guide uses is no longer available.
+  Use the AWS EC2 with Docker guide instead.
 ---
 
 # Install on AWS

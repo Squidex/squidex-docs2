@@ -1,5 +1,5 @@
 ---
-description: Install on Render
+description: Deploy Squidex and its MongoDB database to Render with the 1-click blueprint.
 ---
 
 # Install on Render
