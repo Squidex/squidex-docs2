@@ -12,11 +12,11 @@ Below is an example of a custom sidebar extension for a search:
 
 ![Custom Sidebar Extension](/images/squidex/custom-sidebar-extension.png)
 
-Technically speaking, a UI editor lives in a sandboxed `iframe`, which interacts with the web application through a small SDK using messaging. The UI editor cannot directly interact with other elements of the Management UI.
+Technically speaking, a sidebar plugin lives in a sandboxed `iframe`, which interacts with the web application through a small SDK using messaging. The sidebar plugin cannot directly interact with other elements of the Management UI.
 
 ### Configure the URL to the sidebar plugin
 
-You can configure the sidebar plugin for each schema individually. Each schema has two URLs, the first URL named **Contents Sidebar Extension** (notice Contents as plural) points to the sidebar plugin for the content list. The second URL,  named Content Sidebar Extension (notice Content as singular) points to the sidebar plugin for single content items. You can only configure one of them or both. You can point both settings to the same URL.
+You can configure the sidebar plugin for each schema individually. Each schema has two URLs, the first URL named **Contents Sidebar Extension** (notice Contents as plural) points to the sidebar plugin for the content list. The second URL, named **Content Sidebar Extension** (notice Content as singular) points to the sidebar plugin for single content items. You can configure only one of them or both. You can point both settings to the same URL.
 
 ![Configuring sidebar plugin](/images/squidex/configuring-sidebar-plugin.png)
 
@@ -26,10 +26,10 @@ The following code snippet shows a very simple sidebar plugin. It renders two _T
 
 You create a very simple HTML page and then you reference the editor SDK. In your custom script element, you create a new instance of the `SquidexPlugin` class. This instance is responsible for communicating via the Management UI, through messaging:
 
-1. First it sends a `ready` message to the Management UI to state that it is available now and ready for communication. It also sends the height of plugin to the Management UI.
+1. First it sends a `ready` message to the Management UI to state that it is available now and ready for communication. It also sends the height of the plugin to the Management UI.
 2. When the Management UI receives the `ready` message, it sends an `init` message back with the context object which contains information such as the name of the API and the user profile. You should subscribe to the `init` message and then initialize your sidebar plugin.
-3. When the sidebar plugin is used for a single content item, the full content item is also sent to the plugin and resent whenever it is changed. You can get the current content item by subscribing using the `onContentChanged` method. Intermediate updates are not sent to the editor, they are only sent after you have saved your changes.
-4. The plugin also has a timer running in the background that periodically measures the height of the plugin. The problem is that when you use `iframes`, you have to give them a fixed height. You cannot make them resize them, automatically. Therefore the plugin has to notify the Management UI whenever the size changes.
+3. When the sidebar plugin is used for a single content item, the full content item is also sent to the plugin and resent whenever it is changed. You can get the current content item by subscribing using the `onContentChanged` method. Intermediate updates are not sent to the plugin, they are only sent after you have saved your changes.
+4. The plugin also has a timer running in the background that periodically measures the height of the plugin. The problem is that when you use `iframes`, you have to give them a fixed height. They cannot resize themselves automatically. Therefore the plugin has to notify the Management UI whenever the size changes.
 
 ```markup
 <!DOCTYPE html>
@@ -81,8 +81,8 @@ Create a new instance when your plugin is initialized.
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `plugin.getContext()`               | Gets the current context information. More about that later.                                                                                                                                                                               |
 | `plugin.clean()`                    | Cleanup the plugin. Usually it is not needed to call this method.                                                                                                                                                                          |
-| `plugin.onInit(callback)`           | Register a function that is invoked when the messaging communication with the management UI is established. After the callback is invoked you get retrieve values with the get methods. The context object will be passed to the callback. |
-| `plugin.onContentChanged(callback)` | Register a function that is invoked whenever the the current content item is changed. This callback is never triggered when your sidebar plugin is used for single content items.                                                          |
+| `plugin.onInit(callback)`           | Register a function that is invoked when the messaging communication with the management UI is established. After the callback is invoked you can retrieve values with the get methods. The context object will be passed to the callback. |
+| `plugin.onContentChanged(callback)` | Register a function that is invoked whenever the current content item is changed. The content item is passed to the callback. This callback is only triggered when your sidebar plugin is used for single content items, never for the content list. |
 | `plugin.navigate(url)`              | Navigates the Management UI to a new URL. Because the plugin is integrated as an iframe, you cannot use normal links as it would only change the URL within the iframe and not the URL of the Management UI.                               |
 
 ### Context
@@ -112,14 +112,14 @@ Example:
         "urn:squidex:name": "USERNAME",
         "urn:squidex:picture": "URL",
         "urn:squidex:permissions": "squidex.admin.*",
-        "email": "hello@quidex.io",
+        "email": "hello@squidex.io",
         "email_verified": false
       },
       "expires_at": 1573405262
     }
   },
   "apiUrl": "http://localhost:5000/api",
-  "schemaName:" "my-schema",
+  "schemaName": "my-schema",
   "schemaId": "213...",
   "appName": "my-app"
 }
